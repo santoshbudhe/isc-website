@@ -1,0 +1,439 @@
+version: 1.0.0
+
+contentModel:
+  collections:
+    materials:
+      description: "Materials used or supplied for sealing components"
+      fields:
+        id:
+          type: string
+        name:
+          type: string
+          required: true
+        visual:
+          type: string
+        description:
+          type: string
+          required: true
+        commonUses:
+          type: array
+        notes:
+          type: string
+        displayOrder:
+          type: number
+          default: 0
+        active:
+          type: boolean
+          default: true
+
+    categories:
+      description: "Industrial sealing product categories"
+      fields:
+        id:
+          type: string
+        name:
+          type: string
+          required: true
+        image:
+          type: string
+          required: true
+        shortDescription:
+          type: string
+          required: true
+        detailedDescription:
+          type: string
+          required: true
+        keyFeatures:
+          type: array
+        applications:
+          type: array
+        materials:
+          type: array
+        displayOrder:
+          type: number
+          default: 0
+        active:
+          type: boolean
+          default: true
+
+    applications:
+      description: "Applications and machinery served"
+      fields:
+        id:
+          type: string
+        name:
+          type: string
+          required: true
+        icon:
+          type: string
+        description:
+          type: string
+        displayOrder:
+          type: number
+          default: 0
+        active:
+          type: boolean
+          default: true
+
+    inquiries:
+      description: "Website product availability, custom and general inquiries"
+      fields:
+        id:
+          type: string
+        inquiryType:
+          type: string
+          allowedValues:
+            - ProductAvailability
+            - CustomRequirement
+            - GeneralInquiry
+        categoryId:
+          type: string
+        categoryName:
+          type: string
+        materialId:
+          type: string
+        materialName:
+          type: string
+        modelReference:
+          type: string
+        innerDiameter:
+          type: number
+        outerDiameter:
+          type: number
+        thickness:
+          type: number
+        quantity:
+          type: number
+        name:
+          type: string
+          required: true
+        phoneNumber:
+          type: string
+          required: true
+        whatsappNumber:
+          type: string
+        email:
+          type: string
+        message:
+          type: string
+        attachments:
+          type: array
+        sourceType:
+          type: string
+        sourceName:
+          type: string
+        status:
+          type: string
+          default: "new"
+        createdAt:
+          type: timestamp
+        updatedAt:
+          type: timestamp
+
+  seedData:
+    materials:
+      - name: "NBR"
+        visual: "assets/materials/material-nbr.png"
+        description: "A commonly used sealing material for general oil and industrial applications."
+        commonUses:
+          - Oil seals
+          - O-rings
+          - General industrial seals
+
+      - name: "Viton / FKM"
+        visual: "assets/materials/material-viton-fkm.png"
+        description: "Used where higher temperature and chemical resistance may be required."
+        commonUses:
+          - High-temperature seals
+          - Chemical-contact applications
+          - Custom rubber components
+
+      - name: "EPDM"
+        visual: "assets/materials/material-epdm.png"
+        description: "A rubber material used for selected water, weather and industrial applications."
+        commonUses:
+          - Custom seals
+          - O-rings
+          - Industrial rubber components
+
+      - name: "Silicone"
+        visual: "assets/materials/material-silicone.png"
+        description: "A flexible material used for selected high-temperature and specialised sealing requirements."
+        commonUses:
+          - Custom seals
+          - O-rings
+          - Special rubber components
+
+      - name: "PTFE"
+        visual: "assets/materials/material-ptfe.png"
+        description: "An engineering material used for low-friction and specialised sealing components."
+        commonUses:
+          - PTFE seals
+          - Custom machined components
+          - Special industrial applications
+
+      - name: "Polyurethane"
+        visual: "assets/materials/material-polyurethane.png"
+        description: "A durable material commonly used for hydraulic and industrial sealing applications."
+        commonUses:
+          - PU seals
+          - Hydraulic seals
+          - Wipers and custom profiles
+
+      - name: "Neoprene"
+        visual: "assets/materials/material-neoprene.png"
+        description: "A versatile rubber material used for selected industrial sealing requirements."
+        commonUses:
+          - Rubber cords
+          - Custom seals
+          - Industrial rubber parts
+
+      - name: "Carbon-Filled PTFE"
+        visual: "assets/materials/material-carbon-filled-ptfe.png"
+        description: "A filled PTFE option used for specialised wear and sealing requirements."
+        commonUses:
+          - Custom PTFE components
+          - Industrial sealing parts
+
+      - name: "Bronze-Filled PTFE"
+        visual: "assets/materials/material-bronze-filled-ptfe.png"
+        description: "A filled PTFE material used for selected heavy-duty and wear-related applications."
+        commonUses:
+          - Custom PTFE components
+          - Industrial machine parts
+
+    categories:
+      - name: "Oil Seals"
+        image: "assets/categories/category-oil-seals.jpg"
+        shortDescription: "Standard and custom oil seals for industrial machinery."
+        detailedDescription: >
+          Oil seals for rotating and industrial applications, available in standard
+          sizes and custom options depending on material, dimensions and use.
+        keyFeatures:
+          - Standard and custom sizes
+          - Multiple material options
+          - Availability and custom inquiry support
+        applications:
+          - General industrial machinery
+          - Hydraulic equipment
+          - Heavy machinery
+        materials:
+          - NBR
+          - Viton / FKM
+          - Silicone
+          - Polyurethane
+
+      - name: "Crusher and Brick Seals"
+        image: "assets/categories/category-crusher-brick-seals.jpg"
+        shortDescription: "Sealing products for crusher and brick manufacturing machinery."
+        detailedDescription: >
+          Seals supplied for demanding crusher and brick machinery applications,
+          with standard and custom options according to size and requirement.
+        keyFeatures:
+          - Heavy-duty applications
+          - Custom size support
+          - Sample and drawing-based inquiry
+        applications:
+          - Stone crusher machinery
+          - Brick manufacturing machinery
+        materials:
+          - NBR
+          - Viton / FKM
+          - Polyurethane
+
+      - name: "O-Rings"
+        image: "assets/categories/category-o-rings.jpg"
+        shortDescription: "O-rings in multiple sizes and sealing materials."
+        detailedDescription: >
+          O-rings for industrial sealing requirements, with multiple material
+          options and custom size support.
+        keyFeatures:
+          - Multiple sizes
+          - Multiple rubber qualities
+          - Custom requirement support
+        applications:
+          - Hydraulic systems
+          - Pneumatic systems
+          - General machinery
+        materials:
+          - NBR
+          - Viton / FKM
+          - EPDM
+          - Silicone
+          - Neoprene
+          - PTFE
+
+      - name: "Rubber Cords"
+        image: "assets/categories/category-rubber-cords.jpg"
+        shortDescription: "O-ring and rubber cords for custom-diameter sealing needs."
+        detailedDescription: >
+          Rubber cords supplied for creating custom-diameter rings and supporting
+          emergency, maintenance and uncommon-size requirements.
+        keyFeatures:
+          - Custom diameter use
+          - Multiple rubber materials
+          - Suitable for maintenance requirements
+        applications:
+          - Emergency maintenance
+          - Remote projects
+          - Large or uncommon diameters
+        materials:
+          - NBR
+          - Viton / FKM
+          - EPDM
+          - Silicone
+          - Neoprene
+
+      - name: "Hydraulic Seals"
+        image: "assets/categories/category-hydraulic-seals.jpg"
+        shortDescription: "Industrial seals for hydraulic cylinders and machinery."
+        detailedDescription: >
+          Hydraulic sealing products for cylinders and related equipment,
+          available according to size, material and application requirement.
+        keyFeatures:
+          - Cylinder sealing applications
+          - Multiple profiles and materials
+          - Standard and custom support
+        applications:
+          - Hydraulic cylinders
+          - Heavy machinery
+          - Infrastructure equipment
+        materials:
+          - Polyurethane
+          - NBR
+          - Viton / FKM
+          - PTFE
+
+      - name: "PU Seals"
+        image: "assets/categories/category-pu-seals.jpg"
+        shortDescription: "Polyurethane seals for durable hydraulic and industrial use."
+        detailedDescription: >
+          PU sealing components for hydraulic and industrial applications,
+          including custom profiles and dimensions.
+        keyFeatures:
+          - Durable material
+          - Hydraulic application support
+          - Custom size capability
+        applications:
+          - Hydraulic cylinders
+          - Pneumatic equipment
+          - Heavy machinery
+        materials:
+          - Polyurethane
+
+      - name: "PTFE and Teflon Components"
+        image: "assets/categories/category-ptfe-components.jpg"
+        shortDescription: "Custom PTFE, carbon-filled and bronze-filled components."
+        detailedDescription: >
+          PTFE and filled-PTFE sealing components produced or supplied according
+          to drawing, size, sample or specification.
+        keyFeatures:
+          - Custom machined components
+          - Filled PTFE options
+          - Drawing and sample-based requirements
+        applications:
+          - Industrial machinery
+          - Special sealing applications
+        materials:
+          - PTFE
+          - Carbon-Filled PTFE
+          - Bronze-Filled PTFE
+
+      - name: "Nylon and Special Seals"
+        image: "assets/categories/category-nylon-special-seals.jpg"
+        shortDescription: "Nylon and specialised sealing components for industrial use."
+        detailedDescription: >
+          Nylon and special sealing products available according to application,
+          size and technical requirement.
+        keyFeatures:
+          - Special application support
+          - Custom size inquiry
+          - Sample-based identification
+        applications:
+          - General industrial machinery
+          - Custom engineering requirements
+        materials:
+          - Nylon
+          - PTFE
+          - Polyurethane
+
+      - name: "Dowty Seals"
+        image: "assets/categories/category-dowty-seals.jpg"
+        shortDescription: "Dowty sealing washers for industrial fluid connections."
+        detailedDescription: >
+          Dowty seals for selected hydraulic and industrial connections,
+          supplied according to size and requirement.
+        keyFeatures:
+          - Industrial sealing washers
+          - Size-based supply
+          - Availability inquiry
+        applications:
+          - Hydraulic connections
+          - Industrial fluid systems
+        materials:
+          - Rubber
+          - Metal and rubber combination
+
+      - name: "Lock Nuts, Lock Washers and Circlips"
+        image: "assets/categories/category-locking-components.jpg"
+        shortDescription: "Locking and retaining components for industrial assemblies."
+        detailedDescription: >
+          Lock nuts, lock washers, retaining rings, internal circlips and external
+          circlips for industrial machinery and maintenance requirements.
+        keyFeatures:
+          - Multiple sizes
+          - Industrial maintenance use
+          - Availability inquiry
+        applications:
+          - Machinery assemblies
+          - Maintenance and repair
+          - Industrial equipment
+        materials:
+          - Metal
+
+    applications:
+      - name: "Stone Crusher Machinery"
+        icon: "assets/svg/application-icons/01-stone-crusher.svg"
+      - name: "Brick Manufacturing Machinery"
+        icon: "assets/svg/application-icons/02-brick-machinery.svg"
+      - name: "Borewells"
+        icon: "assets/svg/application-icons/03-borewell.svg"
+      - name: "Drilling Rigs"
+        icon: "assets/svg/application-icons/04-drilling-rig.svg"
+      - name: "Hydraulic Cylinders"
+        icon: "assets/svg/application-icons/05-hydraulic-cylinder.svg"
+      - name: "Pneumatic Cylinders"
+        icon: "assets/svg/application-icons/06-pneumatic-cylinder.svg"
+      - name: "Infrastructure Equipment"
+        icon: "assets/svg/application-icons/07-infrastructure.svg"
+      - name: "Heavy Industrial Machinery"
+        icon: "assets/svg/application-icons/08-heavy-machinery.svg"
+
+  media:
+    logos:
+      folder: "logo/"
+    heroImages:
+      desktop: "assets/hero/hero-desktop.jpg"
+      mobile: "assets/hero/hero-mobile.jpg"
+    materialVisuals:
+      folder: "assets/materials/"
+    categoryImages:
+      folder: "assets/categories/"
+    applicationIcons:
+      folder: "assets/svg/application-icons/"
+    supportIcons:
+      folder: "assets/svg/support-icons/"
+    trustIcons:
+      folder: "assets/svg/trust-icons/"
+    map:
+      image: "map/map.jpg"
+
+  futureExpansion:
+    supported:
+      - Products
+      - Inventory
+      - Quotations
+      - AdminPanel
+      - WhatsAppAutomation
+      - MaterialCertificates
+    enabledInTier1: false

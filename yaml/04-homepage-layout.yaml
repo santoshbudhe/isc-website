@@ -1,0 +1,362 @@
+version: 1.0.0
+
+homepage:
+  sourceMocks:
+    desktop:
+      mock: mocks/01-desktop-homepage.png
+      grid: mocks/02-desktop-homepage-grid.png
+
+    mobile:
+      mock: mocks/03-mobile-homepage.png
+      grid: mocks/04-mobile-homepage-grid.png
+
+  assets:
+    logo:
+      primary: logo/logo_primary.png
+      white: logo/logo_white.png
+      favicon: logo/favicon.png
+
+    hero:
+      desktopImage: assets/hero/hero-desktop.jpg
+      mobileImage: assets/hero/hero-mobile.jpg
+
+    map:
+      image: map/map.jpg
+
+    folders:
+      categories: assets/categories/
+      brands: assets/brands/
+      industryIcons: assets/svg/industry-icons/
+      supportIcons: assets/svg/support-icons/
+      trustIcons: assets/svg/trust_icons/
+
+  principles:
+    - Mobile first
+    - Preserve mock exactly
+    - No redesign
+    - No additional sections
+    - No section reordering
+    - Desktop and mobile layouts are independent
+    - Carousel behavior preserved
+    - All CTA actions route to InquiryModal, Phone, or WhatsApp
+    - Use supplied assets only
+    - Do not replace supplied images with placeholders
+
+  sectionOrder:
+    - Header
+    - HeroBanner
+    - TrustStrip
+    - ProductCategories
+    - BrandsWeSupply
+    - IndustriesWeServe
+    - WhyChooseUs
+    - HowItWorks
+    - Location
+    - WhatsAppCTA
+    - Footer
+
+  Header:
+    desktop:
+      layout: horizontal
+      logo: logo/logo_primary.png
+
+      elements:
+        - Logo
+        - Navigation
+        - CallNowButton
+        - WhatsAppButton
+
+      height: 90px
+
+    mobile:
+      layout: compact
+      logo: logo/logo_primary.png
+
+      elements:
+        - Logo
+        - HamburgerMenu
+        - CallNowButton
+
+      height: 72px
+
+  HeroBanner:
+    desktop:
+      layout: twoColumn
+      backgroundImage: assets/hero/hero-desktop.jpg
+
+      left:
+        - Headline
+        - SubHeadline
+        - CTAButtons
+
+      right:
+        - HeroImage
+
+    mobile:
+      layout: stacked
+      backgroundImage: assets/hero/hero-mobile.jpg
+
+      order:
+        - Headline
+        - SubHeadline
+        - CTAButtons
+        - HeroImage
+
+    content:
+      headline: Industrial Bearings & Engineering Solutions
+      subHeadline: Supplying quality bearings and industrial components for factories, OEMs and maintenance teams.
+
+    actions:
+      primaryCTA:
+        label: WhatsApp Now
+        action: WhatsApp
+
+      secondaryCTA:
+        label: Request Quote
+        opens: InquiryModal
+
+      tertiaryCTA:
+        label: Call Now
+        action: CallNow
+
+  TrustStrip:
+    desktop:
+      layout: horizontal
+
+      items:
+        - label: Genuine Products
+          description: 100% Authentic & Reliable
+          icon: assets/svg/trust_icons/52-icon-genuine.svg
+
+        - label: Fast Delivery
+          description: Quick Dispatch Across India
+          icon: assets/svg/trust_icons/53-icon-delivery.svg
+
+        - label: Technical Support
+          description: Expert Guidance Always
+          icon: assets/svg/trust_icons/54-icon-support.svg
+
+        - label: Trusted Supplier
+          description: Serving Industries with Trust
+          icon: assets/svg/trust_icons/55-icon-trusted.svg
+
+    mobile:
+      layout: horizontalCarousel
+
+  ProductCategories:
+    title: Product Categories
+    dataSource: categories
+    assetFolder: assets/categories/
+
+    desktop:
+      layout: carousel
+      visibleCards: 4
+
+    mobile:
+      layout: horizontalCarousel
+      visibleCards: 1.2
+
+    card:
+      elements:
+        - CategoryImage
+        - CategoryName
+        - ShortDescription
+
+    action:
+      viewAll:
+        label: Explore All Categories
+        opens: CategoriesModal
+
+  BrandsWeSupply:
+    title: Brands We Supply
+    dataSource: brands
+    assetFolder: assets/brands/
+
+    desktop:
+      layout: carousel
+      visibleCards: 5
+
+    mobile:
+      layout: horizontalCarousel
+      visibleCards: 1.5
+
+    card:
+      elements:
+        - BrandLogo
+        - BrandName
+
+    action:
+      viewAll:
+        label: View All Brands
+        opens: BrandsModal
+
+  IndustriesWeServe:
+    title: Industries We Serve
+    dataSource: industries
+    assetFolder: assets/svg/industry-icons/
+
+    desktop:
+      layout: carousel
+      visibleCards: 4
+
+    mobile:
+      layout: horizontalCarousel
+      visibleCards: 1.3
+
+    card:
+      elements:
+        - IndustryIcon
+        - IndustryName
+
+    items:
+      - name: Manufacturing
+        icon: assets/svg/industry-icons/32-industry-manufacturing.svg
+
+      - name: Cement
+        icon: assets/svg/industry-icons/33-industry-cement.svg
+
+      - name: Steel
+        icon: assets/svg/industry-icons/34-industry-steel.svg
+
+      - name: Automotive
+        icon: assets/svg/industry-icons/35-industry-automotive.svg
+
+      - name: Power
+        icon: assets/svg/industry-icons/36-industry-power.svg
+
+      - name: Mining
+        icon: assets/svg/industry-icons/37-industry-mining.svg
+
+      - name: Pharma
+        icon: assets/svg/industry-icons/38-industry-pharma.svg
+
+      - name: Oil & Gas
+        icon: assets/svg/industry-icons/39-industry-oil-gas.svg
+
+  WhyChooseUs:
+    desktop:
+      layout: grid
+      columns: 3
+      rows: 2
+
+    mobile:
+      layout: grid
+      columns: 2
+      rows: 3
+
+    cards:
+      - title: Genuine Products
+        description: 100% authentic products from trusted brands.
+        icon: assets/svg/support-icons/40-icon-genuine-products.svg
+
+      - title: Competitive Pricing
+        description: Best quality at competitive prices.
+        icon: assets/svg/support-icons/41-icon-competitive-pricing.svg
+
+      - title: Large Inventory
+        description: Wide range of products always in stock.
+        icon: assets/svg/support-icons/42-icon-large-inventory.svg
+
+      - title: Quick Dispatch
+        description: Fast order processing and on-time delivery.
+        icon: assets/svg/support-icons/43-icon-fast-dispatch.svg
+
+      - title: Technical Expertise
+        description: Expert support for the right solutions.
+        icon: assets/svg/support-icons/44-icon-technical-expertise.svg
+
+      - title: OEM Support
+        description: Trusted by OEMs and industries.
+        icon: assets/svg/support-icons/45-icon-oem-support.svg
+
+  HowItWorks:
+    desktop:
+      layout: horizontalSteps
+
+      steps:
+        - title: Send Requirement
+          description: Share your bearing requirement with us.
+          icon: assets/svg/support-icons/46-icon-send-requirement.svg
+
+        - title: Get Recommendation
+          description: Our experts suggest the right solution.
+          icon: assets/svg/support-icons/47-icon-get-recommendation.svg
+
+        - title: Receive Quote
+          description: Get the best price and delivery time.
+          icon: assets/svg/support-icons/48-icon-receive-quote.svg
+
+        - title: Fast Delivery
+          description: On-time delivery at your doorstep.
+          icon: assets/svg/support-icons/49-icon-fast-delivery.svg
+
+    mobile:
+      layout: horizontalCarousel
+
+  Location:
+    desktop:
+      layout: twoColumn
+
+      left:
+        - Address
+        - ContactInformation
+
+      right:
+        - GoogleMap
+
+      mapImage: map/map.jpg
+
+    mobile:
+      layout: stacked
+      mapImage: map/map.jpg
+
+      order:
+        - Address
+        - ContactInformation
+        - GoogleMap
+
+  WhatsAppCTA:
+    desktop:
+      layout: banner
+
+      elements:
+        - Headline
+        - Description
+        - WhatsAppButton
+
+    mobile:
+      layout: stacked
+
+  Footer:
+    desktop:
+      logo: logo/logo_white.png
+
+      sections:
+        - CompanyInfo
+        - QuickLinks
+        - Categories
+        - ContactInfo
+
+    mobile:
+      layout: stacked
+      logo: logo/logo_white.png
+
+  integrations:
+    phone:
+      enabled: true
+
+    whatsapp:
+      enabled: true
+
+    firestore:
+      enabled: true
+
+  accessibility:
+    keyboardNavigation: true
+    altTextRequired: true
+    focusStates: true
+
+  performance:
+    lazyLoadImages: true
+    optimizeImages: true
+    mobilePriority: true

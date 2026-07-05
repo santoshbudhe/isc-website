@@ -1,0 +1,121 @@
+version: 1.0.0
+
+categoriesModal:
+  componentName: CategoriesModal
+  trigger:
+    source:
+      - Homepage.ProductCategories.ViewAll
+    action: openModal
+
+  modal:
+    desktop:
+      width: 1100px
+      maxHeight: 80vh
+      centered: true
+    mobile:
+      fullScreen: true
+
+  header:
+    title: "All Products"
+    elements:
+      - Title
+      - SearchInput
+      - CloseButton
+
+  search:
+    enabled: true
+    placeholder: "Search products..."
+    searchFields:
+      - name
+      - shortDescription
+      - applications
+      - materials
+
+  pagination:
+    enabled: true
+    desktop:
+      cardsPerPage: 6
+    mobile:
+      cardsPerPage: 4
+
+  layout:
+    desktop:
+      type: grid
+      columns: 3
+      rows: 2
+      gap: 24px
+    mobile:
+      type: grid
+      columns: 1
+      rows: 4
+      gap: 16px
+
+  categoryCard:
+    clickable: true
+    elements:
+      - CategoryImage
+      - CategoryName
+      - ShortDescription
+      - AskAvailabilityButton
+    actions:
+      cardClick:
+        opens: CategoryDetailModal
+      askAvailability:
+        opens: InquiryModal
+        defaultInquiryType: ProductAvailability
+        preselectCategory: true
+        lockCategory: true
+
+  cardContent:
+    image:
+      required: true
+    categoryName:
+      required: true
+    shortDescription:
+      required: true
+      maxLength: 120
+
+  inquiryContext:
+    source: category
+    payload:
+      categoryName: dynamic
+      inquiryType: ProductAvailability
+      defaultMessage: >
+        I would like to check availability for this product category.
+        I can provide the size, material and quantity.
+
+  needHelpSection:
+    title: "Need Help Finding the Right Seal?"
+    actions:
+      - CallNow
+      - WhatsApp
+      - OpenGeneralInquiry
+
+  dataSource:
+    collection: categories
+
+  firestoreFields:
+    - id
+    - name
+    - image
+    - shortDescription
+    - detailedDescription
+    - keyFeatures
+    - applications
+    - materials
+    - displayOrder
+    - active
+
+  mobileBehavior:
+    preserveDesktopContent: true
+    searchSticky: true
+    closeButtonSticky: true
+
+  accessibility:
+    keyboardNavigation: true
+    screenReaderLabels: true
+    focusTrap: true
+
+  performance:
+    lazyLoadImages: true
+    paginateResults: true

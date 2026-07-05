@@ -1,0 +1,190 @@
+version: 1.0.0
+
+designTokens:
+  breakpoints:
+    mobile:
+      min: 320
+      max: 767
+    tablet:
+      min: 768
+      max: 1023
+    desktop:
+      min: 1024
+      max: 1439
+    wide:
+      min: 1440
+
+  container:
+    desktop:
+      maxWidth: 1280px
+      paddingX: 80px
+    tablet:
+      maxWidth: 100%
+      paddingX: 40px
+    mobile:
+      maxWidth: 100%
+      paddingX: 16px
+
+  colors:
+    primary:
+      value: "#8F1D1D"
+    primaryDark:
+      value: "#681313"
+    accent:
+      value: "#D8A928"
+    accentLight:
+      value: "#F5E7B5"
+    secondary:
+      value: "#2B241D"
+    background:
+      value: "#FFFFFF"
+    surface:
+      value: "#F8F5EF"
+    surfaceAlt:
+      value: "#FFF9EB"
+    border:
+      value: "#E6DED2"
+    textPrimary:
+      value: "#221E1A"
+    textSecondary:
+      value: "#6E655C"
+    success:
+      value: "#16833A"
+    whatsapp:
+      value: "#25D366"
+
+  typography:
+    fontFamily:
+      primary: "Inter, sans-serif"
+    heroTitle:
+      desktop:
+        size: 64px
+        lineHeight: 72px
+        weight: 700
+      mobile:
+        size: 34px
+        lineHeight: 42px
+        weight: 700
+    sectionTitle:
+      desktop:
+        size: 40px
+        lineHeight: 48px
+        weight: 700
+      mobile:
+        size: 26px
+        lineHeight: 34px
+        weight: 700
+    cardTitle:
+      desktop:
+        size: 20px
+        lineHeight: 28px
+        weight: 600
+      mobile:
+        size: 18px
+        lineHeight: 26px
+        weight: 600
+    body:
+      desktop:
+        size: 17px
+        lineHeight: 28px
+        weight: 400
+      mobile:
+        size: 16px
+        lineHeight: 24px
+        weight: 400
+    small:
+      size: 14px
+      lineHeight: 20px
+      weight: 400
+
+  spacing:
+    xs: 4px
+    sm: 8px
+    md: 16px
+    lg: 24px
+    xl: 32px
+    xxl: 48px
+    section: 88px
+
+  borderRadius:
+    sm: 8px
+    md: 12px
+    lg: 16px
+    xl: 24px
+
+  shadows:
+    card:
+      value: "0 4px 16px rgba(45,36,29,0.08)"
+    modal:
+      value: "0 16px 48px rgba(45,36,29,0.20)"
+    button:
+      value: "0 4px 12px rgba(143,29,29,0.24)"
+
+  buttons:
+    primary:
+      background: primary
+      textColor: "#FFFFFF"
+      borderRadius: md
+      height:
+        desktop: 52px
+        mobile: 48px
+    secondary:
+      background: "#FFFFFF"
+      textColor: primary
+      borderColor: primary
+      borderRadius: md
+    accent:
+      background: accent
+      textColor: "#221E1A"
+      borderRadius: md
+    whatsapp:
+      background: whatsapp
+      textColor: "#FFFFFF"
+      borderRadius: md
+
+  cards:
+    categoryCard:
+      desktop:
+        width: 300px
+        height: 230px
+      mobile:
+        width: 270px
+        height: 220px
+      borderRadius: lg
+    materialCard:
+      desktop:
+        width: 230px
+        height: 180px
+      mobile:
+        width: 220px
+        height: 170px
+      borderRadius: lg
+
+  modal:
+    desktop:
+      width: 1100px
+      maxHeight: 80vh
+      borderRadius: xl
+    mobile:
+      width: 100%
+      maxHeight: 100vh
+      borderRadius: xl
+
+  carousel:
+    desktop:
+      gap: 24px
+      visibleCards: 4
+    mobile:
+      gap: 12px
+      visibleCards: 1.2
+
+  icons:
+    size:
+      desktop: 48px
+      mobile: 40px
+
+  zIndex:
+    header: 100
+    modalOverlay: 900
+    modal: 1000
+    toast: 1100

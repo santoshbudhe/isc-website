@@ -1,0 +1,96 @@
+version: 1.0.0
+
+categoryDetail:
+  componentName: CategoryDetailModal
+
+  trigger:
+    source:
+      - CategoriesModal.CategoryCard
+    action: openModal
+
+  header:
+    elements:
+      - BackButton
+      - CategoryName
+      - CloseButton
+
+  layout:
+    desktop:
+      type: twoColumn
+      left:
+        - CategoryImage
+        - CategoryDescription
+        - KeyFeatures
+        - AvailableMaterials
+        - CommonApplications
+      right:
+        - InquiryPanel
+    mobile:
+      type: stacked
+      order:
+        - BackButton
+        - CategoryImage
+        - CategoryName
+        - CategoryDescription
+        - KeyFeatures
+        - AvailableMaterials
+        - CommonApplications
+        - InquiryPanel
+
+  content:
+    requiredFields:
+      - name
+      - image
+      - detailedDescription
+      - keyFeatures
+      - applications
+
+  inquiryPanel:
+    title: "Send Requirement"
+    inquiryTypes:
+      - ProductAvailability
+      - CustomRequirement
+      - GeneralInquiry
+    defaultInquiryType: ProductAvailability
+    category:
+      preselected: true
+      locked: true
+    fields:
+      - ModelReference
+      - InnerDiameter
+      - OuterDiameter
+      - Thickness
+      - Material
+      - Quantity
+      - Name
+      - PhoneNumber
+      - WhatsAppNumber
+      - Email
+      - Message
+      - Attachments
+    requirementPlaceholder: >
+      Mention ID, OD, thickness, material, quantity, model or reference.
+      You may also attach a product photo, sample photo, drawing or PDF.
+
+  actions:
+    back:
+      returnsTo: CategoriesModal
+    sendInquiry:
+      destination: Firestore
+    uploadAttachments:
+      destination: FirebaseStorage
+    callNow:
+      destination: Phone
+    whatsapp:
+      destination: WhatsApp
+
+  dataSource:
+    collection: categories
+
+  accessibility:
+    focusTrap: true
+    keyboardNavigation: true
+    screenReaderLabels: true
+
+  performance:
+    lazyLoadImages: true

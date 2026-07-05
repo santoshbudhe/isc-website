@@ -1,0 +1,178 @@
+version: 1.0.0
+
+categoriesModal:
+
+  sourceMocks:
+
+    desktop:
+      mock: 05-desktop-categories-modal.png
+      grid: 06-desktop-categories-modal-grid.png
+
+    mobile:
+      mock: 07-mobile-categories-modal.png
+      grid: 08-mobile-categories-modal-grid.png
+
+  componentName: CategoriesModal
+
+  trigger:
+
+    source:
+      - Homepage.ProductCategories.ViewAll
+
+    action: openModal
+
+  modal:
+
+    desktop:
+
+      width: 1100px
+      maxHeight: 80vh
+      centered: true
+
+    mobile:
+
+      fullScreen: true
+
+  header:
+
+    title: All Product Categories
+
+    elements:
+      - Title
+      - SearchInput
+      - CloseButton
+
+  search:
+
+    enabled: true
+
+    placeholder: Search categories...
+
+    searchFields:
+      - name
+      - shortDescription
+
+  pagination:
+
+    enabled: true
+
+    desktop:
+      cardsPerPage: 6
+
+    mobile:
+      cardsPerPage: 4
+
+  layout:
+
+    desktop:
+
+      type: grid
+
+      columns: 3
+      rows: 2
+
+      gap: 24px
+
+    mobile:
+
+      type: grid
+
+      columns: 2
+      rows: 2
+
+      gap: 12px
+
+  categoryCard:
+
+    clickable: true
+
+    elements:
+
+      - CategoryImage
+      - CategoryName
+      - ShortDescription
+      - AskAvailabilityButton
+
+    actions:
+
+      cardClick:
+        opens: CategoryDetailModal
+
+      askAvailability:
+        opens: InquiryModal
+
+  cardContent:
+
+    image:
+      required: true
+
+    categoryName:
+      required: true
+
+    shortDescription:
+      required: true
+      maxLength: 120
+
+  inquiryContext:
+
+    source: category
+
+    payload:
+
+      categoryName: dynamic
+
+      defaultMessage: >
+        I am interested in this category.
+        Please share availability, brands,
+        pricing, and delivery information.
+
+  footer:
+
+    elements:
+      - Pagination
+      - NeedHelpSection
+
+  needHelpSection:
+
+    title: Need Help Finding a Category?
+
+    actions:
+      - CallNow
+      - WhatsApp
+
+  dataSource:
+
+    collection: categories
+
+  firestoreFields:
+
+    - id
+    - name
+    - image
+    - shortDescription
+    - detailedDescription
+    - applications
+    - displayOrder
+    - active
+
+  mobileBehavior:
+
+    preserveDesktopContent: true
+
+    searchSticky: true
+
+    closeButtonSticky: true
+
+  accessibility:
+
+    keyboardNavigation: true
+
+    screenReaderLabels: true
+
+    focusTrap: true
+
+  performance:
+
+    lazyLoadImages: true
+
+    paginateResults: true

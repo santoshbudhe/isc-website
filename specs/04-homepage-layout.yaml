@@ -1,0 +1,1197 @@
+# File: 04-homepage-layout.yaml
+
+version: 2.0.0
+
+homepage:
+
+  id: main
+  title: "Mukramin Homepage"
+  architecture: "Single Page + Modals"
+  mobileFirst: true
+  dataDriven: true
+
+  source:
+    companyDocument: "companies/mukramin"
+    homepageDocument: "homepage/main"
+
+  implementationFiles:
+    firebaseClient: "src/lib/firebase.ts"
+    types: "src/types/industrial.ts"
+    dataService: "src/services/industrialDataService.ts"
+    dataHook: "src/hooks/useIndustrialWebsiteData.ts"
+
+  designReference:
+    sourceProject: "Bearing N Bearings"
+    reuseMode: "Template Adaptation"
+    preserve:
+      - Responsive structure
+      - Carousel behaviour
+      - Two-level modal system
+      - Inquiry-focused user flows
+      - Mobile-first section behaviour
+
+  principles:
+    - Use Firestore as the source of business content
+    - Use Firebase Storage URLs stored in Firestore
+    - Do not hardcode categories, brands or industries
+    - Do not redesign the approved industrial supplier structure
+    - Render all hero text and buttons through React
+    - Do not embed text or buttons into hero images
+    - Use separate desktop and mobile hero images
+    - Keep desktop and mobile layouts independently responsive
+    - Use supplied assets only
+    - Do not replace supplied images with placeholders
+    - Hide empty database-driven sections cleanly
+    - Preserve a maximum modal depth of two
+    - Route primary visitor actions to Call, WhatsApp or InquiryModal
+
+  sectionOrder:
+    source: "homepage/main.sections"
+    fallback:
+      - Header
+      - HeroBanner
+      - TrustStrip
+      - ProductCategories
+      - CustomSolutions
+      - BrandsWeSupply
+      - IndustriesWeServe
+      - WhyChooseUs
+      - HowItWorks
+      - Location
+      - WhatsAppCTA
+      - Footer
+
+
+  loadingState:
+
+    layout:
+      - HeaderSkeleton
+      - HeroSkeleton
+      - SectionSkeletons
+
+    behaviour:
+      preservePageHeight: true
+      preventLayoutShift: true
+      showBrandNeutralSkeletons: true
+
+    message: "Loading Mukramin website..."
+
+
+  errorState:
+
+    component: WebsiteLoadError
+
+    content:
+      title: "We could not load the website."
+      description: >
+        Please check your internet connection and try again.
+
+    actions:
+      - label: "Try Again"
+        action: ReloadWebsiteData
+
+      - label: "Call Mukramin"
+        action: CallNow
+        source: "companies/mukramin.phone"
+
+    doNotExpose:
+      - Firebase configuration
+      - Firestore paths
+      - Internal error stack
+      - Service-account information
+
+
+  emptyState:
+
+    rule: >
+      When a collection-backed section has no active documents,
+      hide the entire section rather than showing empty cards.
+
+    exceptions:
+      - Header
+      - HeroBanner
+      - Location
+      - Footer
+
+
+  Header:
+
+    component: Header
+    anchorId: home
+    sticky: true
+    dataSource: "companies/mukramin"
+
+    fields:
+      logo: logoPrimaryUrl
+      companyName: name
+      phone: phone
+      whatsapp: whatsapp
+
+    desktop:
+
+      layout: horizontal
+      heightToken: "header.desktop.height"
+
+      elements:
+        - Logo
+        - Navigation
+        - CallNowButton
+        - WhatsAppButton
+
+      logo:
+        sourceField: logoPrimaryUrl
+        altField: name
+        maxWidthToken: "header.desktop.logoMaxWidth"
+        action:
+          target: "#home"
+
+      navigation:
+
+        items:
+
+          - label: "Home"
+            target: "#home"
+
+          - label: "Products"
+            action: OpenCategoriesModal
+
+          - label: "Brands"
+            action: OpenBrandsModal
+
+          - label: "Industries"
+            target: "#industries"
+
+          - label: "Contact"
+            target: "#contact"
+
+      actions:
+
+        callNow:
+          label: "Call Now"
+          sourceField: phone
+          style: secondary
+
+        whatsapp:
+          label: "WhatsApp"
+          sourceField: whatsapp
+          style: whatsapp
+          prefilledMessage: >
+            Hello Mukramin, I would like to enquire about an
+            industrial belt or power transmission product.
+
+    mobile:
+
+      layout: compact
+      heightToken: "header.mobile.height"
+
+      elements:
+        - Logo
+        - CallNowIconButton
+        - HamburgerMenu
+
+      logo:
+        sourceField: logoPrimaryUrl
+        altField: name
+        maxWidthToken: "header.mobile.logoMaxWidth"
+
+      callNow:
+        sourceField: phone
+        minimumTouchTarget: 44px
+
+      menu:
+
+        type: slideInDrawer
+        position: right
+        closeAfterSelection: true
+
+        items:
+          - label: "Home"
+            target: "#home"
+
+          - label: "Products"
+            action: OpenCategoriesModal
+
+          - label: "Brands"
+            action: OpenBrandsModal
+
+          - label: "Industries"
+            target: "#industries"
+
+          - label: "Contact"
+            target: "#contact"
+
+          - label: "WhatsApp"
+            action: OpenWhatsApp
+
+
+  HeroBanner:
+
+    component: HeroBanner
+    anchorId: hero
+
+    dataSources:
+      company: "companies/mukramin"
+      homepage: "homepage/main"
+
+    fields:
+
+      desktopImage: company.heroDesktopUrl
+      mobileImage: company.heroMobileUrl
+
+      eyebrow:
+        source: homepage.hero.eyebrow
+        fallback: "Serving manufacturing industries since 1990"
+
+      title:
+        source: homepage.hero.title
+        fallback: "Industrial Belts & Power Transmission Solutions"
+
+      description:
+        source: homepage.hero.description
+        fallback: >
+          Supplying industrial belts, pulleys, conveyor solutions
+          and power transmission products for manufacturing plants.
+
+      primaryCtaLabel:
+        source: homepage.hero.primaryCtaLabel
+        fallback: "Call Now"
+
+      primaryCtaAction:
+        source: homepage.hero.primaryCtaAction
+        fallback: call
+
+      secondaryCtaLabel:
+        source: homepage.hero.secondaryCtaLabel
+        fallback: "WhatsApp"
+
+      secondaryCtaAction:
+        source: homepage.hero.secondaryCtaAction
+        fallback: whatsapp
+
+    shared:
+
+      image:
+        objectFit: cover
+        textEmbeddedInImage: false
+
+      content:
+        renderedBy: React
+        overlayRequired: true
+
+      accessibility:
+        decorativeBackgroundImage: true
+        headingLevel: h1
+
+    desktop:
+
+      layout: backgroundImageWithOverlay
+      minHeightToken: "hero.desktop.minHeight"
+      overlayToken: "colors.overlays.heroDesktop"
+
+      image:
+        sourceField: heroDesktopUrl
+        position: center
+
+      content:
+        alignment: left
+        verticalAlignment: center
+        maxWidthToken: "hero.desktop.contentMaxWidth"
+
+      order:
+        - Eyebrow
+        - Headline
+        - Description
+        - CTAButtons
+
+      actions:
+
+        primary:
+          dynamicAction: true
+
+          supportedActions:
+            call:
+              sourceField: company.phone
+
+            inquiry:
+              opens: InquiryModal
+              contextType: general
+
+            whatsapp:
+              sourceField: company.whatsapp
+
+        secondary:
+          dynamicAction: true
+
+          supportedActions:
+            whatsapp:
+              sourceField: company.whatsapp
+              prefilledMessage: >
+                Hello Mukramin, I would like to enquire about
+                industrial belts or power transmission products.
+
+            inquiry:
+              opens: InquiryModal
+              contextType: general
+
+            call:
+              sourceField: company.phone
+
+    mobile:
+
+      layout: backgroundImageWithOverlay
+      minHeightToken: "hero.mobile.minHeight"
+      overlayToken: "colors.overlays.heroMobile"
+
+      image:
+        sourceField: heroMobileUrl
+        position: center
+
+      content:
+        alignment: left
+        verticalAlignment: center
+        maxWidthToken: "hero.mobile.contentMaxWidth"
+
+      order:
+        - Eyebrow
+        - Headline
+        - Description
+        - CTAButtons
+
+      buttons:
+        layout: horizontal
+        allowWrap: true
+        equalWidth: true
+        minimumTouchTarget: 44px
+
+
+  TrustStrip:
+
+    component: TrustStrip
+    enabledBy: "homepage/main.sections.trustStrip.enabled"
+    dataSource: trustBadges
+
+    query:
+      filters:
+        active: true
+      orderBy:
+        field: sortOrder
+        direction: asc
+
+    fields:
+      title: title
+      description: subtitle
+      icon: icon
+
+    card:
+      elements:
+        - Icon
+        - Title
+        - Subtitle
+
+      iconSource:
+        type: iconName
+        implementation: reusableIconMapper
+
+      fallbackIcon: shield
+
+    desktop:
+
+      layout: horizontalRow
+      maxVisibleItems: 4
+      equalWidthCards: true
+      wrap: false
+
+    mobile:
+
+      layout: horizontalSwipeCarousel
+      visibleCardsToken: "carousel.mobile.visibleCards.trust"
+      snap: true
+      hideScrollbar: true
+
+    interaction:
+      clickable: false
+
+
+  ProductCategories:
+
+    component: ProductCategoriesCarousel
+    anchorId: products
+    enabledBy: "homepage/main.sections.productCategories.enabled"
+    dataSource: categories
+
+    sectionContent:
+
+      title:
+        source: "homepage/main.sections.productCategories.title"
+        fallback: "Our Product Range"
+
+      subtitle:
+        source: "homepage/main.sections.productCategories.subtitle"
+        fallback: >
+          Industrial belts, pulleys, couplings and related
+          power transmission products.
+
+    query:
+
+      filters:
+        active: true
+        featured: true
+
+      orderBy:
+        field: sortOrder
+        direction: asc
+
+    card:
+
+      elements:
+        - CategoryImage
+        - CategoryName
+        - ShortDescription
+        - AskAvailabilityAction
+
+      fields:
+        image: imageUrl
+        title: name
+        description: description
+
+      image:
+        objectFit: cover
+        loading: lazy
+        fallback:
+          type: neutralPlaceholder
+          icon: package
+
+      description:
+        maxLines:
+          desktop: 2
+          mobile: 2
+
+      primaryAction:
+        type: CardClick
+        opens: CategoryDetailModal
+        passes:
+          - id
+          - name
+          - description
+          - imageUrl
+
+      secondaryAction:
+        label: "Ask Availability"
+        opens: InquiryModal
+        passes:
+          contextType: category
+          requirementType: Product Availability
+          contextId: selectedCategory.id
+          contextName: selectedCategory.name
+
+    desktop:
+
+      layout: horizontalCarousel
+      visibleCardsToken: "carousel.desktop.visibleCards.categories"
+      controlsVisible: true
+
+    mobile:
+
+      layout: horizontalSwipeCarousel
+      visibleCardsToken: "carousel.mobile.visibleCards.categories"
+      snap: true
+      hideScrollbar: true
+
+    viewAll:
+
+      enabled: true
+      label: "Explore All Products"
+      opens: CategoriesModal
+
+    emptyBehaviour:
+      hideSection: true
+
+
+  CustomSolutions:
+
+    component: CustomSolutionsSection
+    anchorId: custom-solutions
+    enabledBy: "homepage/main.sections.customSolutions.enabled"
+
+    dataSources:
+      homepage: "homepage/main"
+      company: "companies/mukramin"
+
+    content:
+
+      eyebrow:
+        value: "Custom Requirements"
+
+      title:
+        source: "homepage/main.sections.customSolutions.title"
+        fallback: "Custom Industrial Solutions"
+
+      description:
+        source: "homepage/main.sections.customSolutions.subtitle"
+        fallback: >
+          Have a model number, sample or drawing? Contact Mukramin
+          to discuss the right belt, pulley or industrial component.
+
+      supportingPoints:
+        - "Enquire using a belt or component model number"
+        - "Discuss replacement parts based on an existing sample"
+        - "Share photos or drawings later through WhatsApp"
+        - "Speak directly with the Mukramin team"
+
+    desktop:
+
+      layout: twoColumn
+
+      left:
+        - Eyebrow
+        - Title
+        - Description
+        - SupportingPoints
+        - Actions
+
+      right:
+        type: DecorativeIndustrialPanel
+        reuseExistingAssets: true
+        doNotRequireNewAsset: true
+
+    mobile:
+
+      layout: stacked
+
+      order:
+        - Eyebrow
+        - Title
+        - Description
+        - SupportingPoints
+        - Actions
+
+    actions:
+
+      primary:
+        label: "Discuss a Custom Requirement"
+        opens: InquiryModal
+        passes:
+          contextType: custom-requirement
+          requirementType: Custom Requirement
+
+      secondary:
+        label: "WhatsApp Us"
+        action: WhatsApp
+        sourceField: company.whatsapp
+        prefilledMessage: >
+          Hello Mukramin, I have a custom industrial belt,
+          pulley or component requirement.
+
+    constraints:
+      fileUploadEnabled: false
+      doNotPromiseManufacturingMethod: true
+      doNotPromiseMinimumQuantity: true
+      doNotClaimInHouseManufacturingUnlessConfirmed: true
+
+
+  BrandsWeSupply:
+
+    component: BrandsCarousel
+    anchorId: brands
+    enabledBy: "homepage/main.sections.brands.enabled"
+    dataSource: brands
+
+    sectionContent:
+
+      title:
+        source: "homepage/main.sections.brands.title"
+        fallback: "Brands We Supply"
+
+      subtitle:
+        source: "homepage/main.sections.brands.subtitle"
+        fallback: >
+          Enquire about availability by brand, belt model
+          or product specification.
+
+    query:
+
+      filters:
+        active: true
+        featured: true
+
+      orderBy:
+        field: sortOrder
+        direction: asc
+
+    card:
+
+      elements:
+        - BrandLogo
+        - BrandName
+        - DealerBadge
+        - AskAboutBrandAction
+
+      fields:
+        logo: logoUrl
+        title: name
+        badge: badge
+        description: description
+
+      logo:
+        objectFit: contain
+        loading: lazy
+
+      badge:
+        showOnlyWhenNotEmpty: true
+        style: goldSoft
+
+      action:
+        label: "Ask About Brand"
+        opens: InquiryModal
+        passes:
+          contextType: brand
+          requirementType: Brand Availability
+          contextId: selectedBrand.id
+          contextName: selectedBrand.name
+
+    desktop:
+
+      layout: horizontalCarousel
+      visibleCardsToken: "carousel.desktop.visibleCards.brands"
+      controlsVisible: true
+
+    mobile:
+
+      layout: horizontalSwipeCarousel
+      visibleCardsToken: "carousel.mobile.visibleCards.brands"
+      snap: true
+      hideScrollbar: true
+
+    viewAll:
+
+      enabled: true
+      label: "View All Brands"
+      opens: BrandsModal
+
+    emptyBehaviour:
+      hideSection: true
+
+
+  IndustriesWeServe:
+
+    component: IndustriesCarousel
+    anchorId: industries
+    enabledBy: "homepage/main.sections.industries.enabled"
+    dataSource: industries
+
+    sectionContent:
+
+      title:
+        source: "homepage/main.sections.industries.title"
+        fallback: "Industries We Serve"
+
+      subtitle:
+        source: "homepage/main.sections.industries.subtitle"
+        fallback: >
+          Supporting manufacturing plants across a wide
+          range of industrial sectors.
+
+    query:
+
+      filters:
+        active: true
+        featured: true
+
+      orderBy:
+        field: sortOrder
+        direction: asc
+
+    card:
+
+      elements:
+        - IndustryIcon
+        - IndustryName
+        - ShortDescription
+
+      fields:
+        icon: icon
+        title: name
+        description: description
+
+      iconSource:
+        type: iconName
+        implementation: reusableIconMapper
+
+      fallbackIcon: factory
+
+    desktop:
+
+      layout: horizontalCarousel
+      visibleCardsToken: "carousel.desktop.visibleCards.industries"
+
+    mobile:
+
+      layout: horizontalSwipeCarousel
+      visibleCardsToken: "carousel.mobile.visibleCards.industries"
+      snap: true
+      hideScrollbar: true
+
+    interaction:
+      clickable: false
+
+    emptyBehaviour:
+      hideSection: true
+
+
+  WhyChooseUs:
+
+    component: WhyChooseUs
+    anchorId: why-choose-us
+    enabledBy: "homepage/main.sections.whyChooseUs.enabled"
+    dataSource: whyChooseUs
+
+    sectionContent:
+
+      title:
+        source: "homepage/main.sections.whyChooseUs.title"
+        fallback: "Why Choose Mukramin"
+
+      subtitle:
+        fallback: >
+          Decades of industrial experience, a wide product range
+          and support for specific brand, model and custom requirements.
+
+    query:
+
+      filters:
+        active: true
+
+      orderBy:
+        field: sortOrder
+        direction: asc
+
+    card:
+
+      elements:
+        - Icon
+        - Title
+        - Description
+
+      fields:
+        icon: icon
+        title: title
+        description: description
+
+      iconSource:
+        type: iconName
+        implementation: reusableIconMapper
+
+      fallbackIcon: checkCircle
+
+    desktop:
+
+      layout: responsiveGrid
+      columns:
+        default: 3
+        maximum: 4
+
+    mobile:
+
+      layout: responsiveCompactGrid
+      preferredColumns: 2
+      fallback: horizontalSwipeCards
+
+    interaction:
+      clickable: false
+
+    emptyBehaviour:
+      hideSection: true
+
+
+  HowItWorks:
+
+    component: HowItWorks
+    anchorId: how-it-works
+    enabledBy: "homepage/main.sections.howItWorks.enabled"
+    dataSource: howItWorks
+
+    sectionContent:
+
+      title:
+        source: "homepage/main.sections.howItWorks.title"
+        fallback: "How It Works"
+
+      subtitle:
+        fallback: >
+          Share your requirement and speak directly with the team
+          about availability, pricing and delivery.
+
+    query:
+
+      filters:
+        active: true
+
+      orderBy:
+        field: sortOrder
+        direction: asc
+
+    step:
+
+      elements:
+        - StepNumber
+        - Icon
+        - Title
+        - Description
+
+      fields:
+        icon: icon
+        title: title
+        description: description
+
+      stepNumber:
+        source: sortOrder
+
+      iconSource:
+        type: iconName
+        implementation: reusableIconMapper
+
+      fallbackIcon: arrowRight
+
+    desktop:
+
+      layout: horizontalSteps
+      connectSteps: true
+      maximumVisibleSteps: 4
+
+    mobile:
+
+      layout: horizontalSwipeCarousel
+      visibleCardsToken: "carousel.mobile.visibleCards.process"
+      snap: true
+      hideScrollbar: true
+
+    interaction:
+      clickable: false
+
+    emptyBehaviour:
+      hideSection: true
+
+
+  Location:
+
+    component: LocationSection
+    anchorId: contact
+    enabledBy: "homepage/main.sections.location.enabled"
+    dataSource: "companies/mukramin"
+
+    fields:
+      companyName: name
+      address: address
+      phone: phone
+      whatsapp: whatsapp
+      email: email
+      serviceAreas: serviceAreas
+      branches: branches
+
+    sectionContent:
+      title:
+        source: "homepage/main.sections.location.title"
+        fallback: "Visit or Contact Us"
+
+      subtitle:
+        fallback: >
+          Contact Mukramin for product availability,
+          model enquiries and custom requirements.
+
+    desktop:
+
+      layout: twoColumn
+
+      left:
+        - Address
+        - Phone
+        - WhatsApp
+        - Email
+        - ServiceAreas
+        - Branches
+        - ContactActions
+
+      right:
+        - GoogleMap
+
+    mobile:
+
+      layout: stacked
+
+      order:
+        - Address
+        - Phone
+        - WhatsApp
+        - Email
+        - ContactActions
+        - ServiceAreas
+        - Branches
+        - GoogleMap
+
+    actions:
+
+      call:
+        label: "Call Now"
+        sourceField: phone
+
+      whatsapp:
+        label: "WhatsApp"
+        sourceField: whatsapp
+
+      email:
+        label: "Email Us"
+        sourceField: email
+
+      map:
+        label: "Open in Maps"
+        source: pending
+
+    map:
+
+      implementation:
+        preferred: GoogleMapsEmbed
+        fallback: StaticMapPlaceholder
+
+      finalConfigurationPending: true
+
+      constraints:
+        - Do not invent coordinates
+        - Do not use an unrelated map image
+        - Hide map when no valid location configuration exists
+
+
+  WhatsAppCTA:
+
+    component: WhatsAppCTA
+    enabledBy: "homepage/main.sections.whatsappCta.enabled"
+    dataSource: "companies/mukramin"
+
+    content:
+
+      headline: "Need a specific belt, brand or model?"
+
+      description: >
+        Send your requirement on WhatsApp and speak directly
+        with the Mukramin team.
+
+    desktop:
+
+      layout: banner
+
+      elements:
+        - Headline
+        - Description
+        - WhatsAppButton
+
+    mobile:
+
+      layout: stacked
+
+      elements:
+        - Headline
+        - Description
+        - WhatsAppButton
+
+    action:
+
+      label: "Chat on WhatsApp"
+      sourceField: whatsapp
+      prefilledMessage: >
+        Hello Mukramin, I would like to enquire about an
+        industrial belt, brand, model number or custom requirement.
+
+
+  Footer:
+
+    component: Footer
+    enabledBy: "homepage/main.sections.footer.enabled"
+    dataSource: "companies/mukramin"
+
+    fields:
+      logo: logoWhiteUrl
+      companyName: name
+      description: description
+      phone: phone
+      whatsapp: whatsapp
+      email: email
+      address: address
+
+    desktop:
+
+      layout: multiColumn
+
+      sections:
+
+        companyInfo:
+          - WhiteLogo
+          - CompanyDescription
+          - ExperienceLabel
+
+        quickLinks:
+          - Home
+          - Products
+          - Brands
+          - Industries
+          - Contact
+
+        productLinks:
+          dataSource: categories
+          query:
+            filters:
+              active: true
+              featured: true
+            orderBy:
+              field: sortOrder
+              direction: asc
+            limit: 6
+
+        contactInfo:
+          - Address
+          - Phone
+          - WhatsApp
+          - Email
+
+    mobile:
+
+      layout: stacked
+
+      order:
+        - WhiteLogo
+        - CompanyDescription
+        - ContactInfo
+        - QuickLinks
+        - LegalLinks
+        - Copyright
+
+    legalLinks:
+      - label: "Privacy Policy"
+        path: /privacy-policy
+
+      - label: "Terms & Conditions"
+        path: /terms-and-conditions
+
+    copyright:
+      format: "© {currentYear} Mukramin Transco Belting Co. All rights reserved."
+
+
+  FloatingActions:
+
+    mobile:
+
+      whatsapp:
+
+        enabled: true
+        position: bottomRight
+        sourceField: "companies/mukramin.whatsapp"
+        label: "WhatsApp"
+        iconOnlyBelow: 380px
+
+      call:
+
+        enabled: false
+        reason: >
+          Call access is already present in the mobile header
+          and major CTA sections.
+
+    desktop:
+
+      whatsapp:
+        enabled: true
+        position: bottomRight
+        sourceField: "companies/mukramin.whatsapp"
+
+
+  integrations:
+
+    phone:
+      enabled: true
+      source: "companies/mukramin.phone"
+
+    whatsapp:
+      enabled: true
+      source: "companies/mukramin.whatsapp"
+
+    email:
+      enabled: true
+      source: "companies/mukramin.email"
+
+    firestore:
+      enabled: true
+      mode: publicRead
+
+    firebaseStorage:
+      enabled: true
+      source: FirestoreDownloadUrls
+
+    inquiryStorage:
+      enabled: false
+      reason: >
+        Public Firestore writes are currently blocked.
+        InquiryModal must use WhatsApp as the working submission
+        destination until a secure inquiry backend is implemented.
+
+
+  accessibility:
+
+    keyboardNavigation: true
+    altTextRequired: true
+    focusStates: true
+    semanticHeadingOrder: true
+    minimumTouchTarget: 44px
+    modalFocusTrap: true
+    closeModalOnEscape: true
+    restoreFocusAfterModalClose: true
+
+    imageAltText:
+
+      logo:
+        source: company.name
+
+      category:
+        format: "{category.name} supplied by Mukramin"
+
+      brand:
+        format: "{brand.name} industrial brand logo"
+
+
+  performance:
+
+    mobilePriority: true
+    lazyLoadImages: true
+    optimizeImages: true
+    avoidPermanentFirestoreListeners: true
+    parallelDataLoading: true
+    cacheStorageAssets: true
+    preventLayoutShift: true
+
+    hero:
+      loading: eager
+      fetchPriority: high
+
+    belowFoldImages:
+      loading: lazy
+
+    carousels:
+      renderOnlyLoadedItems: true
+
+
+  constraints:
+
+    - Do not hardcode homepage collection content
+    - Do not hardcode category cards
+    - Do not hardcode brand cards
+    - Do not hardcode industries
+    - Do not hardcode contact details
+    - Do not use local asset paths for production images
+    - Do not embed hero copy into hero images
+    - Do not add unapproved sections
+    - Do not reorder sections outside homepage/main configuration
+    - Do not add ecommerce, pricing, cart or checkout
+    - Do not add user accounts
+    - Do not add public file uploads
+    - Do not write inquiries directly to Firestore from the browser
+    - Do not claim ready stock or fast dispatch until confirmed
+    - Do not claim nationwide supply until confirmed
+    - Do not claim in-house manufacturing unless confirmed
+    - Preserve horizontal swipe carousels on mobile
+    - Preserve two-level modal depth

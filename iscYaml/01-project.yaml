@@ -1,0 +1,464 @@
+version: 1.0.0
+
+project:
+  name: "Industrial Seals Centre"
+  shortName: "ISC"
+  internalProjectName: "isc"
+  type: "Industrial Seals and Custom Sealing Solutions Website"
+  tier: "Tier-1"
+  status: "Content and Structure Preparation"
+
+business:
+  legalName: "Industrial Seals Centre"
+  displayName: "Industrial Seals Centre"
+  shortDisplayName: "ISC"
+  tagline: "House of Oil Seals"
+  establishedYear: 1978
+  industry: "Industrial Seals and Custom Sealing Components"
+  positioning: >
+    Supplier and custom manufacturer of oil seals, O-rings,
+    hydraulic seals, rubber components, PTFE components,
+    polyurethane seals, and engineered sealing solutions.
+  salesModel: "Inquiry Driven"
+  primaryAudience:
+    - Industrial buyers
+    - Maintenance teams
+    - Workshops
+    - Hydraulic and pneumatic service providers
+    - Machinery operators
+    - Dealers and resellers
+  businessNature:
+    confirmed:
+      - Manufacturer of selected custom sealing components
+      - Trader
+      - Supplier
+      - Dealer
+      - Stockist
+      - Wholesale supplier
+      - Retail supplier
+    notPubliclyConfirmed:
+      - Direct importer
+      - Authorised dealer
+      - Authorised distributor
+      - Authorised stockist
+      - Exporter
+  serviceRegions:
+    primary:
+      - Hyderabad
+      - Secunderabad
+      - Telangana
+      - Andhra Pradesh
+    additional:
+      - Raichur
+      - Ballari
+      - Bengaluru
+      - Kalaburagi
+      - Other regions
+  panIndiaSupply:
+    confirmed: false
+    status: "pendingClientConfirmation"
+  exportCapability:
+    confirmed: false
+    status: "pendingClientConfirmation"
+
+contact:
+  contactPerson:
+    name: "Vasu Beeram"
+    role: "pendingClientConfirmation"
+  phone:
+    primary: "9030200300"
+    secondary: "pendingClientConfirmation"
+  whatsapp:
+    number: "9030200300"
+    confirmed: false
+    status: "pendingClientConfirmation"
+  email:
+    current: "industrialsealscentre@yahoo.com"
+    domainEmail: "pendingDomainSetup"
+  address:
+    publicAddress: "pendingClientConfirmation"
+    googleMapsUrl: "pendingClientConfirmation"
+  businessHours:
+    openingTime: "pendingClientConfirmation"
+    closingTime: "pendingClientConfirmation"
+    weeklyClosingDay: "pendingClientConfirmation"
+
+assets:
+  hero:
+    desktop: "assets/hero/hero-desktop.jpg"
+    mobile: "assets/hero/hero-mobile.jpg"
+
+  logos:
+    primary: "logo/logo_primary.png"
+    white: "logo/logo_white.png"
+    favicon: "logo/favicon.png"
+    splash: "logo/logo_splash.png"
+
+  folders:
+    materials: "assets/materials/"
+    categories: "assets/categories/"
+    applicationIcons: "assets/svg/application-icons/"
+    supportIcons: "assets/svg/support-icons/"
+    trustIcons: "assets/svg/trust-icons/"
+    uploads: "inquiries/"
+
+  map:
+    image: "map/map.jpg"
+
+objective:
+  primary:
+    - Generate product availability inquiries
+    - Generate custom seal requirements
+    - Generate phone calls
+    - Generate WhatsApp conversations
+    - Receive samples, drawings, photographs, and specifications
+
+  secondary:
+    - Showcase regular industrial sealing products
+    - Highlight custom manufacturing capability
+    - Present available sealing materials
+    - Present applications and machinery served
+    - Build trust using the establishment year 1978
+    - Support dealers, resellers, workshops, and industrial buyers
+
+website:
+  architecture: "Single Page + Modals"
+  mobileFirst: true
+  responsive: true
+  ecommerce: false
+  userAccounts: false
+  checkout: false
+  inventoryManagement: false
+  publicPricing: false
+
+routes:
+  - "/"
+  - "/privacy-policy"
+  - "/terms-and-conditions"
+  - "/404"
+
+homepage:
+  sections:
+    - Header
+    - HeroBanner
+    - TrustStrip
+    - ProductCategories
+    - MaterialsWeWorkWith
+    - ApplicationsWeServe
+    - WhyChooseUs
+    - HowItWorks
+    - Location
+    - WhatsAppCTA
+    - Footer
+
+modals:
+  - CategoriesModal
+  - CategoryDetailModal
+  - MaterialsModal
+  - InquiryModal
+
+navigation:
+  desktop:
+    - Home
+    - Products
+    - Materials
+    - Applications
+    - Contact
+
+  mobile:
+    - HamburgerMenu
+    - CallNow
+    - WhatsApp
+
+userFlows:
+  categoryFlow:
+    - Homepage
+    - CategoriesModal
+    - CategoryDetailModal
+    - InquiryModal
+
+  materialFlow:
+    - Homepage
+    - MaterialsModal
+    - InquiryModal
+
+  customRequirementFlow:
+    - Homepage
+    - InquiryModal
+    - UploadAttachments
+    - SubmitInquiry
+
+  callFlow:
+    - Homepage
+    - CallNow
+
+  whatsappFlow:
+    - Homepage
+    - WhatsApp
+
+leadCapture:
+  inquiryTypes:
+    - ProductAvailability
+    - CustomRequirement
+    - GeneralInquiry
+
+  inquiryForm:
+    fields:
+      - InquiryType
+      - ProductCategory
+      - ModelReference
+      - InnerDiameter
+      - OuterDiameter
+      - Thickness
+      - Material
+      - Quantity
+      - Name
+      - PhoneNumber
+      - WhatsAppNumber
+      - Email
+      - Message
+      - Attachments
+
+    fieldRules:
+      productCategory:
+        preselectFromCategoryCard: true
+        lockWhenPreselected: true
+      modelReference:
+        required: false
+      innerDiameter:
+        required: false
+        unit: "mm"
+      outerDiameter:
+        required: false
+        unit: "mm"
+      thickness:
+        required: false
+        unit: "mm"
+      material:
+        required: false
+      quantity:
+        required: false
+      attachments:
+        required: false
+        acceptedTypes:
+          - "image/jpeg"
+          - "image/png"
+          - "application/pdf"
+
+    excludedFields:
+      - LipProfile
+      - Pressure
+      - ShaftSpeed
+      - MachineModel
+      - MandatoryProductCode
+
+    actions:
+      - SubmitInquiry
+      - CallNow
+      - WhatsApp
+
+  whatsapp:
+    enabled: true
+
+  phone:
+    enabled: true
+
+content:
+  categories:
+    initialSeedCount: 10
+    sourceFolder: "assets/categories/"
+    items:
+      - Oil Seals
+      - Crusher and Brick Seals
+      - O-Rings
+      - Rubber Cords
+      - Hydraulic Seals
+      - PU Seals
+      - PTFE and Teflon Components
+      - Nylon and Special Seals
+      - Dowty Seals
+      - Lock Nuts, Lock Washers and Circlips
+
+  materials:
+    initialSeedCount: 9
+    sourceFolder: "assets/materials/"
+    items:
+      - NBR
+      - Viton / FKM
+      - EPDM
+      - Silicone
+      - PTFE
+      - Polyurethane
+      - Neoprene
+      - Carbon-Filled PTFE
+      - Bronze-Filled PTFE
+
+  applications:
+    initialSeedCount: 8
+    sourceFolder: "assets/svg/application-icons/"
+    items:
+      - Stone Crusher Machinery
+      - Brick Manufacturing Machinery
+      - Borewells
+      - Drilling Rigs
+      - Hydraulic Cylinders
+      - Pneumatic Cylinders
+      - Infrastructure Equipment
+      - Heavy Industrial Machinery
+
+customManufacturing:
+  enabled: true
+  positioning: >
+    Custom sealing components can be developed according to
+    sample, drawing, size, or specification.
+  supportedInputs:
+    - Physical sample
+    - Photograph
+    - Drawing
+    - Dimensions
+    - Material requirement
+    - Specification
+  supportedMaterials:
+    - NBR
+    - Viton / FKM
+    - EPDM
+    - Silicone
+    - PTFE
+    - Polyurethane
+    - Neoprene
+    - Carbon-Filled PTFE
+    - Bronze-Filled PTFE
+  unsupportedMaterials:
+    - Leather
+
+claims:
+  approved:
+    - "Established in 1978"
+    - "House of Oil Seals"
+    - "Custom components from sample, drawing, size, or specification"
+    - "Oil seals, O-rings, hydraulic seals, PU seals, PTFE components, and related sealing products"
+
+  restrictedUntilConfirmed:
+    - "Direct importer"
+    - "Pan-India supplier"
+    - "Exporter"
+    - "Authorised dealer"
+    - "Authorised distributor"
+    - "Authorised stockist"
+    - "All products manufactured in-house"
+    - "ISO certified"
+    - "Food-grade certified"
+    - "Guaranteed operating temperature"
+    - "Guaranteed pressure range"
+    - "Material certificates available for every product"
+    - "Specific customer count"
+    - "Specific product count"
+    - "Same-day dispatch"
+
+designPrinciples:
+  - Mobile First
+  - Desktop and mobile layouts are independent
+  - Fast Loading
+  - Industrial Professional Appearance
+  - Established and Trustworthy
+  - Inquiry Focused
+  - Custom Manufacturing Focused
+  - No Ecommerce
+  - No Checkout
+  - No User Accounts
+  - No Inventory Management
+  - No Public Stock Count
+  - No Brand-Led Positioning
+
+technology:
+  frontend:
+    - React
+    - TypeScript
+    - TailwindCSS
+
+  backend:
+    - Firebase
+
+  database:
+    - Firestore
+
+  storage:
+    - Firebase Storage
+
+  hosting:
+    - Firebase Hosting
+
+successMetrics:
+  - Product Availability Inquiries
+  - Custom Requirement Submissions
+  - Attachment Uploads
+  - Phone Calls
+  - WhatsApp Conversations
+
+pendingClientConfirmation:
+  - Final public address
+  - Google Maps URL
+  - Domain name
+  - Domain-based email
+  - WhatsApp number confirmation
+  - Secondary phone number
+  - Business hours
+  - Weekly closing day
+  - Exact 10 mm to 500 mm size-range wording
+  - Verified material temperature ranges
+  - Material certificate process
+  - Custom minimum order quantity
+  - Custom manufacturing lead time
+  - Warranty policy
+  - Replacement policy
+  - Pan-India supply claim
+  - Export capability
+  - Direct import status
+
+mockReferences:
+  baseFolder: "mocks/"
+
+  homepage:
+    desktop:
+      mock: "mocks/01-desktop-homepage.png"
+      grid: "mocks/02-desktop-homepage-grid.png"
+
+    mobile:
+      mock: "mocks/03-mobile-homepage.png"
+      grid: "mocks/04-mobile-homepage-grid.png"
+
+  categoriesModal:
+    desktop:
+      mock: "mocks/05-desktop-categories-modal.png"
+      grid: "mocks/06-desktop-categories-modal-grid.png"
+
+    mobile:
+      mock: "mocks/07-mobile-categories-modal.png"
+      grid: "mocks/08-mobile-categories-modal-grid.png"
+
+  categoryDetail:
+    desktop:
+      mock: "mocks/09-desktop-category-detail.png"
+      grid: "mocks/10-desktop-category-detail-grid.png"
+
+    mobile:
+      mock: "mocks/11-mobile-category-detail.png"
+      grid: "mocks/12-mobile-category-detail-grid.png"
+
+  materialsModal:
+    desktop:
+      mock: "mocks/13-desktop-materials-modal.png"
+      grid: "mocks/14-desktop-materials-modal-grid.png"
+
+    mobile:
+      mock: "mocks/15-mobile-materials-modal.png"
+      grid: "mocks/16-mobile-materials-modal-grid.png"
+
+  inquiryModal:
+    desktop:
+      mock: "mocks/17-desktop-inquiry-modal.png"
+      grid: "mocks/18-desktop-inquiry-modal-grid.png"
+
+    mobile:
+      mock: "mocks/19-mobile-inquiry-modal.png"
+      grid: "mocks/20-mobile-inquiry-modal-grid.png"

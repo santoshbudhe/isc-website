@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/firebase.ts","./src/main.tsx","./src/vite-env.d.ts","./src/hooks/useindustrialwebsitedata.ts","./src/lib/firebase.ts","./src/services/industrialdataservice.ts","./src/types/industrial.ts","./src/types/inquiry.ts","./src/utils/collections.ts","./src/utils/contact.ts","./src/utils/inquiry.ts","./src/utils/sections.ts"],"version":"5.9.3"}

@@ -1,0 +1,204 @@
+version: 1.0.0
+
+firestoreSchema:
+
+  collections:
+
+    brands:
+
+      documentId: auto
+
+      fields:
+
+        name:
+          type: string
+          required: true
+
+        logo:
+          type: string
+          required: true
+
+        description:
+          type: string
+
+        displayOrder:
+          type: number
+          default: 0
+
+        active:
+          type: boolean
+          default: true
+
+        createdAt:
+          type: timestamp
+
+        updatedAt:
+          type: timestamp
+
+    categories:
+
+      documentId: auto
+
+      fields:
+
+        name:
+          type: string
+          required: true
+
+        image:
+          type: string
+          required: true
+
+        shortDescription:
+          type: string
+          required: true
+
+        detailedDescription:
+          type: string
+          required: true
+
+        keyFeatures:
+          type: array
+
+        applications:
+          type: array
+
+        displayOrder:
+          type: number
+          default: 0
+
+        active:
+          type: boolean
+          default: true
+
+        createdAt:
+          type: timestamp
+
+        updatedAt:
+          type: timestamp
+
+    industries:
+
+      documentId: auto
+
+      fields:
+
+        name:
+          type: string
+          required: true
+
+        image:
+          type: string
+
+        description:
+          type: string
+
+        displayOrder:
+          type: number
+          default: 0
+
+        active:
+          type: boolean
+          default: true
+
+        createdAt:
+          type: timestamp
+
+        updatedAt:
+          type: timestamp
+
+    inquiries:
+
+      documentId: auto
+
+      fields:
+
+        name:
+          type: string
+          required: true
+
+        phoneNumber:
+          type: string
+          required: true
+
+        requirement:
+          type: string
+          required: true
+
+        sourceType:
+          type: string
+
+        sourceName:
+          type: string
+
+        status:
+          type: string
+          default: new
+
+        notes:
+          type: string
+
+        createdAt:
+          type: timestamp
+
+        updatedAt:
+          type: timestamp
+
+  indexes:
+
+    inquiries:
+
+      - fields:
+          - status
+          - createdAt
+
+      - fields:
+          - sourceType
+          - createdAt
+
+  storage:
+
+    folders:
+
+      - brands
+      - categories
+      - industries
+      - homepage
+
+  securityRules:
+
+    publicRead:
+
+      brands: true
+      categories: true
+      industries: true
+
+    publicWrite:
+
+      brands: false
+      categories: false
+      industries: false
+
+    inquirySubmission:
+
+      create: true
+      update: false
+      delete: false
+
+  futureCollections:
+
+    disabled:
+
+      - products
+      - inventory
+      - quotations
+      - users
+      - orders
+      - reviews
+      - whatsappLogs
+
+  seedCounts:
+
+    brands: 25
+    categories: 25
+    industries: 8

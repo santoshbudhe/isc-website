@@ -1,0 +1,395 @@
+version: 1.0.0
+
+componentMap:
+
+  assets:
+
+    logos:
+      primary: logo/logo_primary.png
+      white: logo/logo_white.png
+      favicon: logo/favicon.png
+
+    hero:
+      desktop: assets/hero/hero-desktop.jpg
+      mobile: assets/hero/hero-mobile.jpg
+
+    map:
+      image: map/map.jpg
+
+    folders:
+      brands: assets/brands/
+      categories: assets/categories/
+      industryIcons: assets/svg/industry-icons/
+      supportIcons: assets/svg/support-icons/
+      trustIcons: assets/svg/trust_icons/
+
+  pages:
+
+    Homepage:
+
+      components:
+        - Header
+        - HeroBanner
+        - TrustStrip
+        - ProductCategoriesCarousel
+        - BrandsCarousel
+        - IndustriesCarousel
+        - WhyChooseUs
+        - HowItWorks
+        - LocationSection
+        - WhatsAppCTA
+        - Footer
+
+  modals:
+
+    CategoriesModal:
+
+      sourceMock:
+        desktop: mocks/05-desktop-categories-modal.png
+        mobile: mocks/07-mobile-categories-modal.png
+
+      children:
+        - ModalHeader
+        - CategorySearch
+        - CategoryGrid
+        - CategoryCard
+        - Pagination
+        - NeedHelpSection
+
+    CategoryDetailModal:
+
+      sourceMock:
+        desktop: mocks/09-desktop-category-detail.png
+        mobile: mocks/11-mobile-category-detail.png
+
+      children:
+        - BackButton
+        - CategoryHero
+        - CategoryDescription
+        - KeyFeatures
+        - ApplicationsList
+        - InquiryPanel
+
+    BrandsModal:
+
+      sourceMock:
+        desktop: mocks/13-desktop-brands-modal.png
+        mobile: mocks/15-mobile-brands-modal.png
+
+      children:
+        - ModalHeader
+        - BrandSearch
+        - BrandGrid
+        - BrandCard
+        - Pagination
+        - NeedHelpSection
+
+    InquiryModal:
+
+      sourceMock:
+        desktop: mocks/17-desktop-inquiry-modal.png
+        mobile: mocks/19-mobile-inquiry-modal.png
+
+      children:
+        - ModalHeader
+        - InquiryForm
+        - CallNowButton
+        - SubmitButton
+
+  homepageComponents:
+
+    Header:
+
+      assets:
+        logo: logo/logo_primary.png
+
+      children:
+        - Logo
+        - Navigation
+        - CallNowButton
+        - WhatsAppButton
+        - HamburgerMenu
+
+    HeroBanner:
+
+      assets:
+        desktopImage: assets/hero/hero-desktop.jpg
+        mobileImage: assets/hero/hero-mobile.jpg
+
+      children:
+        - Headline
+        - SubHeadline
+        - PrimaryCTA
+        - SecondaryCTA
+        - HeroImage
+
+    TrustStrip:
+
+      icons:
+        - assets/svg/trust_icons/52-icon-genuine.svg
+        - assets/svg/trust_icons/53-icon-delivery.svg
+        - assets/svg/trust_icons/54-icon-support.svg
+        - assets/svg/trust_icons/55-icon-trusted.svg
+
+      children:
+        - TrustItem
+
+    ProductCategoriesCarousel:
+
+      dataSource: categories
+
+      children:
+        - CategoryCard
+        - ViewAllButton
+
+    BrandsCarousel:
+
+      dataSource: brands
+
+      children:
+        - BrandCard
+        - ViewAllButton
+
+    IndustriesCarousel:
+
+      dataSource: industries
+
+      children:
+        - IndustryCard
+
+    WhyChooseUs:
+
+      icons:
+        - assets/svg/support-icons/40-icon-genuine-products.svg
+        - assets/svg/support-icons/41-icon-competitive-pricing.svg
+        - assets/svg/support-icons/42-icon-large-inventory.svg
+        - assets/svg/support-icons/43-icon-fast-dispatch.svg
+        - assets/svg/support-icons/44-icon-technical-expertise.svg
+        - assets/svg/support-icons/45-icon-oem-support.svg
+
+      children:
+        - FeatureCard
+
+    HowItWorks:
+
+      icons:
+        - assets/svg/support-icons/46-icon-send-requirement.svg
+        - assets/svg/support-icons/47-icon-get-recommendation.svg
+        - assets/svg/support-icons/48-icon-receive-quote.svg
+        - assets/svg/support-icons/49-icon-fast-delivery.svg
+
+      children:
+        - StepCard
+
+    LocationSection:
+
+      assets:
+        map: map/map.jpg
+
+      children:
+        - AddressBlock
+        - ContactBlock
+        - GoogleMap
+
+    WhatsAppCTA:
+
+      children:
+        - CTAContent
+        - WhatsAppButton
+
+    Footer:
+
+      assets:
+        logo: logo/logo_white.png
+
+      children:
+        - CompanyInfo
+        - QuickLinks
+        - CategoriesLinks
+        - ContactInfo
+
+  reusableComponents:
+
+    CategoryCard:
+
+      usedIn:
+        - Homepage
+        - CategoriesModal
+
+      props:
+        - image
+        - title
+        - shortDescription
+        - onClick
+        - onAskAvailability
+
+    BrandCard:
+
+      usedIn:
+        - Homepage
+        - BrandsModal
+
+      props:
+        - logo
+        - title
+        - shortDescription
+        - onAskAboutBrand
+
+    IndustryCard:
+
+      usedIn:
+        - Homepage
+
+      props:
+        - icon
+        - title
+        - description
+
+    FeatureCard:
+
+      usedIn:
+        - Homepage
+
+      props:
+        - icon
+        - title
+        - description
+
+    StepCard:
+
+      usedIn:
+        - Homepage
+
+      props:
+        - icon
+        - title
+        - description
+
+    InquiryForm:
+
+      usedIn:
+        - InquiryModal
+        - CategoryDetailModal
+
+      props:
+        - sourceType
+        - sourceName
+        - defaultMessage
+
+    ModalHeader:
+
+      usedIn:
+        - CategoriesModal
+        - CategoryDetailModal
+        - BrandsModal
+        - InquiryModal
+
+      props:
+        - title
+        - onClose
+
+    Pagination:
+
+      usedIn:
+        - CategoriesModal
+        - BrandsModal
+
+      props:
+        - currentPage
+        - totalPages
+        - onPageChange
+
+    NeedHelpSection:
+
+      usedIn:
+        - CategoriesModal
+        - BrandsModal
+
+      props:
+        - title
+        - callNumber
+        - whatsappNumber
+
+  sharedActions:
+
+    OpenCategoriesModal:
+      target: CategoriesModal
+
+    OpenCategoryDetail:
+      target: CategoryDetailModal
+
+    OpenBrandsModal:
+      target: BrandsModal
+
+    OpenInquiryModal:
+      target: InquiryModal
+
+    CallNow:
+      target: Phone
+
+    WhatsApp:
+      target: WhatsApp
+
+  stateManagement:
+
+    homepage:
+      - selectedCategory
+      - selectedBrand
+
+    categoriesModal:
+      - searchTerm
+      - currentPage
+
+    brandsModal:
+      - searchTerm
+      - currentPage
+
+    inquiryModal:
+      - sourceType
+      - sourceName
+      - formData
+
+  codeStructure:
+
+    pages:
+      - Homepage.tsx
+
+    components:
+      - Header.tsx
+      - HeroBanner.tsx
+      - TrustStrip.tsx
+      - ProductCategoriesCarousel.tsx
+      - BrandsCarousel.tsx
+      - IndustriesCarousel.tsx
+      - WhyChooseUs.tsx
+      - HowItWorks.tsx
+      - LocationSection.tsx
+      - WhatsAppCTA.tsx
+      - Footer.tsx
+
+    modals:
+      - CategoriesModal.tsx
+      - CategoryDetailModal.tsx
+      - BrandsModal.tsx
+      - InquiryModal.tsx
+
+    cards:
+      - CategoryCard.tsx
+      - BrandCard.tsx
+      - IndustryCard.tsx
+      - FeatureCard.tsx
+      - StepCard.tsx
+
+    forms:
+      - InquiryForm.tsx
+
+  implementationRules:
+
+    - Use supplied assets only
+    - Preserve mock layouts exactly
+    - Desktop and mobile implementations are independent
+    - No redesign
+    - No additional sections
+    - No placeholder images
+    - All inquiries route to Firestore
+    - All CTA buttons support Phone and WhatsApp actions

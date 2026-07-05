@@ -1,0 +1,227 @@
+version: 1.0.0
+
+siteMap:
+
+  routes:
+
+    home:
+      path: /
+      type: page
+
+    privacyPolicy:
+      path: /privacy-policy
+      type: page
+
+    termsAndConditions:
+      path: /terms-and-conditions
+      type: page
+
+    notFound:
+      path: /404
+      type: page
+
+  homepage:
+    title: "Bearing N Bearings Home"
+
+    sections:
+
+      - id: header
+        component: Header
+
+      - id: hero
+        component: HeroBanner
+
+      - id: trustStrip
+        component: TrustStrip
+
+      - id: categories
+        component: ProductCategoriesCarousel
+
+      - id: brands
+        component: BrandsCarousel
+
+      - id: industries
+        component: IndustriesCarousel
+
+      - id: whyChooseUs
+        component: WhyChooseUs
+
+      - id: howItWorks
+        component: HowItWorks
+
+      - id: location
+        component: LocationSection
+
+      - id: whatsappCTA
+        component: WhatsAppCTA
+
+      - id: footer
+        component: Footer
+
+modals:
+
+  categoriesModal:
+
+    component: CategoriesModal
+
+    opensFrom:
+      - Homepage.ProductCategoriesCarousel
+
+    actions:
+
+      categoryCardClick:
+        opens: CategoryDetailModal
+
+      search:
+        filters:
+          - CategoryName
+
+  categoryDetailModal:
+
+    component: CategoryDetailModal
+
+    opensFrom:
+      - CategoriesModal.CategoryCard
+
+    actions:
+
+      askAvailability:
+        opens: InquiryModal
+
+      back:
+        returnsTo: CategoriesModal
+
+  brandsModal:
+
+    component: BrandsModal
+
+    opensFrom:
+      - Homepage.BrandsCarousel
+
+    actions:
+
+      askAboutBrand:
+        opens: InquiryModal
+
+      search:
+        filters:
+          - BrandName
+
+  inquiryModal:
+
+    component: InquiryModal
+
+    opensFrom:
+      - CategoryDetailModal
+      - BrandsModal
+      - HeroBanner
+
+    actions:
+
+      submitInquiry:
+        destination: Firestore
+
+      callNow:
+        destination: Phone
+
+      close:
+        returnsTo: PreviousScreen
+
+homepageInteractions:
+
+  categories:
+
+    visibleItems:
+      desktop: 6
+      mobile: 4
+
+    action:
+      viewAll:
+        opens: CategoriesModal
+
+  brands:
+
+    visibleItems:
+      desktop: 8
+      mobile: 6
+
+    action:
+      viewAll:
+        opens: BrandsModal
+
+  industries:
+
+    visibleItems:
+      desktop: 6
+      mobile: 4
+
+    action:
+      carouselOnly: true
+
+  hero:
+
+    primaryCTA:
+      opens: InquiryModal
+
+    secondaryCTA:
+      action: CallNow
+
+mobileBehavior:
+
+  navigation:
+    type: Hamburger
+
+  categories:
+    type: HorizontalCarousel
+
+  brands:
+    type: HorizontalCarousel
+
+  industries:
+    type: HorizontalCarousel
+
+  howItWorks:
+    type: HorizontalCarousel
+
+  whyChooseUs:
+    type: Grid2x3
+
+desktopBehavior:
+
+  categories:
+    type: HorizontalCarousel
+
+  brands:
+    type: HorizontalCarousel
+
+  industries:
+    type: HorizontalCarousel
+
+  whyChooseUs:
+    type: Grid3x2
+
+  howItWorks:
+    type: HorizontalSteps
+
+leadFlow:
+
+  path1:
+    - Homepage
+    - CategoriesModal
+    - CategoryDetailModal
+    - InquiryModal
+    - SubmitInquiry
+
+  path2:
+    - Homepage
+    - BrandsModal
+    - InquiryModal
+    - SubmitInquiry
+
+  path3:
+    - Homepage
+    - CallNow
+
+  path4:
+    - Homepage
+    - WhatsApp

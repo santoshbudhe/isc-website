@@ -1,0 +1,486 @@
+# File: 05-categories-modal.yaml
+
+version: 2.0.0
+
+categoriesModal:
+
+  componentName: CategoriesModal
+  architecture: Database Driven
+  dataSource: Firestore
+  collection: categories
+  maximumModalDepth: 2
+
+  trigger:
+
+    sources:
+      - Homepage.ProductCategories.ViewAll
+      - Header.Products
+      - MobileMenu.Products
+
+    action: openModal
+
+  query:
+
+    filters:
+      active: true
+
+    orderBy:
+      field: sortOrder
+      direction: asc
+
+    loadingMode: oneTimeRead
+    realtimeListenerRequired: false
+
+  modal:
+
+    desktop:
+      widthToken: "modal.desktop.width"
+      maxWidthToken: "modal.desktop.maxWidth"
+      maxHeightToken: "modal.desktop.maxHeight"
+      borderRadiusToken: "modal.desktop.borderRadius"
+      centered: true
+
+    tablet:
+      widthToken: "modal.tablet.width"
+      maxHeightToken: "modal.tablet.maxHeight"
+      borderRadiusToken: "modal.tablet.borderRadius"
+
+    mobile:
+      fullScreen: true
+      width: 100%
+      height: 100%
+      maxHeight: 100vh
+      borderRadius: 0px
+
+    overlay:
+      token: "modal.overlay.background"
+      closeOnBackdropClick: true
+
+    closeBehaviour:
+      closeOnEscape: true
+      restoreFocusToTrigger: true
+      closeButtonAlwaysVisible: true
+
+  header:
+
+    sticky: true
+
+    title:
+      value: "All Product Categories"
+
+    subtitle:
+      value: >
+        Browse industrial belts, pulleys, couplings,
+        conveyor products and related components.
+
+    elements:
+      - Title
+      - Subtitle
+      - SearchInput
+      - CloseButton
+
+    closeButton:
+      ariaLabel: "Close product categories"
+      position:
+        desktop: topRight
+        mobile: topRight
+
+  search:
+
+    enabled: true
+    mode: clientSide
+    debounceMs: 150
+
+    placeholder: "Search product categories"
+
+    searchFields:
+      - name
+      - description
+
+    matching:
+      caseSensitive: false
+      trimInput: true
+      partialMatch: true
+
+    reset:
+      showClearButton: true
+      clearWhenModalCloses: true
+
+    noResults:
+
+      title: "No product categories found"
+
+      description: >
+        Try a different product name, brand or model,
+        or contact Mukramin directly.
+
+      actions:
+        - label: "WhatsApp Mukramin"
+          action: WhatsApp
+
+        - label: "Call Now"
+          action: CallNow
+
+  pagination:
+
+    enabled: true
+    mode: clientSide
+
+    desktop:
+      cardsPerPage: 6
+
+    tablet:
+      cardsPerPage: 6
+
+    mobile:
+      cardsPerPage: 4
+
+    resetRules:
+      - Return to page one after changing the search term
+      - Return to page one each time the modal opens
+
+    controls:
+      previousLabel: "Previous"
+      nextLabel: "Next"
+      showPageNumbers: true
+      hideWhenSinglePage: true
+
+  layout:
+
+    desktop:
+      type: grid
+      columns: 3
+      rows: 2
+      gap: 24px
+
+    tablet:
+      type: grid
+      columns: 2
+      rows: 3
+      gap: 18px
+
+    mobile:
+      type: grid
+      columns: 2
+      rows: 2
+      gap: 12px
+
+  categoryCard:
+
+    component: CategoryCard
+    clickable: true
+
+    fields:
+      id: id
+      name: name
+      description: description
+      image: imageUrl
+      sortOrder: sortOrder
+      active: active
+      featured: featured
+
+    elements:
+      - CategoryImage
+      - CategoryName
+      - ShortDescription
+      - AskAvailabilityButton
+
+    image:
+
+      sourceField: imageUrl
+      required: true
+      objectFit: cover
+      loading: lazy
+
+      altText:
+        format: "{category.name} supplied by Mukramin"
+
+      fallback:
+        backgroundToken: "colors.neutral.surface"
+        icon: package
+        label: "Product image unavailable"
+
+    categoryName:
+
+      sourceField: name
+      required: true
+      maxLines:
+        desktop: 2
+        mobile: 2
+
+    shortDescription:
+
+      sourceField: description
+      required: false
+      maxLength: 120
+      maxLines:
+        desktop: 3
+        mobile: 2
+
+      fallback: >
+        Contact Mukramin to check product,
+        brand and model availability.
+
+    actions:
+
+      cardClick:
+
+        opens: CategoryDetailModal
+
+        passes:
+          categoryId: selectedCategory.id
+          categoryName: selectedCategory.name
+          categoryDescription: selectedCategory.description
+          categoryImageUrl: selectedCategory.imageUrl
+
+      askAvailability:
+
+        label: "Ask Availability"
+        opens: InquiryModal
+
+        preventCardClickPropagation: true
+
+        passes:
+          contextType: category
+          contextId: selectedCategory.id
+          contextName: selectedCategory.name
+          requirementType: Product Availability
+
+      whatsapp:
+
+        enabled: false
+        reason: >
+          Keep the card compact. WhatsApp remains available
+          through the detail modal and Need Help section.
+
+  categoryDetailNavigation:
+
+    enabled: true
+    modalDepth: 2
+
+    behaviour:
+      - Opening CategoryDetailModal keeps CategoriesModal state available
+      - Back returns to the same search term and pagination page
+      - Closing CategoryDetailModal directly returns to CategoriesModal
+      - Closing CategoriesModal returns to its original page trigger
+
+  inquiryContext:
+
+    source: category
+
+    payload:
+      contextType: category
+      contextId: selectedCategory.id
+      contextName: selectedCategory.name
+      requirementType: Product Availability
+
+      defaultMessage: >
+        I would like to check availability for
+        {selectedCategory.name}. Please share available brands,
+        model options, pricing and delivery details.
+
+  footer:
+
+    sticky:
+      desktop: false
+      mobile: true
+
+    elements:
+      - Pagination
+      - NeedHelpSection
+
+  needHelpSection:
+
+    title: "Cannot find the belt or component you need?"
+
+    description: >
+      Contact Mukramin with the product type, brand,
+      model number or machine requirement.
+
+    actions:
+
+      callNow:
+        label: "Call Now"
+        action: Phone
+        source: "companies/mukramin.phone"
+
+      whatsapp:
+        label: "WhatsApp"
+        action: WhatsApp
+        source: "companies/mukramin.whatsapp"
+
+        prefilledMessage: >
+          Hello Mukramin, I could not find the industrial belt
+          or component I need on the website. I would like help
+          checking availability.
+
+      modelNumber:
+        label: "Send Model Number"
+        opens: InquiryModal
+
+        passes:
+          contextType: model-number
+          requirementType: Belt Model Enquiry
+
+  firestore:
+
+    collection: categories
+
+    fields:
+
+      id:
+        type: string
+        source: documentId
+        required: true
+
+      name:
+        type: string
+        required: true
+
+      description:
+        type: string
+        required: false
+        default: ""
+
+      imageUrl:
+        type: string
+        required: true
+
+      sortOrder:
+        type: number
+        required: true
+
+      featured:
+        type: boolean
+        required: true
+        default: true
+
+      active:
+        type: boolean
+        required: true
+        default: true
+
+      createdAt:
+        type: string
+        required: false
+
+      updatedAt:
+        type: string
+        required: false
+
+    compatibilityRules:
+      - Use description, not shortDescription
+      - Use imageUrl, not image
+      - Use sortOrder, not displayOrder
+      - Do not expect applications unless the schema is extended later
+      - Do not expect detailedDescription unless the schema is extended later
+
+  loadingState:
+
+    component: CategoryGridSkeleton
+    cardCount:
+      desktop: 6
+      mobile: 4
+
+    preserveLayout: true
+
+  errorState:
+
+    title: "Product categories could not be loaded."
+
+    description: >
+      Please try again or contact Mukramin directly.
+
+    actions:
+      - label: "Try Again"
+        action: ReloadCategories
+
+      - label: "WhatsApp"
+        action: WhatsApp
+
+  emptyState:
+
+    title: "No product categories are currently listed."
+
+    description: >
+      Contact Mukramin directly with your product,
+      belt or model requirement.
+
+    actions:
+      - label: "WhatsApp Mukramin"
+        action: WhatsApp
+
+      - label: "Call Now"
+        action: CallNow
+
+  mobileBehavior:
+
+    preserveDesktopContent: true
+    fullScreen: true
+    headerSticky: true
+    searchSticky: true
+    closeButtonSticky: true
+    footerSticky: true
+    bodyScrollable: true
+
+    grid:
+      columns: 2
+      cardWidth: fluid
+
+    safeAreas:
+      respectTopInset: true
+      respectBottomInset: true
+
+  desktopBehavior:
+
+    centered: true
+    bodyScrollable: true
+    headerSticky: true
+    closeButtonSticky: true
+    footerSticky: false
+
+  accessibility:
+
+    role: dialog
+    ariaModal: true
+    ariaLabelledBy: categories-modal-title
+    keyboardNavigation: true
+    focusTrap: true
+    closeOnEscape: true
+    restoreFocusOnClose: true
+
+    card:
+      keyboardActivatable: true
+      enterOpensDetail: true
+      spaceOpensDetail: true
+
+    search:
+      label: "Search product categories"
+
+    pagination:
+      announcePageChanges: true
+
+  performance:
+
+    lazyLoadImages: true
+    paginateResults: true
+    clientSideSearch: true
+    avoidDuplicateFirestoreReads: true
+    reuseHomepageCategoryDataWhenAvailable: true
+
+    cache:
+      modalSession: true
+
+  constraints:
+
+    - Do not hardcode category data
+    - Do not read product categories from local arrays
+    - Do not use local image paths in production
+    - Do not show inactive categories
+    - Do not require featured true inside the modal
+    - Do not add price or stock quantity fields
+    - Do not add ecommerce actions
+    - Do not add public file uploads
+    - Do not exceed two levels of modal depth
+    - Preserve search and pagination state when returning from detail
+    - Use the existing Firestore category field names

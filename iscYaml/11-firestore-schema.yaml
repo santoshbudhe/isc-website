@@ -1,0 +1,210 @@
+version: 1.0.0
+
+firestoreSchema:
+  collections:
+    materials:
+      documentId: auto
+      fields:
+        name:
+          type: string
+          required: true
+        visual:
+          type: string
+        description:
+          type: string
+          required: true
+        commonUses:
+          type: array
+        notes:
+          type: string
+        displayOrder:
+          type: number
+          default: 0
+        active:
+          type: boolean
+          default: true
+        createdAt:
+          type: timestamp
+        updatedAt:
+          type: timestamp
+
+    categories:
+      documentId: auto
+      fields:
+        name:
+          type: string
+          required: true
+        image:
+          type: string
+          required: true
+        shortDescription:
+          type: string
+          required: true
+        detailedDescription:
+          type: string
+          required: true
+        keyFeatures:
+          type: array
+        applications:
+          type: array
+        materials:
+          type: array
+        displayOrder:
+          type: number
+          default: 0
+        active:
+          type: boolean
+          default: true
+        createdAt:
+          type: timestamp
+        updatedAt:
+          type: timestamp
+
+    applications:
+      documentId: auto
+      fields:
+        name:
+          type: string
+          required: true
+        icon:
+          type: string
+        description:
+          type: string
+        displayOrder:
+          type: number
+          default: 0
+        active:
+          type: boolean
+          default: true
+        createdAt:
+          type: timestamp
+        updatedAt:
+          type: timestamp
+
+    inquiries:
+      documentId: auto
+      fields:
+        inquiryType:
+          type: string
+          required: true
+          allowedValues:
+            - ProductAvailability
+            - CustomRequirement
+            - GeneralInquiry
+        categoryId:
+          type: string
+        categoryName:
+          type: string
+        materialId:
+          type: string
+        materialName:
+          type: string
+        modelReference:
+          type: string
+        innerDiameter:
+          type: number
+        outerDiameter:
+          type: number
+        thickness:
+          type: number
+        quantity:
+          type: number
+        name:
+          type: string
+          required: true
+        phoneNumber:
+          type: string
+          required: true
+        whatsappNumber:
+          type: string
+        email:
+          type: string
+        message:
+          type: string
+        attachments:
+          type: array
+        sourceType:
+          type: string
+        sourceName:
+          type: string
+        status:
+          type: string
+          default: new
+        notes:
+          type: string
+        createdAt:
+          type: timestamp
+        updatedAt:
+          type: timestamp
+
+  indexes:
+    inquiries:
+      - fields:
+          - status
+          - createdAt
+      - fields:
+          - inquiryType
+          - createdAt
+      - fields:
+          - categoryName
+          - createdAt
+
+  storage:
+    folders:
+      - logo
+      - hero
+      - materials
+      - categories
+      - applications
+      - homepage
+      - map
+      - inquiries/{inquiryId}/attachments
+
+    inquiryAttachments:
+      pathPattern: "inquiries/{inquiryId}/attachments/{fileName}"
+      allowedMimeTypes:
+        - image/jpeg
+        - image/png
+        - application/pdf
+      maxFileSizeMb: 10
+      maxFilesPerInquiry: 5
+
+  securityRules:
+    publicRead:
+      materials: true
+      categories: true
+      applications: true
+
+    publicWrite:
+      materials: false
+      categories: false
+      applications: false
+
+    inquirySubmission:
+      create: true
+      read: false
+      update: false
+      delete: false
+
+    inquiryAttachments:
+      create: true
+      read: false
+      update: false
+      delete: false
+      validateLinkedInquiry: true
+
+  futureCollections:
+    disabled:
+      - products
+      - inventory
+      - quotations
+      - users
+      - orders
+      - reviews
+      - whatsappLogs
+      - materialCertificates
+
+  seedCounts:
+    materials: 9
+    categories: 10
+    applications: 8

@@ -1,0 +1,1015 @@
+# File: 03-design-tokens.yaml
+
+version: 2.0.0
+
+designTokens:
+
+  breakpoints:
+
+    mobile:
+      min: 320
+      max: 767
+
+    tablet:
+      min: 768
+      max: 1023
+
+    desktop:
+      min: 1024
+      max: 1439
+
+    wide:
+      min: 1440
+
+
+  container:
+
+    desktop:
+      maxWidth: 1440px
+      paddingX: 80px
+
+    tablet:
+      maxWidth: 100%
+      paddingX: 40px
+
+    mobile:
+      maxWidth: 100%
+      paddingX: 16px
+
+
+  colors:
+
+    brand:
+
+      primary:
+        value: "#7A1F2B"
+        usage:
+          - Primary buttons
+          - Active navigation
+          - Section accents
+          - Card highlights
+          - Modal accents
+
+      primaryDark:
+        value: "#4E111B"
+        usage:
+          - Header text emphasis
+          - Dark button hover
+          - Footer accents
+          - Hero overlays
+
+      primaryLight:
+        value: "#A84755"
+        usage:
+          - Hover states
+          - Decorative elements
+          - Soft icon backgrounds
+
+      gold:
+        value: "#D3A33B"
+        usage:
+          - Brand highlights
+          - Eyebrow text
+          - Trust accents
+          - Premium borders
+          - Custom solutions section
+
+      goldDark:
+        value: "#A7791F"
+        usage:
+          - Gold button hover
+          - Dark gold text
+          - Strong accent borders
+
+      goldLight:
+        value: "#F3E2B8"
+        usage:
+          - Soft accent backgrounds
+          - Badge backgrounds
+          - Highlight cards
+
+
+    neutral:
+
+      background:
+        value: "#FFFFFF"
+
+      surface:
+        value: "#F8F6F3"
+
+      surfaceWarm:
+        value: "#F4EFE8"
+
+      surfaceDark:
+        value: "#211C1D"
+
+      surfaceDarker:
+        value: "#151112"
+
+      border:
+        value: "#E6DED7"
+
+      borderStrong:
+        value: "#CDBFB4"
+
+      textPrimary:
+        value: "#241F20"
+
+      textSecondary:
+        value: "#6E6465"
+
+      textMuted:
+        value: "#928789"
+
+      textOnDark:
+        value: "#FFFFFF"
+
+      textOnGold:
+        value: "#241F20"
+
+
+    functional:
+
+      success:
+        value: "#15803D"
+
+      warning:
+        value: "#D97706"
+
+      error:
+        value: "#B42318"
+
+      info:
+        value: "#2563EB"
+
+      whatsapp:
+        value: "#25D366"
+
+      whatsappDark:
+        value: "#128C4A"
+
+      phone:
+        value: "#7A1F2B"
+
+      focus:
+        value: "#D3A33B"
+
+
+    overlays:
+
+      heroDesktop:
+        value: >
+          linear-gradient(
+            90deg,
+            rgba(20, 14, 15, 0.94) 0%,
+            rgba(30, 20, 21, 0.82) 38%,
+            rgba(30, 20, 21, 0.42) 66%,
+            rgba(30, 20, 21, 0.18) 100%
+          )
+
+      heroMobile:
+        value: >
+          linear-gradient(
+            180deg,
+            rgba(17, 12, 13, 0.82) 0%,
+            rgba(17, 12, 13, 0.66) 48%,
+            rgba(17, 12, 13, 0.9) 100%
+          )
+
+      modal:
+        value: "rgba(15, 10, 11, 0.68)"
+
+      imageBottom:
+        value: >
+          linear-gradient(
+            180deg,
+            rgba(20, 14, 15, 0) 35%,
+            rgba(20, 14, 15, 0.8) 100%
+          )
+
+
+  typography:
+
+    fontFamily:
+      primary: "Inter, Arial, sans-serif"
+      heading: "Inter, Arial, sans-serif"
+      brandFallback: "Georgia, serif"
+
+    fontWeights:
+      regular: 400
+      medium: 500
+      semibold: 600
+      bold: 700
+      extraBold: 800
+
+    heroEyebrow:
+
+      desktop:
+        size: 15px
+        lineHeight: 22px
+        weight: 700
+        letterSpacing: 0.08em
+        textTransform: uppercase
+
+      mobile:
+        size: 13px
+        lineHeight: 18px
+        weight: 700
+        letterSpacing: 0.07em
+        textTransform: uppercase
+
+
+    heroTitle:
+
+      desktop:
+        size: 56px
+        lineHeight: 64px
+        weight: 800
+        maxWidth: 720px
+
+      tablet:
+        size: 44px
+        lineHeight: 52px
+        weight: 800
+
+      mobile:
+        size: 32px
+        lineHeight: 38px
+        weight: 800
+        maxWidth: 340px
+
+
+    heroDescription:
+
+      desktop:
+        size: 18px
+        lineHeight: 28px
+        weight: 400
+        maxWidth: 620px
+
+      mobile:
+        size: 15px
+        lineHeight: 23px
+        weight: 400
+        maxWidth: 330px
+
+
+    sectionEyebrow:
+
+      desktop:
+        size: 14px
+        lineHeight: 20px
+        weight: 700
+        letterSpacing: 0.08em
+        textTransform: uppercase
+
+      mobile:
+        size: 12px
+        lineHeight: 18px
+        weight: 700
+        letterSpacing: 0.07em
+        textTransform: uppercase
+
+
+    sectionTitle:
+
+      desktop:
+        size: 36px
+        lineHeight: 44px
+        weight: 700
+
+      tablet:
+        size: 30px
+        lineHeight: 38px
+        weight: 700
+
+      mobile:
+        size: 24px
+        lineHeight: 31px
+        weight: 700
+
+
+    sectionSubtitle:
+
+      desktop:
+        size: 16px
+        lineHeight: 25px
+        weight: 400
+        maxWidth: 680px
+
+      mobile:
+        size: 14px
+        lineHeight: 21px
+        weight: 400
+        maxWidth: 340px
+
+
+    cardTitle:
+
+      desktop:
+        size: 19px
+        lineHeight: 26px
+        weight: 700
+
+      mobile:
+        size: 16px
+        lineHeight: 22px
+        weight: 700
+
+
+    cardDescription:
+
+      desktop:
+        size: 15px
+        lineHeight: 23px
+        weight: 400
+
+      mobile:
+        size: 13px
+        lineHeight: 19px
+        weight: 400
+
+
+    body:
+
+      desktop:
+        size: 16px
+        lineHeight: 25px
+        weight: 400
+
+      mobile:
+        size: 15px
+        lineHeight: 22px
+        weight: 400
+
+
+    small:
+      size: 14px
+      lineHeight: 20px
+      weight: 400
+
+    caption:
+      size: 12px
+      lineHeight: 17px
+      weight: 500
+
+    button:
+      desktop:
+        size: 15px
+        lineHeight: 20px
+        weight: 700
+
+      mobile:
+        size: 14px
+        lineHeight: 19px
+        weight: 700
+
+
+  spacing:
+
+    zero: 0px
+    xxs: 2px
+    xs: 4px
+    sm: 8px
+    md: 16px
+    lg: 24px
+    xl: 32px
+    xxl: 48px
+    xxxl: 64px
+
+    section:
+      desktop: 88px
+      tablet: 72px
+      mobile: 56px
+
+    sectionCompact:
+      desktop: 64px
+      mobile: 40px
+
+    cardPadding:
+      desktop: 24px
+      mobile: 16px
+
+    modalPadding:
+      desktop: 32px
+      mobile: 18px
+
+
+  borderRadius:
+
+    xs: 4px
+    sm: 8px
+    md: 12px
+    lg: 16px
+    xl: 24px
+    pill: 999px
+    circle: 50%
+
+
+  borders:
+
+    subtle:
+      width: 1px
+      style: solid
+      color: border
+
+    strong:
+      width: 1px
+      style: solid
+      color: borderStrong
+
+    brand:
+      width: 1px
+      style: solid
+      color: primary
+
+    gold:
+      width: 1px
+      style: solid
+      color: gold
+
+
+  shadows:
+
+    card:
+      value: "0 6px 20px rgba(39, 26, 28, 0.08)"
+
+    cardHover:
+      value: "0 12px 30px rgba(39, 26, 28, 0.14)"
+
+    modal:
+      value: "0 24px 70px rgba(15, 10, 11, 0.30)"
+
+    buttonPrimary:
+      value: "0 6px 18px rgba(122, 31, 43, 0.28)"
+
+    buttonGold:
+      value: "0 6px 18px rgba(211, 163, 59, 0.26)"
+
+    header:
+      value: "0 2px 14px rgba(39, 26, 28, 0.08)"
+
+    floatingAction:
+      value: "0 8px 24px rgba(18, 140, 74, 0.28)"
+
+    none:
+      value: none
+
+
+  buttons:
+
+    shared:
+      borderRadius: md
+      transition: "background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease"
+      focusRing:
+        width: 3px
+        color: focus
+        offset: 2px
+
+      height:
+        desktop: 48px
+        mobile: 44px
+
+      paddingX:
+        desktop: 24px
+        mobile: 18px
+
+      iconGap: 8px
+
+
+    primary:
+      background: primary
+      backgroundHover: primaryDark
+      textColor: textOnDark
+      borderColor: primary
+      shadow: buttonPrimary
+
+    secondary:
+      background: background
+      backgroundHover: surfaceWarm
+      textColor: primary
+      borderColor: primary
+      shadow: none
+
+    gold:
+      background: gold
+      backgroundHover: goldDark
+      textColor: textOnGold
+      borderColor: gold
+      shadow: buttonGold
+
+    whatsapp:
+      background: whatsapp
+      backgroundHover: whatsappDark
+      textColor: textOnDark
+      borderColor: whatsapp
+      shadow: floatingAction
+
+    darkOverlay:
+      background: "rgba(255,255,255,0.10)"
+      backgroundHover: "rgba(255,255,255,0.18)"
+      textColor: textOnDark
+      borderColor: "rgba(255,255,255,0.52)"
+      shadow: none
+
+    text:
+      background: transparent
+      backgroundHover: surfaceWarm
+      textColor: primary
+      borderColor: transparent
+      shadow: none
+
+
+  header:
+
+    desktop:
+      height: 82px
+      background: "rgba(255,255,255,0.96)"
+      backdropBlur: 12px
+      logoMaxWidth: 210px
+      shadow: header
+
+    mobile:
+      height: 68px
+      background: "rgba(255,255,255,0.97)"
+      backdropBlur: 10px
+      logoMaxWidth: 155px
+      shadow: header
+
+    navigation:
+      textColor: textPrimary
+      hoverColor: primary
+      activeColor: primary
+      fontWeight: 600
+
+
+  hero:
+
+    desktop:
+      minHeight: 610px
+      maxHeight: 760px
+      contentMaxWidth: 720px
+      contentAlignment: left
+      verticalAlignment: center
+      imageFit: cover
+      imagePosition: center
+      overlay: heroDesktop
+
+    tablet:
+      minHeight: 560px
+      contentMaxWidth: 600px
+      imageFit: cover
+      imagePosition: center
+
+    mobile:
+      minHeight: 620px
+      maxHeight: none
+      contentMaxWidth: 350px
+      contentAlignment: left
+      verticalAlignment: center
+      imageFit: cover
+      imagePosition: center
+      overlay: heroMobile
+      contentPaddingTop: 72px
+      contentPaddingBottom: 48px
+
+    textColor:
+      eyebrow: gold
+      title: textOnDark
+      description: "#F2EDEE"
+
+    buttons:
+      desktopLayout: horizontal
+      mobileLayout: horizontal
+      mobileAllowWrap: true
+      gap: 12px
+
+
+  cards:
+
+    shared:
+      background: background
+      border: subtle
+      shadow: card
+      hoverShadow: cardHover
+      borderRadius: lg
+      overflow: hidden
+      transition: "transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease"
+
+    categoryCard:
+
+      desktop:
+        width: 300px
+        minWidth: 300px
+        imageHeight: 178px
+        contentMinHeight: 108px
+
+      tablet:
+        width: 250px
+        minWidth: 250px
+        imageHeight: 150px
+
+      mobile:
+        width: 170px
+        minWidth: 170px
+        imageHeight: 118px
+        contentMinHeight: 92px
+
+      imageFit: cover
+      imageBackground: surface
+      borderRadius: lg
+      titleLines: 2
+
+
+    brandCard:
+
+      desktop:
+        width: 250px
+        minWidth: 250px
+        height: 154px
+        logoMaxWidth: 170px
+        logoMaxHeight: 72px
+
+      tablet:
+        width: 210px
+        minWidth: 210px
+        height: 140px
+
+      mobile:
+        width: 150px
+        minWidth: 150px
+        height: 120px
+        logoMaxWidth: 110px
+        logoMaxHeight: 54px
+
+      background: background
+      borderRadius: lg
+      logoFit: contain
+
+
+    industryCard:
+
+      desktop:
+        width: 230px
+        minWidth: 230px
+        height: 150px
+
+      mobile:
+        width: 152px
+        minWidth: 152px
+        height: 122px
+
+      background: surface
+      iconBackground: goldLight
+      borderRadius: lg
+
+
+    trustCard:
+
+      desktop:
+        minWidth: 220px
+        minHeight: 104px
+
+      mobile:
+        width: 176px
+        minWidth: 176px
+        minHeight: 94px
+
+      background: background
+      borderRadius: md
+      iconColor: gold
+      titleColor: textPrimary
+      subtitleColor: textSecondary
+
+
+    whyChooseUsCard:
+
+      desktop:
+        minHeight: 190px
+
+      mobile:
+        minHeight: 160px
+
+      background: background
+      iconBackground: goldLight
+      iconColor: primary
+      borderRadius: lg
+
+
+    processCard:
+
+      desktop:
+        width: 260px
+        minWidth: 260px
+        minHeight: 170px
+
+      mobile:
+        width: 180px
+        minWidth: 180px
+        minHeight: 154px
+
+      stepNumberBackground: primary
+      stepNumberColor: textOnDark
+      borderRadius: lg
+
+
+  customSolutions:
+
+    background: surfaceDark
+    textColor: textOnDark
+    eyebrowColor: gold
+    borderAccent: gold
+
+    desktop:
+      layout: twoColumn
+      minHeight: 360px
+      contentPadding: 48px
+      borderRadius: xl
+
+    mobile:
+      layout: stacked
+      contentPadding: 24px
+      borderRadius: lg
+
+    decorativeGlow:
+      value: "radial-gradient(circle, rgba(211,163,59,0.20) 0%, rgba(211,163,59,0) 68%)"
+
+
+  sections:
+
+    default:
+      background: background
+      titleColor: textPrimary
+      subtitleColor: textSecondary
+
+    alternate:
+      background: surface
+      titleColor: textPrimary
+      subtitleColor: textSecondary
+
+    dark:
+      background: surfaceDark
+      titleColor: textOnDark
+      subtitleColor: "#DED5D6"
+
+    heading:
+      alignmentDesktop: center
+      alignmentMobile: left
+      marginBottom:
+        desktop: 40px
+        mobile: 24px
+
+
+  modal:
+
+    overlay:
+      background: modal
+      backdropBlur: 4px
+
+    desktop:
+      width: 1100px
+      maxWidth: "calc(100vw - 64px)"
+      maxHeight: 88vh
+      borderRadius: xl
+      background: background
+      padding: 32px
+
+    tablet:
+      width: "calc(100vw - 48px)"
+      maxHeight: 90vh
+      borderRadius: xl
+      padding: 24px
+
+    mobile:
+      width: 100%
+      height: 100%
+      maxHeight: 100vh
+      borderRadius: 0px
+      background: background
+      padding: 18px
+
+    header:
+      minHeight: 56px
+      borderBottom: subtle
+
+    closeButton:
+      size:
+        desktop: 42px
+        mobile: 40px
+      background: surface
+      hoverBackground: surfaceWarm
+      iconColor: textPrimary
+      borderRadius: circle
+
+    body:
+      overflowY: auto
+
+    footer:
+      sticky: true
+      background: background
+      borderTop: subtle
+
+
+  forms:
+
+    label:
+      color: textPrimary
+      size: 14px
+      weight: 600
+      marginBottom: 6px
+
+    input:
+      height: 46px
+      background: background
+      textColor: textPrimary
+      placeholderColor: textMuted
+      borderColor: borderStrong
+      focusBorderColor: primary
+      focusRingColor: goldLight
+      borderRadius: md
+      paddingX: 14px
+
+    textarea:
+      minHeight: 120px
+      resize: vertical
+      background: background
+      borderColor: borderStrong
+      focusBorderColor: primary
+      borderRadius: md
+      padding: 14px
+
+    select:
+      height: 46px
+      background: background
+      borderColor: borderStrong
+      borderRadius: md
+
+    error:
+      textColor: error
+      size: 13px
+      marginTop: 5px
+
+
+  carousel:
+
+    desktop:
+      gap: 24px
+      visibleCards:
+        categories: 4
+        brands: 5
+        industries: 5
+        process: 4
+      controlsVisible: true
+      scrollBehaviour: smooth
+
+    tablet:
+      gap: 18px
+      controlsVisible: true
+      scrollBehaviour: smooth
+
+    mobile:
+      gap: 12px
+      visibleCards:
+        categories: 2.05
+        brands: 2.3
+        industries: 2.05
+        trust: 1.9
+        process: 1.85
+      controlsVisible: false
+      scrollBehaviour: smooth
+      snapType: x-mandatory
+      hideScrollbar: true
+      edgePadding: 16px
+
+
+  images:
+
+    quality:
+      hero: high
+      cards: medium
+
+    loading:
+      hero: eager
+      aboveFold: eager
+      belowFold: lazy
+
+    category:
+      objectFit: cover
+      background: surface
+
+    brand:
+      objectFit: contain
+      background: background
+
+    fallback:
+      background: surface
+      iconColor: textMuted
+
+
+  icons:
+
+    sizes:
+      xs: 16px
+      sm: 20px
+      md: 24px
+      lg: 32px
+      xl: 42px
+      hero: 48px
+
+    strokeWidth: 1.8
+
+    defaultColor: primary
+    accentColor: gold
+    mutedColor: textSecondary
+    onDarkColor: textOnDark
+
+
+  animations:
+
+    reducedMotionSupport: true
+
+    modalOpen:
+      duration: 250ms
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+
+    modalClose:
+      duration: 180ms
+      easing: ease-in
+
+    carouselScroll:
+      duration: 300ms
+      easing: ease-out
+
+    cardHover:
+      duration: 180ms
+      transform: "translateY(-4px)"
+
+    buttonHover:
+      duration: 180ms
+      transform: "translateY(-1px)"
+
+    fadeIn:
+      duration: 320ms
+      easing: ease-out
+
+
+  accessibility:
+
+    minimumTouchTarget: 44px
+
+    focusRing:
+      width: 3px
+      color: focus
+      offset: 2px
+
+    minimumTextContrast: WCAG-AA
+
+    motion:
+      respectPrefersReducedMotion: true
+
+    modal:
+      trapFocus: true
+      closeOnEscape: true
+      restoreFocusOnClose: true
+
+
+  zIndex:
+
+    base: 0
+    content: 10
+    carouselControls: 30
+    stickyHeader: 100
+    floatingWhatsApp: 200
+    dropdown: 300
+    modalOverlay: 900
+    modal: 1000
+    toast: 1100
+
+
+  implementation:
+
+    cssVariablePrefix: "--mukramin"
+
+    requiredVariables:
+      - "--mukramin-primary"
+      - "--mukramin-primary-dark"
+      - "--mukramin-gold"
+      - "--mukramin-background"
+      - "--mukramin-surface"
+      - "--mukramin-surface-dark"
+      - "--mukramin-text-primary"
+      - "--mukramin-text-secondary"
+      - "--mukramin-border"
+      - "--mukramin-whatsapp"
+
+    constraints:
+      - Do not use Bearing N Bearings red colour tokens
+      - Use maroon as the primary brand colour
+      - Use gold as the supporting accent, not as the dominant page background
+      - Do not place maroon text on dark hero imagery
+      - Do not embed text into hero images
+      - Use dedicated desktop and mobile hero images
+      - Preserve mobile horizontal carousels
+      - Maintain accessible contrast
+      - Do not introduce unrelated blue brand accents
+      - Use Firebase image URLs rather than hardcoded production asset paths

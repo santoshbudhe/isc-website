@@ -1,0 +1,622 @@
+# File: 06-category-detail.yaml
+
+version: 2.0.0
+
+categoryDetail:
+
+  componentName: CategoryDetailModal
+  architecture: Database Driven
+  dataSource: Firestore
+  collection: categories
+  maximumModalDepth: 2
+
+  trigger:
+
+    sources:
+      - CategoriesModal.CategoryCard
+      - Homepage.ProductCategories.CategoryCard
+
+    action: openModal
+
+    payload:
+      categoryId: selectedCategory.id
+
+  document:
+
+    path: "categories/{categoryId}"
+
+    preferredSource:
+      reuseSelectedCategoryObject: true
+
+    fallbackSource:
+      fetchDocumentById: true
+
+    visibilityRule:
+      activeMustBeTrue: true
+
+  modal:
+
+    desktop:
+      widthToken: "modal.desktop.width"
+      maxWidthToken: "modal.desktop.maxWidth"
+      maxHeightToken: "modal.desktop.maxHeight"
+      borderRadiusToken: "modal.desktop.borderRadius"
+      centered: true
+
+    tablet:
+      widthToken: "modal.tablet.width"
+      maxHeightToken: "modal.tablet.maxHeight"
+      borderRadiusToken: "modal.tablet.borderRadius"
+
+    mobile:
+      fullScreen: true
+      width: 100%
+      height: 100%
+      maxHeight: 100vh
+      borderRadius: 0px
+
+    overlay:
+      token: "modal.overlay.background"
+      closeOnBackdropClick: true
+
+    closeBehaviour:
+      closeOnEscape: true
+      restoreFocusToTrigger: true
+      closeButtonAlwaysVisible: true
+
+  header:
+
+    sticky: true
+
+    elements:
+      - BackButton
+      - CategoryName
+      - CloseButton
+
+    categoryName:
+      sourceField: name
+      headingLevel: h2
+
+    backButton:
+      label: "Back to Products"
+      action: ReturnToCategoriesModal
+      ariaLabel: "Return to all product categories"
+
+    closeButton:
+      ariaLabel: "Close product details"
+      action: CloseModalFlow
+
+  layout:
+
+    desktop:
+
+      type: twoColumn
+      gap: 40px
+
+      left:
+        width: 60%
+
+        order:
+          - CategoryImage
+          - CategoryName
+          - CategoryDescription
+          - ProductGuidance
+          - OptionalExtendedContent
+
+      right:
+        width: 40%
+
+        order:
+          - InquiryPanel
+
+        stickyPanel:
+          enabled: true
+          topOffset: 24px
+
+    tablet:
+
+      type: twoColumn
+      gap: 24px
+
+      left:
+        width: 56%
+
+      right:
+        width: 44%
+
+    mobile:
+
+      type: stacked
+
+      order:
+        - CategoryImage
+        - CategoryName
+        - CategoryDescription
+        - ProductGuidance
+        - OptionalExtendedContent
+        - InquiryPanel
+
+  content:
+
+    firestoreFields:
+
+      id:
+        source: documentId
+        type: string
+        required: true
+
+      name:
+        type: string
+        required: true
+
+      description:
+        type: string
+        required: false
+        default: ""
+
+      imageUrl:
+        type: string
+        required: true
+
+      sortOrder:
+        type: number
+        required: true
+
+      featured:
+        type: boolean
+        required: true
+        default: true
+
+      active:
+        type: boolean
+        required: true
+        default: true
+
+      createdAt:
+        type: string
+        required: false
+
+      updatedAt:
+        type: string
+        required: false
+
+    currentSchema:
+      requiredFields:
+        - id
+        - name
+        - imageUrl
+        - sortOrder
+        - active
+
+      optionalFields:
+        - description
+        - featured
+        - createdAt
+        - updatedAt
+
+    futureOptionalFields:
+
+      detailedDescription:
+        type: string
+        renderWhenPresent: true
+
+      keyFeatures:
+        type: array
+        itemType: string
+        renderWhenPresent: true
+
+      applications:
+        type: array
+        itemType: string
+        renderWhenPresent: true
+
+      specifications:
+        type: array
+        itemType: object
+        renderWhenPresent: true
+
+      enquiryPrompts:
+        type: array
+        itemType: string
+        renderWhenPresent: true
+
+    compatibilityRules:
+      - Use imageUrl, not image
+      - Use description as the current main description
+      - Do not require detailedDescription
+      - Do not require keyFeatures
+      - Do not require applications
+      - Render future optional sections only when their data exists
+      - Do not invent technical specifications
+      - Do not invent applications for a category
+
+  categoryImage:
+
+    sourceField: imageUrl
+    objectFit: cover
+    loading: eager
+
+    desktop:
+      aspectRatio: "16/10"
+      borderRadiusToken: "borderRadius.lg"
+
+    mobile:
+      aspectRatio: "4/3"
+      borderRadiusToken: "borderRadius.lg"
+
+    altText:
+      format: "{category.name} supplied by Mukramin"
+
+    fallback:
+      backgroundToken: "colors.neutral.surface"
+      icon: package
+      label: "Product image unavailable"
+
+  categoryDescription:
+
+    sourceField: description
+
+    fallback: >
+      Contact Mukramin to check available brands, models,
+      sizes and suitable options for this product category.
+
+    maxWidth:
+      desktop: 720px
+
+  productGuidance:
+
+    title: "What information should you share?"
+
+    description: >
+      To help Mukramin understand the requirement quickly,
+      share any details you already have.
+
+    items:
+      - "Product or belt type"
+      - "Brand name, if known"
+      - "Model number or code"
+      - "Dimensions or size, if known"
+      - "Machine or application name"
+      - "Quantity required"
+
+    note: >
+      Photos, samples and technical drawings can be shared
+      directly through WhatsApp after starting the conversation.
+
+    dataDriven: false
+    reason: >
+      This is general enquiry guidance, not category-specific
+      business catalogue data.
+
+  optionalExtendedContent:
+
+    renderPolicy: conditional
+
+    sections:
+
+      detailedDescription:
+
+        title: "Product Details"
+        sourceField: detailedDescription
+        renderWhen:
+          fieldExists: true
+          fieldNotEmpty: true
+
+      keyFeatures:
+
+        title: "Key Features"
+        sourceField: keyFeatures
+        renderWhen:
+          fieldExists: true
+          arrayNotEmpty: true
+
+        presentation:
+          desktop: bulletGrid
+          mobile: bulletList
+
+      applications:
+
+        title: "Common Applications"
+        sourceField: applications
+        renderWhen:
+          fieldExists: true
+          arrayNotEmpty: true
+
+        presentation:
+          desktop: chipList
+          mobile: wrappedChipList
+
+      specifications:
+
+        title: "Specifications"
+        sourceField: specifications
+        renderWhen:
+          fieldExists: true
+          arrayNotEmpty: true
+
+        presentation:
+          desktop: twoColumnDefinitionList
+          mobile: stackedDefinitionList
+
+  inquiryPanel:
+
+    component: CategoryInquiryPanel
+    title: "Ask Availability"
+
+    description: >
+      Share the brand, model number or requirement and
+      contact Mukramin directly.
+
+    categoryContext:
+
+      visibleLabel:
+        format: "Enquiring about: {category.name}"
+
+      hiddenValues:
+        contextType: category
+        contextId: selectedCategory.id
+        contextName: selectedCategory.name
+
+    fields:
+
+      name:
+        label: "Name"
+        type: text
+        required: true
+        autocomplete: name
+
+      phone:
+        label: "Phone Number"
+        type: tel
+        required: true
+        autocomplete: tel
+
+      company:
+        label: "Company Name"
+        type: text
+        required: false
+        autocomplete: organization
+
+      brandOrModel:
+        label: "Brand or Model Number"
+        type: text
+        required: false
+        placeholder: "Example: brand, belt code or model number"
+
+      requirement:
+        label: "Requirement"
+        type: textarea
+        required: true
+
+        placeholder: >
+          Mention the product type, brand, model number,
+          size, quantity or machine requirement.
+
+    fileUpload:
+      enabled: false
+
+      explanation: >
+        Photos and drawings should be shared directly
+        through WhatsApp after initiating contact.
+
+    actions:
+
+      continueOnWhatsApp:
+
+        label: "Continue on WhatsApp"
+        style: whatsapp
+        destination: WhatsApp
+        source: "companies/mukramin.whatsapp"
+        includeFormValues: true
+
+        messageTemplate: >
+          Hello Mukramin,
+
+          I am enquiring about: {category.name}
+
+          Name: {name}
+          Company: {company}
+          Brand or model: {brandOrModel}
+          Requirement: {requirement}
+
+      callNow:
+
+        label: "Call Now"
+        style: secondary
+        destination: Phone
+        source: "companies/mukramin.phone"
+
+      submitInquiry:
+
+        enabled: false
+
+        reason: >
+          Public Firestore writes are blocked and a secure
+          server-side inquiry endpoint has not yet been implemented.
+
+        futureDestination: SecureInquiryBackend
+
+    validation:
+
+      name:
+        requiredMessage: "Please enter your name."
+
+      phone:
+        requiredMessage: "Please enter your phone number."
+        normalization:
+          removeSpaces: true
+          retainCountryPrefix: true
+
+      requirement:
+        requiredMessage: "Please describe your requirement."
+
+    privacyNote: >
+      Your details are used only to help Mukramin respond
+      to this product enquiry.
+
+  quickActions:
+
+    desktop:
+      placement: inquiryPanel
+
+    mobile:
+      placement: stickyBottomBar
+
+    actions:
+
+      whatsapp:
+
+        label: "WhatsApp"
+        source: "companies/mukramin.whatsapp"
+        includeCategoryName: true
+
+        prefilledMessage: >
+          Hello Mukramin, I would like to enquire about
+          {category.name}. I can share the model number,
+          photo or drawing through WhatsApp.
+
+      callNow:
+
+        label: "Call Now"
+        source: "companies/mukramin.phone"
+
+  navigation:
+
+    back:
+
+      action: ReturnToCategoriesModal
+
+      preserve:
+        - SearchTerm
+        - CurrentPaginationPage
+        - ModalScrollPosition
+
+    close:
+
+      action: CloseAllProductModals
+
+      returnsTo:
+        - OriginalHomepageTrigger
+
+  loadingState:
+
+    component: CategoryDetailSkeleton
+
+    elements:
+      - ImageSkeleton
+      - TitleSkeleton
+      - DescriptionSkeleton
+      - InquiryPanelSkeleton
+
+    preserveLayout: true
+
+  errorState:
+
+    title: "Product details could not be loaded."
+
+    description: >
+      Please return to the product list or contact
+      Mukramin directly.
+
+    actions:
+
+      - label: "Back to Products"
+        action: ReturnToCategoriesModal
+
+      - label: "WhatsApp"
+        action: WhatsApp
+
+      - label: "Call Now"
+        action: CallNow
+
+  inactiveState:
+
+    rule: >
+      If the selected category document is inactive,
+      do not render its normal detail content.
+
+    content:
+
+      title: "This product category is currently unavailable."
+
+      description: >
+        Contact Mukramin directly to discuss an alternative
+        or another industrial requirement.
+
+    actions:
+      - WhatsApp
+      - CallNow
+      - BackToProducts
+
+  mobileBehavior:
+
+    fullScreen: true
+    headerSticky: true
+    bodyScrollable: true
+    stickyBottomActions: true
+
+    contentPaddingBottom: >
+      Must leave enough space so the sticky action bar
+      does not cover the final form fields.
+
+    safeAreas:
+      respectTopInset: true
+      respectBottomInset: true
+
+    inquiryPanel:
+      inline: true
+      sticky: false
+
+  desktopBehavior:
+
+    centered: true
+    bodyScrollable: true
+    headerSticky: true
+
+    inquiryPanel:
+      sticky: true
+
+  accessibility:
+
+    role: dialog
+    ariaModal: true
+    ariaLabelledBy: category-detail-title
+    focusTrap: true
+    keyboardNavigation: true
+    closeOnEscape: true
+    restoreFocusOnClose: true
+
+    backButton:
+      accessibleLabel: "Return to all product categories"
+
+    closeButton:
+      accessibleLabel: "Close product details"
+
+    form:
+      associateLabelsWithInputs: true
+      announceValidationErrors: true
+
+  performance:
+
+    reuseSelectedCategoryData: true
+    avoidDuplicateDocumentRead: true
+    lazyLoadOptionalContent: false
+    preloadSelectedImage: true
+
+    image:
+      fetchPriority: high
+
+  constraints:
+
+    - Do not hardcode category-specific descriptions
+    - Do not invent technical specifications
+    - Do not invent product applications
+    - Do not require fields absent from the current Firestore schema
+    - Do not use local image paths in production
+    - Do not add price or inventory quantity fields
+    - Do not add cart or checkout actions
+    - Do not add public image or drawing uploads
+    - Do not write inquiry data directly to Firestore from the browser
+    - Preserve two-level modal depth
+    - Preserve CategoriesModal search and pagination state
+    - Use company phone and WhatsApp values from Firestore

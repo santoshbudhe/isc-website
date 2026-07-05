@@ -1,0 +1,136 @@
+version: 1.0.0
+
+inquiryModal:
+
+  sourceMocks:
+
+    desktop:
+      mock: 17-desktop-inquiry-modal.png
+      grid: 18-desktop-inquiry-modal-grid.png
+
+    mobile:
+      mock: 19-mobile-inquiry-modal.png
+      grid: 20-mobile-inquiry-modal-grid.png
+
+  componentName: InquiryModal
+
+  reusable: true
+
+  opensFrom:
+    - CategoriesModal.CategoryCard.AskAvailability
+    - CategoryDetailModal.InquiryPanel.SendInquiry
+    - BrandsModal.BrandCard.AskAboutBrand
+    - Homepage.HeroBanner.PrimaryCTA
+
+  modal:
+
+    desktop:
+      width: 900px
+      centered: true
+
+    mobile:
+      fullScreen: true
+
+  title: Ask Availability
+
+  context:
+
+    supportedTypes:
+      - category
+      - brand
+      - general
+
+    displaySelectedItem: true
+
+  fields:
+
+    name:
+      type: text
+      label: Name
+      required: true
+
+    phoneNumber:
+      type: tel
+      label: Phone Number
+      required: true
+
+    requirement:
+      type: textarea
+      label: Your Requirement
+      required: true
+      placeholder: Mention brand, model number, size, quantity, or any bearing requirement you have.
+
+  defaultMessages:
+
+    category: >
+      I am interested in {categoryName}.
+      Please share availability, brands, pricing, and delivery information.
+
+    brand: >
+      I am interested in {brandName} bearings.
+      Please share available products, pricing, and delivery information.
+
+    general: >
+      I would like to enquire about bearings.
+      Please contact me with availability and pricing information.
+
+  actions:
+
+    submitInquiry:
+      label: Send Inquiry
+      destination: Firestore
+
+    callNow:
+      label: Call Now
+      destination: Phone
+
+    close:
+      label: Close
+      action: closeModal
+
+  dataDestination:
+
+    collection: inquiries
+
+  firestoreFields:
+
+    - id
+    - name
+    - phoneNumber
+    - requirement
+    - sourceType
+    - selectedItem
+    - createdAt
+    - status
+
+  validation:
+
+    name:
+      minLength: 2
+
+    phoneNumber:
+      minLength: 10
+      maxLength: 15
+
+    requirement:
+      minLength: 10
+
+  successState:
+
+    title: Inquiry Sent
+    message: Thank you. Our team will contact you shortly.
+
+    actions:
+      - Close
+      - CallNow
+
+  accessibility:
+
+    focusTrap: true
+    keyboardNavigation: true
+    screenReaderLabels: true
+
+  performance:
+
+    submitDebounce: true
+    preventDuplicateSubmission: true

@@ -1,0 +1,106 @@
+version: 1.0.0
+
+categoryDetail:
+
+  sourceMocks:
+
+    desktop:
+      mock: 09-desktop-category-detail.png
+      grid: 10-desktop-category-detail-grid.png
+
+    mobile:
+      mock: 11-mobile-category-detail.png
+      grid: 12-mobile-category-detail-grid.png
+
+  componentName: CategoryDetailModal
+
+  trigger:
+
+    source:
+      - CategoriesModal.CategoryCard
+
+    action: openModal
+
+  header:
+
+    elements:
+      - BackButton
+      - CategoryName
+      - CloseButton
+
+  layout:
+
+    desktop:
+      type: twoColumn
+
+      left:
+        - CategoryImage
+        - CategoryDescription
+        - KeyFeatures
+        - CommonApplications
+
+      right:
+        - InquiryPanel
+
+    mobile:
+      type: stacked
+
+      order:
+        - BackButton
+        - CategoryImage
+        - CategoryName
+        - CategoryDescription
+        - KeyFeatures
+        - CommonApplications
+        - InquiryPanel
+
+  content:
+
+    requiredFields:
+      - name
+      - image
+      - detailedDescription
+      - keyFeatures
+      - applications
+
+  inquiryPanel:
+
+    title: Ask Availability
+
+    fields:
+      - Name
+      - PhoneNumber
+      - Requirement
+
+    requirementPlaceholder: >
+      Mention brand, model number, size, quantity,
+      or any bearing requirement you have.
+
+    actions:
+      - SendInquiry
+      - CallNow
+
+  actions:
+
+    back:
+      returnsTo: CategoriesModal
+
+    sendInquiry:
+      destination: Firestore
+
+    callNow:
+      destination: Phone
+
+  dataSource:
+
+    collection: categories
+
+  accessibility:
+
+    focusTrap: true
+    keyboardNavigation: true
+    screenReaderLabels: true
+
+  performance:
+
+    lazyLoadImages: true

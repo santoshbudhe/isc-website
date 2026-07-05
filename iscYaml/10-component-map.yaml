@@ -1,0 +1,324 @@
+version: 1.0.0
+
+componentMap:
+  assets:
+    logos:
+      primary: logo/logo_primary.png
+      white: logo/logo_white.png
+      favicon: logo/favicon.png
+    hero:
+      desktop: assets/hero/hero-desktop.jpg
+      mobile: assets/hero/hero-mobile.jpg
+    map:
+      image: map/map.jpg
+    folders:
+      materials: assets/materials/
+      categories: assets/categories/
+      applicationIcons: assets/svg/application-icons/
+      supportIcons: assets/svg/support-icons/
+      trustIcons: assets/svg/trust-icons/
+
+  pages:
+    Homepage:
+      components:
+        - Header
+        - HeroBanner
+        - TrustStrip
+        - ProductCategoriesCarousel
+        - MaterialsCarousel
+        - ApplicationsCarousel
+        - WhyChooseUs
+        - HowItWorks
+        - LocationSection
+        - WhatsAppCTA
+        - Footer
+
+  modals:
+    CategoriesModal:
+      children:
+        - ModalHeader
+        - CategorySearch
+        - CategoryGrid
+        - CategoryCard
+        - Pagination
+        - NeedHelpSection
+
+    CategoryDetailModal:
+      children:
+        - BackButton
+        - CategoryHero
+        - CategoryDescription
+        - KeyFeatures
+        - AvailableMaterials
+        - ApplicationsList
+        - InquiryPanel
+
+    MaterialsModal:
+      children:
+        - ModalHeader
+        - MaterialSearch
+        - MaterialGrid
+        - MaterialCard
+        - Pagination
+        - NeedHelpSection
+
+    InquiryModal:
+      children:
+        - ModalHeader
+        - InquiryTypeSelector
+        - InquiryForm
+        - AttachmentUploader
+        - CallNowButton
+        - WhatsAppButton
+        - SubmitButton
+
+  homepageComponents:
+    Header:
+      assets:
+        logo: logo/logo_primary.png
+      children:
+        - Logo
+        - Navigation
+        - CallNowButton
+        - WhatsAppButton
+        - HamburgerMenu
+
+    HeroBanner:
+      assets:
+        desktopImage: assets/hero/hero-desktop.jpg
+        mobileImage: assets/hero/hero-mobile.jpg
+      children:
+        - Eyebrow
+        - Headline
+        - SubHeadline
+        - PrimaryCTA
+        - SecondaryCTA
+        - TertiaryCTA
+        - HeroImage
+
+    TrustStrip:
+      children:
+        - TrustItem
+
+    ProductCategoriesCarousel:
+      dataSource: categories
+      children:
+        - CategoryCard
+        - ViewAllButton
+
+    MaterialsCarousel:
+      dataSource: materials
+      children:
+        - MaterialCard
+        - ViewAllButton
+
+    ApplicationsCarousel:
+      dataSource: applications
+      children:
+        - ApplicationCard
+
+    WhyChooseUs:
+      children:
+        - FeatureCard
+
+    HowItWorks:
+      children:
+        - StepCard
+
+    LocationSection:
+      assets:
+        map: map/map.jpg
+      children:
+        - AddressBlock
+        - ContactBlock
+        - BusinessHoursBlock
+        - GoogleMap
+
+    WhatsAppCTA:
+      children:
+        - CTAContent
+        - WhatsAppButton
+
+    Footer:
+      assets:
+        logo: logo/logo_white.png
+      children:
+        - CompanyInfo
+        - QuickLinks
+        - ProductLinks
+        - ContactInfo
+
+  reusableComponents:
+    CategoryCard:
+      usedIn:
+        - Homepage
+        - CategoriesModal
+      props:
+        - image
+        - title
+        - shortDescription
+        - onClick
+        - onAskAvailability
+
+    MaterialCard:
+      usedIn:
+        - Homepage
+        - MaterialsModal
+      props:
+        - visual
+        - title
+        - shortDescription
+        - commonUses
+        - onEnquire
+
+    ApplicationCard:
+      usedIn:
+        - Homepage
+      props:
+        - icon
+        - title
+        - description
+
+    FeatureCard:
+      usedIn:
+        - Homepage
+      props:
+        - icon
+        - title
+        - description
+
+    StepCard:
+      usedIn:
+        - Homepage
+      props:
+        - icon
+        - title
+        - description
+
+    InquiryForm:
+      usedIn:
+        - InquiryModal
+        - CategoryDetailModal
+      props:
+        - inquiryType
+        - sourceType
+        - sourceName
+        - selectedCategory
+        - selectedMaterial
+        - defaultMessage
+
+    AttachmentUploader:
+      usedIn:
+        - InquiryModal
+        - CategoryDetailModal
+      props:
+        - acceptedTypes
+        - maxFiles
+        - maxFileSizeMb
+        - onUpload
+        - uploadProgress
+
+    ModalHeader:
+      usedIn:
+        - CategoriesModal
+        - CategoryDetailModal
+        - MaterialsModal
+        - InquiryModal
+      props:
+        - title
+        - onClose
+
+    Pagination:
+      usedIn:
+        - CategoriesModal
+        - MaterialsModal
+      props:
+        - currentPage
+        - totalPages
+        - onPageChange
+
+    NeedHelpSection:
+      usedIn:
+        - CategoriesModal
+        - MaterialsModal
+      props:
+        - title
+        - callNumber
+        - whatsappNumber
+
+  sharedActions:
+    OpenCategoriesModal:
+      target: CategoriesModal
+    OpenCategoryDetail:
+      target: CategoryDetailModal
+    OpenMaterialsModal:
+      target: MaterialsModal
+    OpenInquiryModal:
+      target: InquiryModal
+    UploadAttachments:
+      target: FirebaseStorage
+    CallNow:
+      target: Phone
+    WhatsApp:
+      target: WhatsApp
+
+  stateManagement:
+    homepage:
+      - selectedCategory
+      - selectedMaterial
+    categoriesModal:
+      - searchTerm
+      - currentPage
+    materialsModal:
+      - searchTerm
+      - currentPage
+    inquiryModal:
+      - inquiryType
+      - sourceType
+      - sourceName
+      - selectedCategory
+      - selectedMaterial
+      - formData
+      - attachments
+      - uploadProgress
+
+  codeStructure:
+    pages:
+      - Homepage.tsx
+    components:
+      - Header.tsx
+      - HeroBanner.tsx
+      - TrustStrip.tsx
+      - ProductCategoriesCarousel.tsx
+      - MaterialsCarousel.tsx
+      - ApplicationsCarousel.tsx
+      - WhyChooseUs.tsx
+      - HowItWorks.tsx
+      - LocationSection.tsx
+      - WhatsAppCTA.tsx
+      - Footer.tsx
+    modals:
+      - CategoriesModal.tsx
+      - CategoryDetailModal.tsx
+      - MaterialsModal.tsx
+      - InquiryModal.tsx
+    cards:
+      - CategoryCard.tsx
+      - MaterialCard.tsx
+      - ApplicationCard.tsx
+      - FeatureCard.tsx
+      - StepCard.tsx
+    forms:
+      - InquiryForm.tsx
+      - AttachmentUploader.tsx
+
+  implementationRules:
+    - Preserve approved section order
+    - Desktop and mobile implementations are independent
+    - Do not reintroduce brands
+    - No ecommerce
+    - No public inventory count
+    - All inquiries route to Firestore
+    - Inquiry attachments route to Firebase Storage
+    - All CTA buttons support Phone, WhatsApp or Inquiry actions
+    - Do not publish unconfirmed claims

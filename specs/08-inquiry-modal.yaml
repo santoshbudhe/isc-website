@@ -1,0 +1,714 @@
+# File: 08-inquiry-modal.yaml
+
+version: 2.0.0
+
+inquiryModal:
+
+  componentName: InquiryModal
+  reusable: true
+  architecture: Context-Aware Lead Modal
+  maximumModalDepth: 2
+
+  opensFrom:
+    - Homepage.HeroBanner.PrimaryCTA
+    - Homepage.ProductCategories.AskAvailability
+    - CategoriesModal.CategoryCard.AskAvailability
+    - CategoryDetailModal.InquiryPanel
+    - CategoryDetailModal.SendModelNumber
+    - Homepage.BrandsWeSupply.AskAboutBrand
+    - BrandsModal.BrandCard.AskAboutBrand
+    - Homepage.CustomSolutions.PrimaryCTA
+    - Homepage.WhatsAppCTA.InquiryButton
+
+  modal:
+
+    desktop:
+      width: 900px
+      maxWidth: "calc(100vw - 64px)"
+      maxHeight: 88vh
+      centered: true
+      borderRadiusToken: "modal.desktop.borderRadius"
+
+    tablet:
+      width: "calc(100vw - 48px)"
+      maxHeight: 90vh
+
+    mobile:
+      fullScreen: true
+      width: 100%
+      height: 100%
+      maxHeight: 100vh
+      borderRadius: 0px
+
+    overlay:
+      token: "modal.overlay.background"
+      closeOnBackdropClick: true
+
+    closeBehaviour:
+      closeOnEscape: true
+      restoreFocusToTrigger: true
+      closeButtonAlwaysVisible: true
+
+  header:
+
+    sticky: true
+
+    title:
+      default: "Send Your Requirement"
+
+      byContext:
+        category: "Ask Product Availability"
+        brand: "Ask About This Brand"
+        model-number: "Send a Model Number"
+        custom-requirement: "Discuss a Custom Requirement"
+        general: "Send Your Requirement"
+
+    subtitle:
+      default: >
+        Share the available details and continue the conversation
+        with Mukramin through WhatsApp or phone.
+
+    elements:
+      - ContextBadge
+      - Title
+      - Subtitle
+      - CloseButton
+
+    closeButton:
+      ariaLabel: "Close inquiry form"
+
+  context:
+
+    supportedTypes:
+      - general
+      - category
+      - brand
+      - model-number
+      - custom-requirement
+
+    defaultType: general
+    displaySelectedItem: true
+
+    payloadFields:
+      contextType: string
+      contextId: string
+      contextName: string
+      requirementType: string
+
+    display:
+
+      general:
+        label: "General Enquiry"
+
+      category:
+        labelFormat: "Product: {contextName}"
+
+      brand:
+        labelFormat: "Brand: {contextName}"
+
+      model-number:
+        label: "Model Number Enquiry"
+
+      custom-requirement:
+        label: "Custom Requirement"
+
+    hiddenValues:
+      - contextType
+      - contextId
+      - contextName
+
+  layout:
+
+    desktop:
+      type: twoColumn
+      gap: 32px
+
+      left:
+        width: 42%
+
+        content:
+          - ContextSummary
+          - Guidance
+          - DirectContactActions
+          - PrivacyNote
+
+      right:
+        width: 58%
+
+        content:
+          - InquiryForm
+
+    tablet:
+      type: twoColumn
+      gap: 24px
+
+    mobile:
+      type: stacked
+
+      order:
+        - ContextSummary
+        - Guidance
+        - InquiryForm
+        - DirectContactActions
+        - PrivacyNote
+
+  contextSummary:
+
+    renderWhenContextExists: true
+
+    elements:
+      - ContextBadge
+      - SelectedItemName
+      - ContextDescription
+
+    descriptionByContext:
+
+      category: >
+        Share the preferred brand, model, size or machine details
+        for this product category.
+
+      brand: >
+        Share the product type, model number or requirement
+        for this brand.
+
+      model-number: >
+        Enter the model number exactly as printed on the belt,
+        label or existing component.
+
+      custom-requirement: >
+        Describe the part, sample, drawing or machine requirement.
+        Photos and drawings can be shared later through WhatsApp.
+
+      general: >
+        Share whatever information you currently have.
+
+  guidance:
+
+    title: "Helpful details to include"
+
+    items:
+      - "Product or belt type"
+      - "Brand name"
+      - "Model number or code"
+      - "Dimensions or size"
+      - "Machine or application"
+      - "Quantity required"
+
+    note: >
+      You do not need to have every detail. Mukramin can continue
+      the discussion through WhatsApp or phone.
+
+  fields:
+
+    name:
+      type: text
+      label: "Name"
+      required: true
+      autocomplete: name
+      placeholder: "Enter your name"
+
+    phoneNumber:
+      type: tel
+      label: "Phone Number"
+      required: true
+      autocomplete: tel
+      inputMode: tel
+      placeholder: "Enter your phone number"
+
+    companyName:
+      type: text
+      label: "Company Name"
+      required: false
+      autocomplete: organization
+      placeholder: "Enter company name"
+
+    requirementType:
+      type: select
+      label: "Requirement Type"
+      required: true
+
+      options:
+        - value: Product Availability
+          label: "Product Availability"
+
+        - value: Brand Availability
+          label: "Brand Availability"
+
+        - value: Belt Model Enquiry
+          label: "Belt Model Enquiry"
+
+        - value: Custom Requirement
+          label: "Custom Requirement"
+
+        - value: General Enquiry
+          label: "General Enquiry"
+
+      defaultByContext:
+        category: Product Availability
+        brand: Brand Availability
+        model-number: Belt Model Enquiry
+        custom-requirement: Custom Requirement
+        general: General Enquiry
+
+    brandOrModelNumber:
+      type: text
+      label: "Brand or Model Number"
+      required: false
+      placeholder: "Example: brand name, belt code or model number"
+
+    requirement:
+      type: textarea
+      label: "Your Requirement"
+      required: true
+
+      placeholderByContext:
+
+        category: >
+          Mention the preferred brand, model number, size,
+          quantity or machine requirement.
+
+        brand: >
+          Mention the product, belt type, model number,
+          size or quantity required from this brand.
+
+        model-number: >
+          Enter the model number and any known product,
+          size, quantity or machine details.
+
+        custom-requirement: >
+          Describe the sample, drawing, component,
+          dimensions or machine requirement.
+
+        general: >
+          Describe the industrial belt, component,
+          brand or model you need.
+
+    fileUpload:
+      enabled: false
+      render: false
+
+      explanation: >
+        Photos, samples and technical drawings should be shared
+        directly through WhatsApp after starting the conversation.
+
+  defaultMessages:
+
+    category: >
+      I would like to check availability for {contextName}.
+      Please share available brands, models, pricing
+      and delivery details.
+
+    brand: >
+      I would like to enquire about {contextName}.
+      Please share available products, models, pricing
+      and delivery details.
+
+    model-number: >
+      I would like to check availability using a model number.
+      Please help me identify the correct product or alternative.
+
+    custom-requirement: >
+      I have a custom industrial belt, pulley or component requirement.
+      I can share a sample, photograph or drawing through WhatsApp.
+
+    general: >
+      I would like to enquire about an industrial belt
+      or power transmission component.
+
+  formBehaviour:
+
+    initialiseFromContext: true
+    preserveUserInputDuringContextChange: false
+    resetOnSuccessfulWhatsAppOpen: false
+    resetOnClose: true
+
+    autofill:
+      requirementTypeFromContext: true
+      requirementFromDefaultMessage: true
+      contextNameIntoMessage: true
+
+    sanitisation:
+      trimTextFields: true
+      normalizeWhitespace: true
+      removeUnsafeMarkup: true
+
+  validation:
+
+    validateOn:
+      - blur
+      - submit
+
+    name:
+      required: true
+      minLength: 2
+      maxLength: 80
+      requiredMessage: "Please enter your name."
+      invalidMessage: "Please enter a valid name."
+
+    phoneNumber:
+      required: true
+      minDigits: 8
+      maxDigits: 15
+      allowCountryPrefix: true
+      allowSpaces: true
+      allowHyphens: true
+      requiredMessage: "Please enter your phone number."
+      invalidMessage: "Please enter a valid phone number."
+
+    companyName:
+      required: false
+      maxLength: 120
+
+    requirementType:
+      required: true
+      requiredMessage: "Please select the requirement type."
+
+    brandOrModelNumber:
+      required: false
+      maxLength: 120
+
+    requirement:
+      required: true
+      minLength: 10
+      maxLength: 1000
+      requiredMessage: "Please describe your requirement."
+      invalidMessage: "Please provide a little more detail."
+
+  actions:
+
+    primary:
+
+      id: continueOnWhatsApp
+      label: "Continue on WhatsApp"
+      style: whatsapp
+      destination: WhatsApp
+      source: "companies/mukramin.whatsapp"
+
+      enabledWhen:
+        - FormIsValid
+        - WhatsAppNumberExists
+
+      includeFormValues: true
+
+      messageTemplate: >
+        Hello Mukramin,
+
+        Requirement type: {requirementType}
+        Enquiry about: {contextName}
+        Name: {name}
+        Company: {companyName}
+        Phone: {phoneNumber}
+        Brand or model: {brandOrModelNumber}
+
+        Requirement:
+        {requirement}
+
+      formatting:
+        omitEmptyFields: true
+        encodeForUrl: true
+        preserveLineBreaks: true
+
+    secondary:
+
+      id: callNow
+      label: "Call Now"
+      style: secondary
+      destination: Phone
+      source: "companies/mukramin.phone"
+
+      enabledWhen:
+        - PhoneNumberExists
+
+    futureSubmitInquiry:
+
+      id: submitInquiry
+      label: "Send Inquiry"
+      enabled: false
+      destination: SecureBackend
+
+      reason: >
+        Firestore browser writes are currently blocked and
+        no secure server-side inquiry endpoint is implemented.
+
+      futureOptions:
+        - Firebase Cloud Function
+        - Firebase App Check protected endpoint
+        - Server-side API
+        - Trusted form provider
+
+      mustNotUse:
+        - Direct unauthenticated Firestore write from browser
+        - Client-side Firebase Admin SDK
+        - Exposed service-account credentials
+
+    close:
+
+      id: close
+      label: "Close"
+      action: closeModal
+
+  directContactActions:
+
+    title: "Prefer to speak directly?"
+
+    call:
+
+      label: "Call Mukramin"
+      source: "companies/mukramin.phone"
+
+    whatsapp:
+
+      label: "Open WhatsApp"
+      source: "companies/mukramin.whatsapp"
+
+      prefilledMessage: >
+        Hello Mukramin, I would like to discuss an
+        industrial belt or power transmission requirement.
+
+  dataDestination:
+
+    current:
+      type: WhatsApp
+      source: "companies/mukramin.whatsapp"
+
+    future:
+      collection: inquiries
+      enabled: false
+      requiresSecureBackend: true
+
+  futureInquirySchema:
+
+    collection: inquiries
+
+    fields:
+
+      id:
+        type: string
+        source: documentId
+
+      name:
+        type: string
+        required: true
+
+      phoneNumber:
+        type: string
+        required: true
+
+      companyName:
+        type: string
+        required: false
+
+      requirementType:
+        type: string
+        required: true
+
+      brandOrModelNumber:
+        type: string
+        required: false
+
+      requirement:
+        type: string
+        required: true
+
+      contextType:
+        type: string
+        required: true
+
+      contextId:
+        type: string
+        required: false
+
+      contextName:
+        type: string
+        required: false
+
+      sourcePage:
+        type: string
+        required: true
+        default: homepage
+
+      status:
+        type: string
+        required: true
+        default: new
+
+      createdAt:
+        type: timestamp
+        required: true
+        serverGenerated: true
+
+      updatedAt:
+        type: timestamp
+        required: true
+        serverGenerated: true
+
+    allowedStatusValues:
+      - new
+      - contacted
+      - qualified
+      - quoted
+      - closed
+      - rejected
+
+  successState:
+
+    whatsapp:
+
+      title: "Opening WhatsApp"
+
+      message: >
+        Your requirement has been prepared and will open
+        in a WhatsApp conversation with Mukramin.
+
+      fallbackWhenPopupBlocked:
+
+        title: "WhatsApp could not be opened."
+
+        actions:
+          - label: "Try Again"
+            action: RetryWhatsApp
+
+          - label: "Copy Message"
+            action: CopyFormattedMessage
+
+          - label: "Call Now"
+            action: CallNow
+
+    futureSecureSubmission:
+
+      title: "Inquiry Sent"
+
+      message: >
+        Thank you. Mukramin will contact you regarding
+        your requirement.
+
+      actions:
+        - Close
+        - CallNow
+        - WhatsApp
+
+  errorState:
+
+    missingCompanyContact:
+
+      title: "Contact information is unavailable."
+
+      description: >
+        Please close the form and try again later.
+
+    invalidForm:
+
+      focusFirstInvalidField: true
+      announceErrorSummary: true
+
+    whatsappFailure:
+
+      title: "WhatsApp could not be opened."
+
+      actions:
+        - Retry
+        - CopyMessage
+        - CallNow
+
+  privacyNote:
+
+    text: >
+      Your details are used only to prepare this enquiry
+      and help Mukramin respond to your requirement.
+
+    externalSubmissionNotice: >
+      Continuing on WhatsApp opens an external service
+      where WhatsApp's terms and privacy policy apply.
+
+  mobileBehavior:
+
+    fullScreen: true
+    headerSticky: true
+    bodyScrollable: true
+    footerSticky: true
+
+    form:
+      singleColumn: true
+      inputsFullWidth: true
+
+    actions:
+      layout: stacked
+      primaryFirst: true
+      minimumTouchTarget: 44px
+
+    keyboard:
+      keepActiveFieldVisible: true
+      avoidFooterOverlap: true
+
+    safeAreas:
+      respectTopInset: true
+      respectBottomInset: true
+
+  desktopBehavior:
+
+    centered: true
+    bodyScrollable: true
+    headerSticky: true
+
+    actions:
+      layout: horizontal
+      primaryFirst: true
+
+  accessibility:
+
+    role: dialog
+    ariaModal: true
+    ariaLabelledBy: inquiry-modal-title
+    ariaDescribedBy: inquiry-modal-description
+
+    focusTrap: true
+    keyboardNavigation: true
+    closeOnEscape: true
+    restoreFocusOnClose: true
+
+    form:
+      associateLabelsWithInputs: true
+      requiredFieldsAnnounced: true
+      announceValidationErrors: true
+      errorSummaryFocusable: true
+
+    buttons:
+      accessibleNamesRequired: true
+
+    externalAction:
+      announceWhatsAppOpening: true
+
+  performance:
+
+    submitDebounce: true
+    preventDuplicateSubmission: true
+    noFirestoreReadRequiredForForm: true
+    reuseLoadedCompanyData: true
+    avoidDuplicateCompanyRead: true
+
+  analytics:
+
+    enabled: false
+
+    futureEvents:
+      - inquiry_modal_opened
+      - inquiry_context_selected
+      - inquiry_validation_failed
+      - whatsapp_inquiry_started
+      - call_from_inquiry_modal
+      - secure_inquiry_submitted
+
+  constraints:
+
+    - Do not add a file-upload field
+    - Do not request customers to upload photographs through the website
+    - Do not write directly to Firestore from unauthenticated browser code
+    - Do not use Firebase Admin SDK in the React application
+    - Do not expose service-account credentials
+    - Use company phone and WhatsApp values from Firestore
+    - Preserve context from category, brand, model-number and custom flows
+    - Omit empty fields from the WhatsApp message
+    - Do not add price calculation
+    - Do not add cart or checkout behaviour
+    - Do not promise availability, pricing or delivery
+    - Preserve maximum modal depth of two

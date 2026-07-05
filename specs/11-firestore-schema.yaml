@@ -1,0 +1,1452 @@
+# File: 11-firestore-schema.yaml
+
+version: 2.0.0
+
+firestoreSchema:
+
+  project:
+    displayName: "123m-mukramin"
+    projectId: "m-industrial-template"
+    databaseId: "(default)"
+    storageBucket: "m-industrial-template.firebasestorage.app"
+
+  architecture:
+
+    contentModel: Public Read, Admin Managed
+    frontendAccess: Firebase Client SDK
+    seedAccess: Firebase Admin SDK
+    realtimeListenersRequired: false
+    browserWritesEnabled: false
+
+    principles:
+      - Firestore is the source of truth for editable website content
+      - Firebase Storage contains public website assets
+      - Public visitors may read approved website collections
+      - Public visitors may not create, update or delete documents
+      - Seed scripts and trusted admin processes manage content
+      - Website content must not be duplicated in static React arrays
+      - sortOrder controls presentation order
+      - active controls public visibility
+      - featured controls homepage placement
+
+
+  collections:
+
+    companies:
+
+      description: >
+        Stores company identity, contact details,
+        locations, logos and hero image URLs.
+
+      documentIdStrategy: fixed
+      primaryDocumentId: mukramin
+
+      documents:
+
+        mukramin:
+
+          fields:
+
+            name:
+              type: string
+              required: true
+              example: "Mukramin Transcon Belting Co."
+
+            establishedYear:
+              type: number
+              required: true
+              example: 1990
+
+            experienceLabel:
+              type: string
+              required: true
+              example: "35+ Years"
+
+            tagline:
+              type: string
+              required: false
+              default: ""
+
+            description:
+              type: string
+              required: true
+
+            phone:
+              type: string
+              required: true
+              example: "9391027776"
+
+            whatsapp:
+              type: string
+              required: true
+              format: internationalDigitsPreferred
+
+            email:
+              type: string
+              required: true
+              example: "mukraminbelt@yahoo.com"
+
+            address:
+              type: string
+              required: true
+
+            serviceAreas:
+              type: array
+              itemType: string
+              required: false
+              default: []
+
+            branches:
+              type: array
+              itemType: string
+              required: false
+              default: []
+
+            logoPrimaryUrl:
+              type: string
+              required: true
+              format: httpsUrl
+
+            logoWhiteUrl:
+              type: string
+              required: true
+              format: httpsUrl
+
+            faviconUrl:
+              type: string
+              required: true
+              format: httpsUrl
+
+            heroDesktopUrl:
+              type: string
+              required: true
+              format: httpsUrl
+
+            heroMobileUrl:
+              type: string
+              required: true
+              format: httpsUrl
+
+            active:
+              type: boolean
+              required: true
+              default: true
+
+            createdAt:
+              type: timestamp
+              required: false
+              serverGenerated: true
+
+            updatedAt:
+              type: timestamp
+              required: false
+              serverGenerated: true
+
+          usage:
+            - Header
+            - HeroBanner
+            - LocationSection
+            - WhatsAppCTA
+            - Footer
+            - InquiryModal
+            - Phone actions
+            - WhatsApp actions
+            - Email actions
+
+
+    homepage:
+
+      description: >
+        Stores homepage hero copy, CTA configuration,
+        section titles, ordering and visibility.
+
+      documentIdStrategy: fixed
+      primaryDocumentId: main
+
+      documents:
+
+        main:
+
+          fields:
+
+            hero:
+              type: map
+              required: true
+
+              fields:
+
+                eyebrow:
+                  type: string
+                  required: false
+                  default: ""
+
+                title:
+                  type: string
+                  required: true
+
+                description:
+                  type: string
+                  required: true
+
+                primaryCtaLabel:
+                  type: string
+                  required: true
+
+                primaryCtaAction:
+                  type: string
+                  required: true
+
+                  allowedValues:
+                    - call
+                    - whatsapp
+                    - inquiry
+
+                secondaryCtaLabel:
+                  type: string
+                  required: true
+
+                secondaryCtaAction:
+                  type: string
+                  required: true
+
+                  allowedValues:
+                    - call
+                    - whatsapp
+                    - inquiry
+
+            sections:
+              type: array
+              required: true
+
+              itemType: map
+
+              itemFields:
+
+                id:
+                  type: string
+                  required: true
+
+                enabled:
+                  type: boolean
+                  required: true
+                  default: true
+
+                sortOrder:
+                  type: number
+                  required: true
+
+                title:
+                  type: string
+                  required: false
+
+                subtitle:
+                  type: string
+                  required: false
+
+            active:
+              type: boolean
+              required: true
+              default: true
+
+            createdAt:
+              type: timestamp
+              required: false
+              serverGenerated: true
+
+            updatedAt:
+              type: timestamp
+              required: false
+              serverGenerated: true
+
+          supportedSectionIds:
+            - header
+            - hero
+            - trustStrip
+            - productCategories
+            - customSolutions
+            - brands
+            - industries
+            - whyChooseUs
+            - howItWorks
+            - location
+            - whatsappCta
+            - footer
+
+          renderingRules:
+            - Sort section configuration by sortOrder
+            - Render only sections where enabled is true
+            - Ignore unknown section IDs safely
+            - Use YAML fallback text when optional copy is missing
+
+
+    categories:
+
+      description: >
+        Stores industrial product categories displayed
+        on the homepage and inside product modals.
+
+      documentIdStrategy: stableSlugOrSeededId
+      cardinality: multiple
+
+      fields:
+
+        name:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: false
+          default: ""
+
+        imageUrl:
+          type: string
+          required: true
+          format: httpsUrl
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: true
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+        updatedAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+      optionalFutureFields:
+
+        detailedDescription:
+          type: string
+          required: false
+
+        keyFeatures:
+          type: array
+          itemType: string
+          required: false
+
+        applications:
+          type: array
+          itemType: string
+          required: false
+
+        specifications:
+          type: array
+          required: false
+
+          itemType: map
+
+          itemFields:
+
+            label:
+              type: string
+              required: true
+
+            value:
+              type: string
+              required: true
+
+      queries:
+
+        homepageFeatured:
+
+          filters:
+            - field: active
+              operator: "=="
+              value: true
+
+            - field: featured
+              operator: "=="
+              value: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+        allActive:
+
+          filters:
+            - field: active
+              operator: "=="
+              value: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+      legacyFieldNamesNotAllowed:
+        - image
+        - shortDescription
+        - displayOrder
+
+
+    brands:
+
+      description: >
+        Stores brands displayed on the homepage
+        and inside the brands modal.
+
+      documentIdStrategy: stableSlugOrSeededId
+      cardinality: multiple
+
+      fields:
+
+        name:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: false
+          default: ""
+
+        badge:
+          type: string
+          required: false
+          default: ""
+
+        logoUrl:
+          type: string
+          required: true
+          format: httpsUrl
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: true
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+        updatedAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+      queries:
+
+        homepageFeatured:
+
+          filters:
+            - field: active
+              operator: "=="
+              value: true
+
+            - field: featured
+              operator: "=="
+              value: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+        allActive:
+
+          filters:
+            - field: active
+              operator: "=="
+              value: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+      legalConstraints:
+        - badge must contain only confirmed wording
+        - empty badge values must not be rendered
+        - a logo does not prove authorised-dealer status
+        - a logo does not prove authorised-stockist status
+
+      legacyFieldNamesNotAllowed:
+        - logo
+        - displayOrder
+
+
+    industries:
+
+      description: >
+        Stores industries and sectors served by Mukramin.
+
+      documentIdStrategy: stableSlugOrSeededId
+      cardinality: multiple
+
+      fields:
+
+        name:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: false
+          default: ""
+
+        icon:
+          type: string
+          required: false
+          default: factory
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: true
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+        updatedAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+      queries:
+
+        homepageFeatured:
+
+          filters:
+            - field: active
+              operator: "=="
+              value: true
+
+            - field: featured
+              operator: "=="
+              value: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+        allActive:
+
+          filters:
+            - field: active
+              operator: "=="
+              value: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+      iconStrategy:
+        type: semanticIconName
+        fallback: factory
+
+      legacyFieldNamesNotAllowed:
+        - image
+        - displayOrder
+
+
+    trustBadges:
+
+      description: >
+        Stores compact trust statements displayed
+        below the hero section.
+
+      documentIdStrategy: stableSlugOrSeededId
+      cardinality: multiple
+
+      fields:
+
+        title:
+          type: string
+          required: true
+
+        subtitle:
+          type: string
+          required: false
+          default: ""
+
+        icon:
+          type: string
+          required: false
+          default: shield
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: false
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+        updatedAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+      query:
+
+        filters:
+          - field: active
+            operator: "=="
+            value: true
+
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+      claimConstraints:
+        - Do not seed unconfirmed stock claims
+        - Do not seed unconfirmed delivery claims
+        - Do not seed unsupported certification claims
+
+
+    whyChooseUs:
+
+      description: >
+        Stores business advantages displayed in the
+        Why Choose Mukramin section.
+
+      documentIdStrategy: stableSlugOrSeededId
+      cardinality: multiple
+
+      fields:
+
+        title:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: true
+
+        icon:
+          type: string
+          required: false
+          default: checkCircle
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: false
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+        updatedAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+      query:
+
+        filters:
+          - field: active
+            operator: "=="
+            value: true
+
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+
+    howItWorks:
+
+      description: >
+        Stores ordered customer enquiry steps.
+
+      documentIdStrategy: stableSlugOrSeededId
+      cardinality: multiple
+
+      fields:
+
+        title:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: true
+
+        icon:
+          type: string
+          required: false
+          default: arrowRight
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+        updatedAt:
+          type: timestamp
+          required: false
+          serverGenerated: true
+
+      query:
+
+        filters:
+          - field: active
+            operator: "=="
+            value: true
+
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+
+    inquiries:
+
+      description: >
+        Reserved collection for future secure inquiry storage.
+        The current website uses WhatsApp and phone instead.
+
+      currentStatus: disabled
+      browserCreateAllowed: false
+      browserUpdateAllowed: false
+      browserDeleteAllowed: false
+      secureBackendRequired: true
+
+      documentIdStrategy: auto
+
+      futureFields:
+
+        name:
+          type: string
+          required: true
+
+        phoneNumber:
+          type: string
+          required: true
+
+        companyName:
+          type: string
+          required: false
+
+        requirementType:
+          type: string
+          required: true
+
+          allowedValues:
+            - Product Availability
+            - Brand Availability
+            - Belt Model Enquiry
+            - Custom Requirement
+            - General Enquiry
+
+        brandOrModelNumber:
+          type: string
+          required: false
+
+        requirement:
+          type: string
+          required: true
+
+        contextType:
+          type: string
+          required: true
+
+          allowedValues:
+            - general
+            - category
+            - brand
+            - model-number
+            - custom-requirement
+
+        contextId:
+          type: string
+          required: false
+
+        contextName:
+          type: string
+          required: false
+
+        sourcePage:
+          type: string
+          required: true
+          default: homepage
+
+        status:
+          type: string
+          required: true
+          default: new
+
+          allowedValues:
+            - new
+            - contacted
+            - qualified
+            - quoted
+            - closed
+            - rejected
+
+        notes:
+          type: string
+          required: false
+
+        createdAt:
+          type: timestamp
+          required: true
+          serverGenerated: true
+
+        updatedAt:
+          type: timestamp
+          required: true
+          serverGenerated: true
+
+
+  indexes:
+
+    required:
+
+      categoriesActiveSortOrder:
+
+        collection: categories
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+      categoriesActiveFeaturedSortOrder:
+
+        collection: categories
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: featured
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+      brandsActiveSortOrder:
+
+        collection: brands
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+      brandsActiveFeaturedSortOrder:
+
+        collection: brands
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: featured
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+      industriesActiveSortOrder:
+
+        collection: industries
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+      industriesActiveFeaturedSortOrder:
+
+        collection: industries
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: featured
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+      trustBadgesActiveSortOrder:
+
+        collection: trustBadges
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+      whyChooseUsActiveSortOrder:
+
+        collection: whyChooseUs
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+      howItWorksActiveSortOrder:
+
+        collection: howItWorks
+
+        fields:
+          - field: active
+            order: ascending
+
+          - field: sortOrder
+            order: ascending
+
+    futureInquiryIndexes:
+
+      enabled: false
+
+      definitions:
+
+        inquiryStatusCreatedAt:
+
+          collection: inquiries
+
+          fields:
+            - field: status
+              order: ascending
+
+            - field: createdAt
+              order: descending
+
+        inquiryContextCreatedAt:
+
+          collection: inquiries
+
+          fields:
+            - field: contextType
+              order: ascending
+
+            - field: createdAt
+              order: descending
+
+
+  storage:
+
+    bucket: "m-industrial-template.firebasestorage.app"
+
+    folders:
+
+      logos:
+
+        path: "logos/mukramin/"
+
+        expectedFiles:
+          - logo-primary.png
+          - logo-white.png
+          - favicon.png
+
+        FirestoreReferences:
+          - companies/mukramin.logoPrimaryUrl
+          - companies/mukramin.logoWhiteUrl
+          - companies/mukramin.faviconUrl
+
+      hero:
+
+        path: "hero/mukramin/"
+
+        expectedFiles:
+          - hero-desktop.jpg
+          - hero-mobile.jpg
+
+        FirestoreReferences:
+          - companies/mukramin.heroDesktopUrl
+          - companies/mukramin.heroMobileUrl
+
+      brands:
+
+        path: "brands/"
+
+        expectedFiles:
+          - falk.png
+          - mbl-timex-belt.png
+          - mitsuboshi.png
+          - nitta.png
+          - rexnord.png
+          - zoloto.png
+
+        FirestoreReferenceField:
+          collection: brands
+          field: logoUrl
+
+      categories:
+
+        path: "products/categories/"
+
+        sourceFolder: "seed/assets/products/"
+
+        FirestoreReferenceField:
+          collection: categories
+          field: imageUrl
+
+    uploadRules:
+
+      - Upload assets through the Admin seed loader
+      - Generate Firebase download tokens
+      - Store the resulting HTTPS URL in Firestore
+      - Do not use makePublic
+      - Do not derive URLs manually in React
+      - Do not permit public browser uploads
+
+
+  securityRules:
+
+    policy:
+      publicContentReadable: true
+      publicContentWritable: false
+      publicUploadsAllowed: false
+      directInquiryWritesAllowed: false
+
+    firestoreRules: |
+      rules_version = '2';
+
+      service cloud.firestore {
+        match /databases/{database}/documents {
+
+          match /companies/{document} {
+            allow read: if true;
+            allow write: if false;
+          }
+
+          match /homepage/{document} {
+            allow read: if true;
+            allow write: if false;
+          }
+
+          match /categories/{document} {
+            allow read: if true;
+            allow write: if false;
+          }
+
+          match /brands/{document} {
+            allow read: if true;
+            allow write: if false;
+          }
+
+          match /industries/{document} {
+            allow read: if true;
+            allow write: if false;
+          }
+
+          match /trustBadges/{document} {
+            allow read: if true;
+            allow write: if false;
+          }
+
+          match /whyChooseUs/{document} {
+            allow read: if true;
+            allow write: if false;
+          }
+
+          match /howItWorks/{document} {
+            allow read: if true;
+            allow write: if false;
+          }
+
+          match /inquiries/{document} {
+            allow read, create, update, delete: if false;
+          }
+
+          match /{document=**} {
+            allow read, write: if false;
+          }
+        }
+      }
+
+    storageRulesIntent:
+
+      publicRead:
+        - logos/mukramin/**
+        - hero/mukramin/**
+        - brands/**
+        - products/categories/**
+
+      publicWrite: false
+
+      note: >
+        Existing Firebase download-token URLs may work independently
+        of public Storage list access. Do not enable browser uploads.
+
+
+  seedConfiguration:
+
+    serviceAccount:
+      file: "seed/serviceAccountKey.json"
+      committedToGit: false
+      exposedToFrontend: false
+
+    firebaseAdmin:
+      file: "seed/lib/firebase-admin.ts"
+
+    data:
+      file: "seed/data/mukramin-data.ts"
+
+    runner:
+      file: "seed/seed-mukramin.ts"
+
+    uploadUtility:
+      file: "seed/lib/upload-file.ts"
+
+    seeders:
+
+      company:
+        file: "seed/lib/seed-company.ts"
+        writes:
+          - companies/mukramin
+
+      homepage:
+        file: "seed/lib/seed-homepage.ts"
+        writes:
+          - homepage/main
+
+      categories:
+        file: "seed/lib/seed-categories.ts"
+        writes:
+          - categories
+
+      brands:
+        file: "seed/lib/seed-brands.ts"
+        writes:
+          - brands
+
+      industries:
+        file: "seed/lib/seed-industries.ts"
+        writes:
+          - industries
+
+      trustBadges:
+        file: "seed/lib/seed-trust-badges.ts"
+        writes:
+          - trustBadges
+
+      whyChooseUs:
+        file: "seed/lib/seed-why-choose-us.ts"
+        writes:
+          - whyChooseUs
+
+      howItWorks:
+        file: "seed/lib/seed-how-it-works.ts"
+        writes:
+          - howItWorks
+
+    commands:
+
+      typecheck:
+        value: "npm run typecheck:seed"
+
+      seed:
+        value: "npm run seed"
+
+
+  frontendQueries:
+
+    singletonDocuments:
+
+      company:
+
+        path: companies/mukramin
+        method: getDoc
+
+      homepage:
+
+        path: homepage/main
+        method: getDoc
+
+    orderedCollections:
+
+      categories:
+
+        query:
+          - where active equals true
+          - orderBy sortOrder ascending
+
+      brands:
+
+        query:
+          - where active equals true
+          - orderBy sortOrder ascending
+
+      industries:
+
+        query:
+          - where active equals true
+          - orderBy sortOrder ascending
+
+      trustBadges:
+
+        query:
+          - where active equals true
+          - orderBy sortOrder ascending
+
+      whyChooseUs:
+
+        query:
+          - where active equals true
+          - orderBy sortOrder ascending
+
+      howItWorks:
+
+        query:
+          - where active equals true
+          - orderBy sortOrder ascending
+
+    execution:
+
+      strategy: Promise.all
+      realtime: false
+      serviceFile: "src/services/industrialDataService.ts"
+      returnType: IndustrialWebsiteData
+
+
+  validation:
+
+    companyDocument:
+
+      required:
+        - name
+        - establishedYear
+        - experienceLabel
+        - description
+        - phone
+        - whatsapp
+        - email
+        - address
+        - logoPrimaryUrl
+        - logoWhiteUrl
+        - faviconUrl
+        - heroDesktopUrl
+        - heroMobileUrl
+        - active
+
+    homepageDocument:
+
+      required:
+        - hero
+        - sections
+        - active
+
+    categoryDocument:
+
+      required:
+        - name
+        - imageUrl
+        - sortOrder
+        - featured
+        - active
+
+    brandDocument:
+
+      required:
+        - name
+        - logoUrl
+        - sortOrder
+        - featured
+        - active
+
+    orderedCollectionDocument:
+
+      required:
+        - sortOrder
+        - active
+
+    URLValidation:
+      protocol: https
+      allowFirebaseStorageDownloadUrl: true
+
+    contentConstraints:
+      - Names must not be empty
+      - sortOrder must be numeric
+      - active must be boolean
+      - featured must be boolean where used
+      - Image and logo URLs must use HTTPS
+      - Unknown icon values must not break rendering
+      - Empty optional fields must be handled safely
+
+
+  maintenance:
+
+    addCategory:
+
+      steps:
+        - Add image to seed/assets/products
+        - Add category record to mukramin-data.ts
+        - Run npm run typecheck:seed
+        - Run npm run seed
+        - Confirm category document and imageUrl
+
+      frontendChangeRequired: false
+
+    hideCategory:
+
+      steps:
+        - Set active to false
+        - Rerun seed or update through trusted admin process
+
+      frontendChangeRequired: false
+
+    featureCategory:
+
+      steps:
+        - Set featured to true
+        - Assign appropriate sortOrder
+
+      frontendChangeRequired: false
+
+    addBrand:
+
+      steps:
+        - Add logo to seed/assets/brands
+        - Add brand record to mukramin-data.ts
+        - Add badge only when legally confirmed
+        - Run seed
+
+      frontendChangeRequired: false
+
+    updateContactDetails:
+
+      steps:
+        - Update company seed record
+        - Run seed
+
+      frontendChangeRequired: false
+
+    updateHeroContent:
+
+      steps:
+        - Update homepage/main hero data
+        - Run seed
+
+      frontendChangeRequired: false
+
+
+  futureCollections:
+
+    disabled:
+
+      products:
+        reason: >
+          Tier-1 uses category-level presentation.
+          Individual SKUs are not currently required.
+
+      inventory:
+        reason: >
+          Public stock quantities are outside scope.
+
+      quotations:
+        reason: >
+          Quotes are handled manually after enquiry.
+
+      users:
+        reason: >
+          Customer accounts are outside scope.
+
+      orders:
+        reason: >
+          Ecommerce and ordering are outside scope.
+
+      reviews:
+        reason: >
+          No approved review dataset has been provided.
+
+      whatsappLogs:
+        reason: >
+          WhatsApp automation is outside the current scope.
+
+      inquiries:
+        reason: >
+          Secure backend submission has not yet been implemented.
+
+
+  constraints:
+
+    - Do not rename live Firestore fields without migration
+    - Do not use old Bearing N Bearings fields
+    - Do not use image instead of imageUrl
+    - Do not use logo instead of logoUrl
+    - Do not use displayOrder instead of sortOrder
+    - Do not expose serviceAccountKey.json
+    - Do not use Firebase Admin SDK in React
+    - Do not allow public Firestore writes
+    - Do not allow public Storage uploads
+    - Do not write inquiries directly from unauthenticated browser code
+    - Do not add products or inventory collections for Tier-1
+    - Do not create ecommerce collections
+    - Do not invent brand authorization claims
+    - Do not invent product specifications

@@ -1,0 +1,228 @@
+version: 1.0.0
+
+project:
+  name: "Bearing N Bearings Inc."
+  type: Industrial Bearings Distributor Website
+  tier: Tier-1
+  status: Design Locked
+
+business:
+  legalName: "Bearing N Bearings Inc."
+  displayName: "Bearing N Bearings"
+  industry: Industrial Bearings & Engineering Components
+  positioning: Supplier of industrial bearings, bearing accessories, and engineering solutions
+  salesModel: Inquiry Driven
+
+assets:
+  hero:
+    desktop: assets/hero/hero-desktop.jpg
+    mobile: assets/hero/hero-mobile.jpg
+
+  logos:
+    primary: logo/logo_primary.png
+    white: logo/logo_white.png
+    favicon: logo/favicon.png
+
+  folders:
+    brands: assets/brands/
+    categories: assets/categories/
+    industryIcons: assets/svg/industry-icons/
+    supportIcons: assets/svg/support-icons/
+    trustIcons: assets/svg/trust_icons/
+
+  map:
+    image: map/map.jpg
+
+objective:
+  primary:
+    - Generate inquiries
+    - Generate phone calls
+    - Generate WhatsApp conversations
+
+  secondary:
+    - Showcase bearing categories
+    - Showcase supplied brands
+    - Build trust and credibility
+    - Present industries served
+
+website:
+  architecture: Single Page + Modals
+  mobileFirst: true
+  responsive: true
+
+routes:
+  - /
+  - /privacy-policy
+  - /terms-and-conditions
+  - /404
+
+homepage:
+  sections:
+    - Header
+    - HeroBanner
+    - TrustStrip
+    - ProductCategories
+    - BrandsWeSupply
+    - IndustriesWeServe
+    - WhyChooseUs
+    - HowItWorks
+    - Location
+    - WhatsAppCTA
+    - Footer
+
+modals:
+  - CategoriesModal
+  - CategoryDetailModal
+  - BrandsModal
+  - InquiryModal
+
+navigation:
+  desktop:
+    - Home
+    - Categories
+    - Brands
+    - Industries
+    - Contact
+
+  mobile:
+    - HamburgerMenu
+    - CallNow
+    - WhatsApp
+
+userFlows:
+  categoryFlow:
+    - Homepage
+    - CategoriesModal
+    - CategoryDetailModal
+    - InquiryModal
+
+  brandFlow:
+    - Homepage
+    - BrandsModal
+    - InquiryModal
+
+  callFlow:
+    - Homepage
+    - CallNow
+
+  whatsappFlow:
+    - Homepage
+    - WhatsApp
+
+leadCapture:
+  inquiryForm:
+    fields:
+      - Name
+      - PhoneNumber
+      - Requirement
+
+    actions:
+      - SubmitInquiry
+      - CallNow
+
+  whatsapp:
+    enabled: true
+
+  phone:
+    enabled: true
+
+content:
+  brands:
+    initialSeedCount: 19
+    sourceFolder: assets/brands/
+
+  categories:
+    initialSeedCount: 15
+    sourceFolder: assets/categories/
+
+  industries:
+    sourceFolder: assets/svg/industry-icons/
+    items:
+      - Manufacturing
+      - Cement
+      - Steel
+      - Automotive
+      - Power
+      - Mining
+      - Pharma
+      - Oil & Gas
+
+designPrinciples:
+  - Mobile First
+  - Fast Loading
+  - Industrial Professional Appearance
+  - Minimal Maintenance
+  - Inquiry Focused
+  - No Ecommerce
+  - No Checkout
+  - No User Accounts
+  - No Inventory Management
+  - No Product Search
+
+technology:
+  frontend:
+    - React
+    - TypeScript
+    - TailwindCSS
+
+  backend:
+    - Firebase
+
+  database:
+    - Firestore
+
+  hosting:
+    - Firebase Hosting
+
+successMetrics:
+  - Inquiry Submissions
+  - Phone Calls
+  - WhatsApp Conversations
+
+mockReferences:
+  baseFolder: mocks/
+
+  homepage:
+    desktop:
+      mock: mocks/01-desktop-homepage.png
+      grid: mocks/02-desktop-homepage-grid.png
+
+    mobile:
+      mock: mocks/03-mobile-homepage.png
+      grid: mocks/04-mobile-homepage-grid.png
+
+  categoriesModal:
+    desktop:
+      mock: mocks/05-desktop-categories-modal.png
+      grid: mocks/06-desktop-categories-modal-grid.png
+
+    mobile:
+      mock: mocks/07-mobile-categories-modal.png
+      grid: mocks/08-mobile-categories-modal-grid.png
+
+  categoryDetail:
+    desktop:
+      mock: mocks/09-desktop-category-detail.png
+      grid: mocks/10-desktop-category-detail-grid.png
+
+    mobile:
+      mock: mocks/11-mobile-category-detail.png
+      grid: mocks/12-mobile-category-detail-grid.png
+
+  brandsModal:
+    desktop:
+      mock: mocks/13-desktop-brands-modal.png
+      grid: mocks/14-desktop-brands-modal-grid.png
+
+    mobile:
+      mock: mocks/15-mobile-brands-modal.png
+      grid: mocks/16-mobile-brands-modal-grid.png
+
+  inquiryModal:
+    desktop:
+      mock: mocks/17-desktop-inquiry-modal.png
+      grid: mocks/18-desktop-inquiry-modal-grid.png
+
+    mobile:
+      mock: mocks/19-mobile-inquiry-modal.png
+      grid: mocks/20-mobile-inquiry-modal-grid.png

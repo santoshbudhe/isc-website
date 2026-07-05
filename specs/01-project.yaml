@@ -1,0 +1,552 @@
+# File: 01-project.yaml
+
+version: 2.0.0
+
+project:
+  name: "Mukramin Transco Belting Co."
+  displayName: "Mukramin"
+  type: "Industrial Belts and Power Transmission Supplier Website"
+  tier: "Tier-1"
+  status: "Database Ready"
+  templateFamily: "Industrial Supplier"
+  templateVersion: "2.0"
+  basedOn:
+    project: "Bearing N Bearings Inc."
+    reuseStrategy: "Template Adaptation"
+    preserveArchitecture: true
+    preserveResponsiveBehaviour: true
+    preserveModalStructure: true
+
+business:
+  legalName: "Mukramin Transco Belting Co."
+  displayName: "Mukramin"
+  industry: "Industrial Belts, Pulleys and Power Transmission Components"
+  establishedYear: 1990
+  experienceLabel: "35+ Years"
+  positioning: >
+    Supplier of industrial belts, pulleys, conveyor products,
+    couplings, rubber components and power transmission solutions
+    for manufacturing plants.
+  salesModel: "Inquiry Driven"
+  ecommerce: false
+  inventoryManagement: false
+  userAccounts: false
+  checkout: false
+
+businessDifferentiators:
+  - id: "established-business"
+    title: "Established Since 1990"
+    description: >
+      More than three decades of experience supplying industrial
+      products to manufacturing plants.
+
+  - id: "wide-product-range"
+    title: "Wide Industrial Product Range"
+    description: >
+      Industrial belts, pulleys, conveyor products, couplings,
+      rubber products and related power transmission components.
+
+  - id: "brand-and-model-enquiries"
+    title: "Brand and Model Enquiries"
+    description: >
+      Customers can enquire using a brand name, belt model number,
+      product type or machine requirement.
+
+  - id: "custom-solutions"
+    title: "Custom Industrial Solutions"
+    description: >
+      Customers with a model number, sample or drawing can contact
+      Mukramin to discuss custom belt, pulley or component requirements.
+
+objective:
+  primary:
+    - "Generate WhatsApp conversations"
+    - "Generate phone calls"
+    - "Generate product availability enquiries"
+    - "Generate custom manufacturing enquiries"
+
+  secondary:
+    - "Showcase product categories"
+    - "Showcase supplied brands"
+    - "Establish trust using 35+ years of experience"
+    - "Present industries served"
+    - "Explain the enquiry and quotation process"
+    - "Allow future products and brands to be added without redeployment"
+
+targetAudience:
+  primary:
+    - "Manufacturing plant owners"
+    - "Plant maintenance managers"
+    - "Purchase managers"
+    - "Production managers"
+    - "Machine maintenance teams"
+    - "Industrial procurement teams"
+
+  visitorIntent:
+    - "Find a specific industrial belt"
+    - "Check availability by brand"
+    - "Enquire using a belt model number"
+    - "Find a replacement belt or component"
+    - "Discuss a custom part from a sample or drawing"
+    - "Call or contact the supplier through WhatsApp"
+
+website:
+  architecture: "Single Page + Modals"
+  mobileFirst: true
+  responsive: true
+  dataDriven: true
+  databaseSource: "Firestore"
+  assetSource: "Firebase Storage"
+  contentFallbacksAllowed: false
+  hardcodedBusinessDataAllowed: false
+
+routes:
+  - path: "/"
+    component: "Homepage"
+
+  - path: "/privacy-policy"
+    component: "PrivacyPolicyPage"
+
+  - path: "/terms-and-conditions"
+    component: "TermsAndConditionsPage"
+
+  - path: "*"
+    component: "NotFoundPage"
+
+homepage:
+  sections:
+    - id: "header"
+      component: "Header"
+      dataSource: "companies/mukramin"
+
+    - id: "hero"
+      component: "HeroBanner"
+      dataSources:
+        - "companies/mukramin"
+        - "homepage/main"
+
+    - id: "trust-strip"
+      component: "TrustStrip"
+      dataSource: "trustBadges"
+
+    - id: "product-categories"
+      component: "ProductCategoriesCarousel"
+      dataSource: "categories"
+
+    - id: "custom-solutions"
+      component: "CustomSolutionsSection"
+      dataSources:
+        - "homepage/main"
+        - "companies/mukramin"
+
+    - id: "brands-we-supply"
+      component: "BrandsCarousel"
+      dataSource: "brands"
+
+    - id: "industries-we-serve"
+      component: "IndustriesCarousel"
+      dataSource: "industries"
+
+    - id: "why-choose-us"
+      component: "WhyChooseUs"
+      dataSource: "whyChooseUs"
+
+    - id: "how-it-works"
+      component: "HowItWorks"
+      dataSource: "howItWorks"
+
+    - id: "location"
+      component: "LocationSection"
+      dataSource: "companies/mukramin"
+
+    - id: "whatsapp-cta"
+      component: "WhatsAppCTA"
+      dataSource: "companies/mukramin"
+
+    - id: "footer"
+      component: "Footer"
+      dataSource: "companies/mukramin"
+
+modals:
+  - id: "categories-modal"
+    component: "CategoriesModal"
+    dataSource: "categories"
+
+  - id: "category-detail-modal"
+    component: "CategoryDetailModal"
+    dataSource: "categories"
+
+  - id: "brands-modal"
+    component: "BrandsModal"
+    dataSource: "brands"
+
+  - id: "inquiry-modal"
+    component: "InquiryModal"
+    dataSources:
+      - "companies/mukramin"
+      - "selected category or brand context"
+
+navigation:
+  desktop:
+    items:
+      - label: "Home"
+        target: "#home"
+
+      - label: "Products"
+        action: "OpenCategoriesModal"
+
+      - label: "Brands"
+        action: "OpenBrandsModal"
+
+      - label: "Industries"
+        target: "#industries"
+
+      - label: "Contact"
+        target: "#contact"
+
+  mobile:
+    type: "HamburgerMenu"
+    persistentActions:
+      - "CallNow"
+      - "WhatsApp"
+
+userFlows:
+  categoryFlow:
+    - "Homepage"
+    - "ProductCategoriesCarousel"
+    - "CategoriesModal"
+    - "CategoryDetailModal"
+    - "InquiryModal or WhatsApp"
+
+  brandFlow:
+    - "Homepage"
+    - "BrandsCarousel"
+    - "BrandsModal"
+    - "InquiryModal or WhatsApp"
+
+  modelNumberFlow:
+    - "Homepage"
+    - "InquiryModal"
+    - "Enter model number in text field"
+    - "Submit inquiry or continue on WhatsApp"
+
+  customRequirementFlow:
+    - "Homepage"
+    - "CustomSolutionsSection"
+    - "Call, WhatsApp or InquiryModal"
+    - "Customer discusses sample or drawing directly with Mukramin"
+
+  callFlow:
+    - "Homepage"
+    - "CallNow"
+
+  whatsappFlow:
+    - "Homepage"
+    - "WhatsApp"
+
+leadCapture:
+  inquiryForm:
+    fileUploadsEnabled: false
+
+    fields:
+      - id: "name"
+        label: "Name"
+        type: "text"
+        required: true
+
+      - id: "phone"
+        label: "Phone Number"
+        type: "tel"
+        required: true
+
+      - id: "company"
+        label: "Company Name"
+        type: "text"
+        required: false
+
+      - id: "requirementType"
+        label: "Requirement Type"
+        type: "select"
+        required: false
+        options:
+          - "Product Availability"
+          - "Brand Availability"
+          - "Belt Model Enquiry"
+          - "Custom Requirement"
+          - "General Enquiry"
+
+      - id: "brandOrModel"
+        label: "Brand or Model Number"
+        type: "text"
+        required: false
+
+      - id: "requirement"
+        label: "Requirement"
+        type: "textarea"
+        required: true
+
+    actions:
+      - "SubmitInquiry"
+      - "CallNow"
+      - "ContinueOnWhatsApp"
+
+  whatsapp:
+    enabled: true
+    imageAndDrawingSharing:
+      handledOutsideWebsite: true
+      destination: "Customer's WhatsApp conversation with Mukramin"
+
+  phone:
+    enabled: true
+
+  email:
+    enabled: true
+
+database:
+  provider: "Firebase Firestore"
+  projectDisplayName: "123m-mukramin"
+  firebaseProjectId: "m-industrial-template"
+  defaultDatabase: "(default)"
+  dataDrivenCollections:
+    - "companies"
+    - "homepage"
+    - "categories"
+    - "brands"
+    - "industries"
+    - "trustBadges"
+    - "whyChooseUs"
+    - "howItWorks"
+
+  companyDocument:
+    collection: "companies"
+    documentId: "mukramin"
+
+  homepageDocument:
+    collection: "homepage"
+    documentId: "main"
+
+  ordering:
+    field: "sortOrder"
+    direction: "ascending"
+
+  visibility:
+    activeField: "active"
+    featuredField: "featured"
+
+  clientAccess:
+    publicReads: true
+    publicWrites: false
+
+  adminWrites:
+    method: "Firebase Admin SDK seed loader"
+
+storage:
+  provider: "Firebase Storage"
+  bucket: "m-industrial-template.firebasestorage.app"
+
+  uploadedFolders:
+    - "logos/mukramin/"
+    - "hero/mukramin/"
+    - "brands/"
+    - "products/categories/"
+
+  sourceAssetsFolder: "seed/assets/"
+
+  sourceFolders:
+    logos: "seed/assets/logos/"
+    hero: "seed/assets/hero/"
+    brands: "seed/assets/brands/"
+    products: "seed/assets/products/"
+
+assets:
+  logos:
+    primarySource: "seed/assets/logos/logo-primary.png"
+    whiteSource: "seed/assets/logos/logo-white.png"
+    faviconSource: "seed/assets/logos/favicon.png"
+    runtimeSource: "companies/mukramin"
+
+  hero:
+    desktopSource: "seed/assets/hero/hero-desktop.jpg"
+    mobileSource: "seed/assets/hero/hero-mobile.jpg"
+    runtimeSource: "companies/mukramin"
+
+  brands:
+    sourceFolder: "seed/assets/brands/"
+    runtimeSource: "brands"
+
+  categories:
+    sourceFolder: "seed/assets/products/"
+    runtimeSource: "categories"
+
+content:
+  categories:
+    dataSource: "Firestore"
+    collection: "categories"
+    allowAdditionsWithoutDeployment: true
+    allowRemovalWithoutDeployment: true
+    allowReorderingWithoutDeployment: true
+    allowFeaturedControl: true
+
+  brands:
+    dataSource: "Firestore"
+    collection: "brands"
+    allowAdditionsWithoutDeployment: true
+    allowRemovalWithoutDeployment: true
+    allowReorderingWithoutDeployment: true
+    allowFeaturedControl: true
+
+  industries:
+    dataSource: "Firestore"
+    collection: "industries"
+    allowAdditionsWithoutDeployment: true
+    allowRemovalWithoutDeployment: true
+    allowReorderingWithoutDeployment: true
+
+  trustBadges:
+    dataSource: "Firestore"
+    collection: "trustBadges"
+
+  whyChooseUs:
+    dataSource: "Firestore"
+    collection: "whyChooseUs"
+
+  howItWorks:
+    dataSource: "Firestore"
+    collection: "howItWorks"
+
+responsiveBehaviour:
+  desktop:
+    heroAsset: "heroDesktopUrl"
+    categoriesPresentation: "Horizontal carousel"
+    brandsPresentation: "Horizontal carousel"
+    industriesPresentation: "Horizontal carousel or responsive grid"
+
+  mobile:
+    heroAsset: "heroMobileUrl"
+    categoriesPresentation: "Horizontal swipe carousel"
+    brandsPresentation: "Horizontal swipe carousel"
+    industriesPresentation: "Horizontal swipe carousel"
+    trustStripPresentation: "Horizontal swipe row"
+    howItWorksPresentation: "Horizontal swipe row"
+    modalWidth: "Full viewport width"
+    modalDepthLimit: 2
+
+designPrinciples:
+  - "Mobile First"
+  - "Database Driven"
+  - "Fast Loading"
+  - "Industrial Professional Appearance"
+  - "Inquiry Focused"
+  - "Minimal Maintenance"
+  - "Reusable Industrial Supplier Architecture"
+  - "No Ecommerce"
+  - "No Checkout"
+  - "No User Accounts"
+  - "No Public Database Writes"
+  - "No Website File Uploads"
+  - "Products and brands must not be hardcoded"
+
+technology:
+  frontend:
+    framework: "React"
+    language: "TypeScript"
+    buildTool: "Vite"
+    styling: "TailwindCSS"
+    reactVersion: "19"
+
+  firebaseClient:
+    package: "firebase"
+    responsibilities:
+      - "Read public Firestore website content"
+      - "Load Firebase Storage image URLs"
+
+  firebaseAdmin:
+    package: "firebase-admin"
+    runtime: "Seed scripts only"
+    responsibilities:
+      - "Upload assets to Firebase Storage"
+      - "Create and update Firestore documents"
+
+  database:
+    provider: "Firestore"
+
+  storage:
+    provider: "Firebase Storage"
+
+  hosting:
+    provider: "Firebase Hosting"
+
+existingFoundation:
+  firebaseConnection:
+    file: "src/lib/firebase.ts"
+    status: "Working"
+
+  types:
+    file: "src/types/industrial.ts"
+    status: "Created"
+
+  dataService:
+    file: "src/services/industrialDataService.ts"
+    status: "Created"
+
+  dataHook:
+    file: "src/hooks/useIndustrialWebsiteData.ts"
+    status: "Created"
+
+  seedRunner:
+    file: "seed/seed-mukramin.ts"
+    status: "Working"
+
+  seedData:
+    file: "seed/data/mukramin-data.ts"
+    status: "Working"
+
+codexInstructions:
+  preserve:
+    - "Existing Firebase client configuration"
+    - "Existing Firestore collections and field names"
+    - "Existing Firebase Storage URLs"
+    - "Existing seed loader"
+    - "Existing TypeScript data models"
+    - "Existing Firestore service layer"
+
+  mustDo:
+    - "Build the website using Firestore data"
+    - "Do not recreate categories or brands as local arrays"
+    - "Do not move seeded content back into React source files"
+    - "Respect active, featured and sortOrder fields"
+    - "Use heroDesktopUrl on desktop"
+    - "Use heroMobileUrl on mobile"
+    - "Use company contact fields for call, WhatsApp and email actions"
+    - "Preserve the two-level modal limit"
+    - "Keep mobile carousels horizontally swipeable"
+    - "Provide loading, empty and error states"
+    - "Ensure desktop changes do not break mobile behaviour"
+
+  mustNotDo:
+    - "Do not hardcode product categories"
+    - "Do not hardcode brands"
+    - "Do not hardcode industries"
+    - "Do not expose serviceAccountKey.json"
+    - "Do not use Firebase Admin SDK in browser code"
+    - "Do not add ecommerce, cart or checkout features"
+    - "Do not add image or drawing uploads to the inquiry form"
+
+successMetrics:
+  - "WhatsApp conversations"
+  - "Phone calls"
+  - "Product availability enquiries"
+  - "Brand availability enquiries"
+  - "Custom manufacturing enquiries"
+
+implementationStatus:
+  firebaseProjectCreated: true
+  firestoreCreated: true
+  storageCreated: true
+  seedLoaderCreated: true
+  assetsUploaded: true
+  firestoreSeeded: true
+  clientConnectionTested: true
+  publicReadRulesPublished: true
+  yamlAdaptationInProgress: true
+  codexBuildPending: true

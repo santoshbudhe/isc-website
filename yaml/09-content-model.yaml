@@ -1,0 +1,310 @@
+version: 1.0.0
+
+contentModel:
+
+  collections:
+
+    brands:
+
+      description: Brands supplied by the company
+
+      fields:
+
+        id:
+          type: string
+
+        name:
+          type: string
+          required: true
+
+        logo:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: true
+
+        displayOrder:
+          type: number
+          default: 0
+
+        active:
+          type: boolean
+          default: true
+
+    categories:
+
+      description: Product categories displayed on the website
+
+      fields:
+
+        id:
+          type: string
+
+        name:
+          type: string
+          required: true
+
+        image:
+          type: string
+          required: true
+
+        shortDescription:
+          type: string
+          required: true
+
+        detailedDescription:
+          type: string
+          required: true
+
+        keyFeatures:
+          type: array
+
+        applications:
+          type: array
+
+        displayOrder:
+          type: number
+          default: 0
+
+        active:
+          type: boolean
+          default: true
+
+    industries:
+
+      description: Industries served by the business
+
+      fields:
+
+        id:
+          type: string
+
+        name:
+          type: string
+          required: true
+
+        icon:
+          type: string
+
+        description:
+          type: string
+
+        displayOrder:
+          type: number
+          default: 0
+
+        active:
+          type: boolean
+          default: true
+
+    inquiries:
+
+      description: Customer inquiries generated from website
+
+      fields:
+
+        id:
+          type: string
+
+        name:
+          type: string
+          required: true
+
+        phoneNumber:
+          type: string
+          required: true
+
+        requirement:
+          type: string
+          required: true
+
+        sourceType:
+          type: string
+          allowedValues:
+            - category
+            - brand
+            - general
+
+        sourceName:
+          type: string
+
+        status:
+          type: string
+          default: "new"
+
+        createdAt:
+          type: timestamp
+
+  seedData:
+
+    brands:
+
+      - name: FAG
+        logo: assets/brands/brand-fag.png
+
+      - name: FYH
+        logo: assets/brands/brand-fyh.png
+
+      - name: GAMET
+        logo: assets/brands/brand-gam.png
+
+      - name: HIWIN
+        logo: assets/brands/brand-hiw.png
+
+      - name: IKO
+        logo: assets/brands/brand-iko.png
+
+      - name: INA
+        logo: assets/brands/brand-ina.png
+
+      - name: IR
+        logo: assets/brands/brand-ir.png
+
+      - name: KOYO
+        logo: assets/brands/brand-koyo.png
+
+      - name: NACHI
+        logo: assets/brands/brand-nachi.png
+
+      - name: NMB
+        logo: assets/brands/brand-nmb.png
+
+      - name: NSK
+        logo: assets/brands/brand-nsk.png
+
+      - name: NTN
+        logo: assets/brands/brand-ntn.png
+
+      - name: PMI
+        logo: assets/brands/brand-pmi.png
+
+      - name: SKF
+        logo: assets/brands/brand-skf.png
+
+      - name: THK
+        logo: assets/brands/brand-thk.png
+
+      - name: TIMKEN
+        logo: assets/brands/brand-tim.png
+
+      - name: TORRINGTON
+        logo: assets/brands/brand-tor.png
+
+      - name: ZKL
+        logo: assets/brands/brand-zkl.png
+
+      - name: ZWZ
+        logo: assets/brands/brand-zwz.png
+
+    categories:
+
+      - name: Ball Bearings
+        image: assets/categories/category-ball-bearings.jpg
+
+      - name: Roller Bearings
+        image: assets/categories/category-roller-bearings.jpg
+
+      - name: Needle Bearings
+        image: assets/categories/category-needle-bearings.jpg
+
+      - name: Mounted Bearings
+        image: assets/categories/category-mounted-bearings.jpg
+
+      - name: Linear Motion Systems
+        image: assets/categories/category-linear-motion.jpg
+
+      - name: Thrust Bearings
+        image: assets/categories/category-thrust-bearings.jpg
+
+      - name: Spherical Plain Bearings
+        image: assets/categories/category-spherical-plain.jpg
+
+      - name: Power Transmission
+        image: assets/categories/category-power-transmission.jpg
+
+      - name: Bearing Accessories
+        image: assets/categories/category-bearing-accessories.jpg
+
+      - name: Cam Followers
+        image: assets/categories/category-cam-followers.jpg
+
+      - name: Rod Ends
+        image: assets/categories/category-rod-ends.jpg
+
+      - name: Spherical Bearings
+        image: assets/categories/category-spherical-bearings.jpg
+
+      - name: Pillow Block Units
+        image: assets/categories/category-pillow-block.jpg
+
+      - name: Slewing Bearings
+        image: assets/categories/category-slewing-bearings.jpg
+
+      - name: Industrial Seals
+        image: assets/categories/category-industrial-seals.jpg
+
+    industries:
+
+      - name: Manufacturing
+        icon: assets/svg/industry-icons/32-industry-manufacturing.svg
+
+      - name: Cement
+        icon: assets/svg/industry-icons/33-industry-cement.svg
+
+      - name: Steel
+        icon: assets/svg/industry-icons/34-industry-steel.svg
+
+      - name: Automotive
+        icon: assets/svg/industry-icons/35-industry-automotive.svg
+
+      - name: Power
+        icon: assets/svg/industry-icons/36-industry-power.svg
+
+      - name: Mining
+        icon: assets/svg/industry-icons/37-industry-mining.svg
+
+      - name: Pharma
+        icon: assets/svg/industry-icons/38-industry-pharma.svg
+
+      - name: Oil & Gas
+        icon: assets/svg/industry-icons/39-industry-oil-gas.svg
+
+  media:
+
+    logos:
+      folder: logo/
+
+    heroImages:
+      desktop: assets/hero/hero-desktop.jpg
+      mobile: assets/hero/hero-mobile.jpg
+
+    brandLogos:
+      folder: assets/brands/
+
+    categoryImages:
+      folder: assets/categories/
+
+    industryIcons:
+      folder: assets/svg/industry-icons/
+
+    supportIcons:
+      folder: assets/svg/support-icons/
+
+    trustIcons:
+      folder: assets/svg/trust_icons/
+
+    map:
+      image: map/map.jpg
+
+  futureExpansion:
+
+    supported:
+      - Products
+      - Inventory
+      - Quotations
+      - AdminPanel
+      - WhatsAppAutomation
+
+    enabledInTier1: false

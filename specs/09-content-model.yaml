@@ -1,0 +1,1265 @@
+# File: 09-content-model.yaml
+
+version: 2.0.0
+
+contentModel:
+
+  project:
+    id: mukramin
+    companyName: "Mukramin Transcon Belting Co."
+    firebaseProjectId: "m-industrial-template"
+    database: Cloud Firestore
+    storage: Firebase Storage
+    contentStrategy: Database Driven
+
+  principles:
+
+    - Firestore is the source of truth for editable business content
+    - Firebase Storage contains website images and logos
+    - React must not contain duplicate category or brand datasets
+    - Document IDs must remain stable after deployment
+    - sortOrder controls display order
+    - active controls public visibility
+    - featured controls homepage promotion
+    - Missing optional fields must not break rendering
+    - Website visitors have read-only access to public content
+    - Seed scripts use Firebase Admin SDK for content changes
+
+
+  collections:
+
+    companies:
+
+      description: >
+        Stores company identity, contact information,
+        service locations, logos and hero image URLs.
+
+      cardinality: singleDocumentPerCompany
+
+      primaryDocument:
+        id: mukramin
+        path: "companies/mukramin"
+
+      fields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        name:
+          type: string
+          required: true
+          example: "Mukramin Transcon Belting Co."
+
+        establishedYear:
+          type: number
+          required: true
+          example: 1990
+
+        experienceLabel:
+          type: string
+          required: true
+          example: "35+ Years"
+
+        tagline:
+          type: string
+          required: false
+
+        description:
+          type: string
+          required: true
+
+        phone:
+          type: string
+          required: true
+          example: "9391027776"
+
+        whatsapp:
+          type: string
+          required: true
+          format: internationalDigitsPreferred
+
+        email:
+          type: string
+          required: true
+          example: "mukraminbelt@yahoo.com"
+
+        address:
+          type: string
+          required: true
+
+        serviceAreas:
+          type: array
+          itemType: string
+          required: false
+          default: []
+
+        branches:
+          type: array
+          itemType: string
+          required: false
+          default: []
+
+        logoPrimaryUrl:
+          type: string
+          required: true
+          source: FirebaseStorageDownloadUrl
+
+        logoWhiteUrl:
+          type: string
+          required: true
+          source: FirebaseStorageDownloadUrl
+
+        faviconUrl:
+          type: string
+          required: true
+          source: FirebaseStorageDownloadUrl
+
+        heroDesktopUrl:
+          type: string
+          required: true
+          source: FirebaseStorageDownloadUrl
+
+        heroMobileUrl:
+          type: string
+          required: true
+          source: FirebaseStorageDownloadUrl
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestampOrIsoString
+          required: false
+
+        updatedAt:
+          type: timestampOrIsoString
+          required: false
+
+      usage:
+        - Header
+        - HeroBanner
+        - LocationSection
+        - WhatsAppCTA
+        - Footer
+        - InquiryModal
+        - Call actions
+        - WhatsApp actions
+        - Email actions
+
+
+    homepage:
+
+      description: >
+        Stores editable homepage copy, CTA labels
+        and section ordering or visibility configuration.
+
+      cardinality: singleDocument
+
+      primaryDocument:
+        id: main
+        path: "homepage/main"
+
+      fields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        hero:
+          type: object
+          required: true
+
+          fields:
+
+            eyebrow:
+              type: string
+              required: false
+
+            title:
+              type: string
+              required: true
+
+            description:
+              type: string
+              required: true
+
+            primaryCtaLabel:
+              type: string
+              required: true
+
+            primaryCtaAction:
+              type: string
+              required: true
+
+              allowedValues:
+                - call
+                - whatsapp
+                - inquiry
+
+            secondaryCtaLabel:
+              type: string
+              required: true
+
+            secondaryCtaAction:
+              type: string
+              required: true
+
+              allowedValues:
+                - call
+                - whatsapp
+                - inquiry
+
+        sections:
+          type: array
+          required: true
+
+          itemSchema:
+
+            id:
+              type: string
+              required: true
+
+            enabled:
+              type: boolean
+              required: true
+              default: true
+
+            sortOrder:
+              type: number
+              required: true
+
+            title:
+              type: string
+              required: false
+
+            subtitle:
+              type: string
+              required: false
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestampOrIsoString
+          required: false
+
+        updatedAt:
+          type: timestampOrIsoString
+          required: false
+
+      supportedSectionIds:
+        - header
+        - hero
+        - trustStrip
+        - productCategories
+        - customSolutions
+        - brands
+        - industries
+        - whyChooseUs
+        - howItWorks
+        - location
+        - whatsappCta
+        - footer
+
+      renderingRules:
+
+        - Sort sections by sortOrder
+        - Render only sections where enabled is true
+        - Use section title and subtitle when present
+        - Use YAML fallback copy when optional copy is absent
+        - Do not fail when an unknown section ID is encountered
+        - Log unknown section IDs in development only
+
+
+    categories:
+
+      description: >
+        Stores industrial product categories shown on the homepage,
+        categories modal and category detail modal.
+
+      cardinality: multipleDocuments
+
+      fields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        name:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: false
+          default: ""
+
+        imageUrl:
+          type: string
+          required: true
+          source: FirebaseStorageDownloadUrl
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: true
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestampOrIsoString
+          required: false
+
+        updatedAt:
+          type: timestampOrIsoString
+          required: false
+
+      optionalFutureFields:
+
+        detailedDescription:
+          type: string
+          required: false
+
+        keyFeatures:
+          type: array
+          itemType: string
+          required: false
+
+        applications:
+          type: array
+          itemType: string
+          required: false
+
+        specifications:
+          type: array
+          required: false
+
+          itemSchema:
+
+            label:
+              type: string
+              required: true
+
+            value:
+              type: string
+              required: true
+
+        enquiryPrompts:
+          type: array
+          itemType: string
+          required: false
+
+      queries:
+
+        homepage:
+          filters:
+            active: true
+            featured: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+        modal:
+          filters:
+            active: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+      presentation:
+        homepage: ProductCategoriesCarousel
+        modal: CategoriesModal
+        detail: CategoryDetailModal
+
+      compatibilityRules:
+
+        - Use imageUrl instead of image
+        - Use description instead of shortDescription
+        - Use sortOrder instead of displayOrder
+        - Do not require detailedDescription
+        - Do not require keyFeatures
+        - Do not require applications
+        - Do not invent missing technical content
+
+
+    brands:
+
+      description: >
+        Stores industrial brands supplied or represented
+        by Mukramin.
+
+      cardinality: multipleDocuments
+
+      fields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        name:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: false
+          default: ""
+
+        badge:
+          type: string
+          required: false
+          default: ""
+
+        logoUrl:
+          type: string
+          required: true
+          source: FirebaseStorageDownloadUrl
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: true
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestampOrIsoString
+          required: false
+
+        updatedAt:
+          type: timestampOrIsoString
+          required: false
+
+      queries:
+
+        homepage:
+          filters:
+            active: true
+            featured: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+        modal:
+          filters:
+            active: true
+
+          orderBy:
+            field: sortOrder
+            direction: asc
+
+      presentation:
+        homepage: BrandsCarousel
+        modal: BrandsModal
+
+      legalRules:
+
+        - Display badge only when it is non-empty
+        - Preserve the exact Firestore badge wording
+        - Do not infer authorised-dealer status from a logo
+        - Do not infer authorised-stockist status from a logo
+        - Do not strengthen or rewrite legal relationship claims
+
+      compatibilityRules:
+
+        - Use logoUrl instead of logo
+        - Use sortOrder instead of displayOrder
+        - Do not expect product lists inside brand documents
+
+
+    industries:
+
+      description: >
+        Stores industries and business sectors served by Mukramin.
+
+      cardinality: multipleDocuments
+
+      fields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        name:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: false
+          default: ""
+
+        icon:
+          type: string
+          required: false
+          default: factory
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: true
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestampOrIsoString
+          required: false
+
+        updatedAt:
+          type: timestampOrIsoString
+          required: false
+
+      query:
+
+        filters:
+          active: true
+          featured: true
+
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+      presentation:
+        component: IndustriesCarousel
+
+      iconHandling:
+
+        strategy: iconNameMapper
+        fallbackIcon: factory
+
+        rules:
+          - Icon values are semantic icon names
+          - Do not treat icon values as local file paths unless they are URLs
+          - Unknown icons must use the fallback icon
+
+
+    trustBadges:
+
+      description: >
+        Stores compact trust statements displayed
+        immediately below the hero section.
+
+      cardinality: multipleDocuments
+
+      fields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        title:
+          type: string
+          required: true
+
+        subtitle:
+          type: string
+          required: false
+          default: ""
+
+        icon:
+          type: string
+          required: false
+          default: shield
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: false
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestampOrIsoString
+          required: false
+
+        updatedAt:
+          type: timestampOrIsoString
+          required: false
+
+      query:
+
+        filters:
+          active: true
+
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+      presentation:
+        component: TrustStrip
+
+      constraints:
+
+        - Do not make unconfirmed delivery claims
+        - Do not make unconfirmed stock claims
+        - Do not make unsupported certification claims
+        - Trust statements must match seeded Firestore content
+
+
+    whyChooseUs:
+
+      description: >
+        Stores business strengths displayed in the
+        Why Choose Mukramin section.
+
+      cardinality: multipleDocuments
+
+      fields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        title:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: true
+
+        icon:
+          type: string
+          required: false
+          default: checkCircle
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        featured:
+          type: boolean
+          required: false
+          default: true
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestampOrIsoString
+          required: false
+
+        updatedAt:
+          type: timestampOrIsoString
+          required: false
+
+      query:
+
+        filters:
+          active: true
+
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+      presentation:
+        component: WhyChooseUs
+
+
+    howItWorks:
+
+      description: >
+        Stores the customer enquiry process displayed
+        in sequential order.
+
+      cardinality: multipleDocuments
+
+      fields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        title:
+          type: string
+          required: true
+
+        description:
+          type: string
+          required: true
+
+        icon:
+          type: string
+          required: false
+          default: arrowRight
+
+        sortOrder:
+          type: number
+          required: true
+          default: 0
+
+        active:
+          type: boolean
+          required: true
+          default: true
+
+        createdAt:
+          type: timestampOrIsoString
+          required: false
+
+        updatedAt:
+          type: timestampOrIsoString
+          required: false
+
+      query:
+
+        filters:
+          active: true
+
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+      presentation:
+        component: HowItWorks
+
+      stepNumber:
+        source: sortOrder
+        displayAsSequentialIndex: true
+
+
+    inquiries:
+
+      description: >
+        Reserved collection for securely submitted website enquiries.
+        It is not currently written to directly by the React client.
+
+      currentStatus: notImplemented
+      browserWritesEnabled: false
+      secureBackendRequired: true
+
+      futureCardinality: multipleDocuments
+
+      futureFields:
+
+        id:
+          type: string
+          source: documentId
+          required: true
+
+        name:
+          type: string
+          required: true
+
+        phoneNumber:
+          type: string
+          required: true
+
+        companyName:
+          type: string
+          required: false
+
+        requirementType:
+          type: string
+          required: true
+
+          allowedValues:
+            - Product Availability
+            - Brand Availability
+            - Belt Model Enquiry
+            - Custom Requirement
+            - General Enquiry
+
+        brandOrModelNumber:
+          type: string
+          required: false
+
+        requirement:
+          type: string
+          required: true
+
+        contextType:
+          type: string
+          required: true
+
+          allowedValues:
+            - general
+            - category
+            - brand
+            - model-number
+            - custom-requirement
+
+        contextId:
+          type: string
+          required: false
+
+        contextName:
+          type: string
+          required: false
+
+        sourcePage:
+          type: string
+          required: true
+          default: homepage
+
+        status:
+          type: string
+          required: true
+          default: new
+
+          allowedValues:
+            - new
+            - contacted
+            - qualified
+            - quoted
+            - closed
+            - rejected
+
+        createdAt:
+          type: timestamp
+          required: true
+          serverGenerated: true
+
+        updatedAt:
+          type: timestamp
+          required: true
+          serverGenerated: true
+
+      implementationOptions:
+
+        - Firebase Cloud Function
+        - Secure server-side API
+        - App Check protected endpoint
+        - Trusted external form service
+
+      prohibitedImplementations:
+
+        - Unauthenticated browser write to Firestore
+        - Firebase Admin SDK inside React
+        - Service-account credentials in frontend code
+
+
+  relationships:
+
+    homepageToCompany:
+
+      type: referenceByKnownId
+      from: "homepage/main"
+      to: "companies/mukramin"
+
+    categoryInquiry:
+
+      type: contextualReference
+      sourceCollection: categories
+      target: InquiryModal
+
+      payload:
+        contextType: category
+        contextId: category.id
+        contextName: category.name
+
+    brandInquiry:
+
+      type: contextualReference
+      sourceCollection: brands
+      target: InquiryModal
+
+      payload:
+        contextType: brand
+        contextId: brand.id
+        contextName: brand.name
+
+
+  firebaseStorage:
+
+    bucket: "m-industrial-template.firebasestorage.app"
+
+    localSeedRoot: "seed/assets/"
+
+    folders:
+
+      logos:
+        local: "seed/assets/logos/"
+        storage: "logos/mukramin/"
+
+      hero:
+        local: "seed/assets/hero/"
+        storage: "hero/mukramin/"
+
+      brands:
+        local: "seed/assets/brands/"
+        storage: "brands/"
+
+      categories:
+        local: "seed/assets/products/"
+        storage: "products/categories/"
+
+    fileMappings:
+
+      logoPrimary:
+        localFile: "seed/assets/logos/logo-primary.png"
+        firestoreField: "companies/mukramin.logoPrimaryUrl"
+
+      logoWhite:
+        localFile: "seed/assets/logos/logo-white.png"
+        firestoreField: "companies/mukramin.logoWhiteUrl"
+
+      favicon:
+        localFile: "seed/assets/logos/favicon.png"
+        firestoreField: "companies/mukramin.faviconUrl"
+
+      heroDesktop:
+        localFile: "seed/assets/hero/hero-desktop.jpg"
+        firestoreField: "companies/mukramin.heroDesktopUrl"
+
+      heroMobile:
+        localFile: "seed/assets/hero/hero-mobile.jpg"
+        firestoreField: "companies/mukramin.heroMobileUrl"
+
+    URLRules:
+
+      - Store Firebase download URLs in Firestore
+      - Do not derive public URLs in React
+      - Do not use makePublic in the seed script
+      - Preserve download tokens generated during upload
+      - Do not replace Firebase URLs with local production paths
+
+
+  seedSystem:
+
+    dataFile: "seed/data/mukramin-data.ts"
+    runner: "seed/seed-mukramin.ts"
+    firebaseAdmin: "seed/lib/firebase-admin.ts"
+    uploadUtility: "seed/lib/upload-file.ts"
+
+    collectionSeeders:
+
+      company:
+        file: "seed/lib/seed-company.ts"
+        target: companies
+
+      categories:
+        file: "seed/lib/seed-categories.ts"
+        target: categories
+
+      brands:
+        file: "seed/lib/seed-brands.ts"
+        target: brands
+
+      industries:
+        file: "seed/lib/seed-industries.ts"
+        target: industries
+
+      trustBadges:
+        file: "seed/lib/seed-trust-badges.ts"
+        target: trustBadges
+
+      whyChooseUs:
+        file: "seed/lib/seed-why-choose-us.ts"
+        target: whyChooseUs
+
+      howItWorks:
+        file: "seed/lib/seed-how-it-works.ts"
+        target: howItWorks
+
+      homepage:
+        file: "seed/lib/seed-homepage.ts"
+        target: homepage
+
+    commands:
+
+      typecheck:
+        value: "npm run typecheck:seed"
+
+      execute:
+        value: "npm run seed"
+
+    security:
+
+      serviceAccountFile: "seed/serviceAccountKey.json"
+      commitToGit: false
+      exposeToBrowser: false
+
+
+  frontendTypes:
+
+    file: "src/types/industrial.ts"
+
+    exportedTypes:
+      - Company
+      - Category
+      - Brand
+      - Industry
+      - TrustBadge
+      - WhyChooseUsItem
+      - HowItWorksItem
+      - HomepageSection
+      - Homepage
+      - IndustrialWebsiteData
+
+    mappingRule: >
+      Firestore document IDs must be merged into each returned
+      object as the id property.
+
+
+  dataService:
+
+    file: "src/services/industrialDataService.ts"
+
+    responsibilities:
+
+      - Load companies/mukramin
+      - Load homepage/main
+      - Load active categories ordered by sortOrder
+      - Load active brands ordered by sortOrder
+      - Load active industries ordered by sortOrder
+      - Load active trustBadges ordered by sortOrder
+      - Load active whyChooseUs items ordered by sortOrder
+      - Load active howItWorks items ordered by sortOrder
+      - Load independent datasets in parallel
+
+    returnType: IndustrialWebsiteData
+
+    implementationRules:
+
+      - Use Promise.all for independent reads
+      - Throw a clear error when required singleton documents are missing
+      - Do not use Firebase Admin SDK
+      - Do not create realtime listeners for static public catalogue content
+      - Do not duplicate data mapping logic unnecessarily
+
+
+  dataHook:
+
+    file: "src/hooks/useIndustrialWebsiteData.ts"
+
+    returnShape:
+
+      data:
+        type: "IndustrialWebsiteData | null"
+
+      loading:
+        type: boolean
+
+      error:
+        type: "string | null"
+
+    responsibilities:
+
+      - Start with loading true
+      - Load the complete website dataset
+      - Prevent state updates after unmount
+      - Expose readable errors
+      - Support company and homepage IDs as parameters
+
+
+  FirestoreRules:
+
+    publicReadCollections:
+      - companies
+      - homepage
+      - categories
+      - brands
+      - industries
+      - trustBadges
+      - whyChooseUs
+      - howItWorks
+
+    publicWrites:
+      allowed: false
+
+    inquiryWrites:
+      allowed: false
+      untilSecureBackendExists: true
+
+
+  dataValidation:
+
+    singletonDocuments:
+
+      companiesMukramin:
+        required: true
+
+      homepageMain:
+        required: true
+
+    collectionDocuments:
+
+      rules:
+
+        - id must be non-empty
+        - active must be boolean
+        - sortOrder must be numeric
+        - image URLs must use HTTPS
+        - logo URLs must use HTTPS
+        - Required names and titles must be non-empty
+        - Duplicate sortOrder values are allowed but discouraged
+        - Duplicate document IDs are not allowed
+
+    frontendFallbacks:
+
+      - Hide empty optional sections
+      - Show fallback icons for unknown icon values
+      - Show neutral image fallback for failed images
+      - Use YAML fallback copy only for missing optional homepage copy
+      - Never invent business claims as fallback content
+
+
+  maintenanceOperations:
+
+    addCategory:
+
+      databaseChanges:
+        - Create a new categories document
+        - Upload its image to Firebase Storage
+        - Save the imageUrl
+        - Assign sortOrder
+        - Set active true
+        - Set featured according to homepage requirement
+
+      ReactCodeChangeRequired: false
+
+    hideCategory:
+
+      databaseChanges:
+        - Set active false
+
+      ReactCodeChangeRequired: false
+
+    reorderCategory:
+
+      databaseChanges:
+        - Update sortOrder
+
+      ReactCodeChangeRequired: false
+
+    addBrand:
+
+      databaseChanges:
+        - Upload the brand logo
+        - Create a brands document
+        - Save logoUrl
+        - Add badge only when confirmed
+        - Set active and featured values
+        - Assign sortOrder
+
+      ReactCodeChangeRequired: false
+
+    changeContactDetails:
+
+      databaseChanges:
+        - Update companies/mukramin
+
+      ReactCodeChangeRequired: false
+
+    changeHeroCopy:
+
+      databaseChanges:
+        - Update homepage/main.hero
+
+      ReactCodeChangeRequired: false
+
+    reorderHomepageSections:
+
+      databaseChanges:
+        - Update homepage/main.sections sortOrder values
+
+      ReactCodeChangeRequired: false
+
+
+  futureExpansion:
+
+    supportedLater:
+
+      categoryExtendedContent:
+        enabledNow: false
+
+        fields:
+          - detailedDescription
+          - keyFeatures
+          - applications
+          - specifications
+
+      secureInquiries:
+        enabledNow: false
+
+      adminPanel:
+        enabledNow: false
+
+      quotations:
+        enabledNow: false
+
+      WhatsAppAutomation:
+        enabledNow: false
+
+      analytics:
+        enabledNow: false
+
+    outOfScopeForTier1:
+
+      - Ecommerce
+      - Cart
+      - Checkout
+      - Online payment
+      - Customer accounts
+      - Public inventory quantities
+      - Public pricing
+      - Public file uploads
+
+
+  constraints:
+
+    - Do not recreate seeded data as static TypeScript arrays
+    - Do not rename live Firestore fields without a migration
+    - Do not expect old Bearing N Bearings field names
+    - Do not use image instead of imageUrl
+    - Do not use logo instead of logoUrl
+    - Do not use displayOrder instead of sortOrder
+    - Do not require fields that are currently optional
+    - Do not expose serviceAccountKey.json
+    - Do not allow browser writes to public content collections
+    - Do not create direct browser writes to inquiries
+    - Do not invent product specifications
+    - Do not invent legal brand relationships
+    - Do not add ecommerce data structures

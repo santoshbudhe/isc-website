@@ -1,0 +1,106 @@
+version: 1.0.0
+
+materialsModal:
+  componentName: MaterialsModal
+
+  trigger:
+    source:
+      - Homepage.MaterialsWeWorkWith.ViewAll
+    action: openModal
+
+  modal:
+    desktop:
+      width: 1100px
+      maxHeight: 80vh
+      centered: true
+    mobile:
+      fullScreen: true
+
+  header:
+    title: "Materials We Work With"
+    elements:
+      - Title
+      - SearchInput
+      - CloseButton
+
+  search:
+    enabled: true
+    placeholder: "Search materials..."
+    searchFields:
+      - name
+      - description
+      - commonUses
+
+  pagination:
+    enabled: true
+    desktop:
+      cardsPerPage: 6
+    mobile:
+      cardsPerPage: 4
+
+  layout:
+    desktop:
+      type: grid
+      columns: 3
+      rows: 2
+      gap: 24px
+    mobile:
+      type: grid
+      columns: 1
+      rows: 4
+      gap: 16px
+
+  materialCard:
+    clickable: false
+    elements:
+      - MaterialVisual
+      - MaterialName
+      - ShortDescription
+      - CommonUses
+      - EnquireButton
+    actions:
+      enquire:
+        opens: InquiryModal
+        defaultInquiryType: CustomRequirement
+
+  inquiryContext:
+    source: material
+    payload:
+      materialName: dynamic
+      defaultMessage: >
+        I would like to enquire about a custom sealing component
+        in this material.
+
+  needHelpSection:
+    title: "Need Help Choosing a Material?"
+    actions:
+      - CallNow
+      - WhatsApp
+      - OpenGeneralInquiry
+
+  dataSource:
+    collection: materials
+
+  firestoreFields:
+    - id
+    - name
+    - visual
+    - description
+    - commonUses
+    - notes
+    - displayOrder
+    - active
+
+  mobileBehavior:
+    preserveDesktopContent: true
+    searchSticky: true
+    closeButtonSticky: true
+
+  accessibility:
+    keyboardNavigation: true
+    screenReaderLabels: true
+    focusTrap: true
+
+  performance:
+    lazyLoadImages: true
+    paginateResults: true

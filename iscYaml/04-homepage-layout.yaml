@@ -1,0 +1,319 @@
+version: 1.0.0
+
+homepage:
+  sourceMocks:
+    desktop:
+      mock: mocks/01-desktop-homepage.png
+      grid: mocks/02-desktop-homepage-grid.png
+    mobile:
+      mock: mocks/03-mobile-homepage.png
+      grid: mocks/04-mobile-homepage-grid.png
+
+  assets:
+    logo:
+      primary: logo/logo_primary.png
+      white: logo/logo_white.png
+      favicon: logo/favicon.png
+    hero:
+      desktopImage: assets/hero/hero-desktop.jpg
+      mobileImage: assets/hero/hero-mobile.jpg
+    map:
+      image: map/map.jpg
+    folders:
+      categories: assets/categories/
+      materials: assets/materials/
+      applicationIcons: assets/svg/application-icons/
+      supportIcons: assets/svg/support-icons/
+      trustIcons: assets/svg/trust-icons/
+
+  principles:
+    - Mobile first
+    - Preserve approved mock structure
+    - No section reordering
+    - Desktop and mobile layouts are independent
+    - Keep all CTA actions practical
+    - Use supplied assets only after they are approved
+    - Do not reintroduce brands
+
+  sectionOrder:
+    - Header
+    - HeroBanner
+    - TrustStrip
+    - ProductCategories
+    - MaterialsWeWorkWith
+    - ApplicationsWeServe
+    - WhyChooseUs
+    - HowItWorks
+    - Location
+    - WhatsAppCTA
+    - Footer
+
+  Header:
+    desktop:
+      layout: horizontal
+      logo: logo/logo_primary.png
+      elements:
+        - Logo
+        - Navigation
+        - CallNowButton
+        - WhatsAppButton
+      height: 84px
+    mobile:
+      layout: compact
+      logo: logo/logo_primary.png
+      elements:
+        - Logo
+        - HamburgerMenu
+        - CallNowButton
+      height: 72px
+
+  HeroBanner:
+    desktop:
+      layout: twoColumn
+      backgroundImage: assets/hero/hero-desktop.jpg
+      left:
+        - Eyebrow
+        - Headline
+        - SubHeadline
+        - CTAButtons
+      right:
+        - HeroImage
+    mobile:
+      layout: stacked
+      backgroundImage: assets/hero/hero-mobile.jpg
+      order:
+        - Eyebrow
+        - Headline
+        - SubHeadline
+        - CTAButtons
+        - HeroImage
+    content:
+      eyebrow: "House of Oil Seals"
+      headline: "Industrial Sealing Solutions Since 1978"
+      subHeadline: >
+        Oil seals, O-rings, hydraulic seals, PU seals and custom sealing
+        components made according to sample, drawing, size or specification.
+    actions:
+      primaryCTA:
+        label: "Send Requirement"
+        opens: InquiryModal
+        defaultInquiryType: CustomRequirement
+      secondaryCTA:
+        label: "Call Now"
+        action: CallNow
+      tertiaryCTA:
+        label: "WhatsApp"
+        action: WhatsApp
+
+  TrustStrip:
+    desktop:
+      layout: horizontal
+    items:
+      - label: "Established in 1978"
+        description: "Decades of industrial sealing experience"
+        icon: assets/svg/trust-icons/01-established.svg
+      - label: "Custom Manufacturing"
+        description: "Made from sample, drawing or specification"
+        icon: assets/svg/trust-icons/02-custom.svg
+      - label: "Multiple Materials"
+        description: "Rubber, PU, PTFE and filled PTFE options"
+        icon: assets/svg/trust-icons/03-materials.svg
+      - label: "Technical Requirement Support"
+        description: "Share size, material and application details"
+        icon: assets/svg/trust-icons/04-support.svg
+    mobile:
+      layout: horizontalCarousel
+
+  ProductCategories:
+    title: "Our Product Range"
+    dataSource: categories
+    assetFolder: assets/categories/
+    desktop:
+      layout: carousel
+      visibleCards: 4
+    mobile:
+      layout: horizontalCarousel
+      visibleCards: 1.2
+    card:
+      elements:
+        - CategoryImage
+        - CategoryName
+        - ShortDescription
+        - AskAvailabilityButton
+    action:
+      viewAll:
+        label: "Explore All Products"
+        opens: CategoriesModal
+
+  MaterialsWeWorkWith:
+    title: "Materials We Work With"
+    dataSource: materials
+    assetFolder: assets/materials/
+    desktop:
+      layout: carousel
+      visibleCards: 5
+    mobile:
+      layout: horizontalCarousel
+      visibleCards: 1.5
+    card:
+      elements:
+        - MaterialVisual
+        - MaterialName
+        - ShortDescription
+    action:
+      viewAll:
+        label: "View All Materials"
+        opens: MaterialsModal
+
+  ApplicationsWeServe:
+    title: "Applications We Serve"
+    dataSource: applications
+    assetFolder: assets/svg/application-icons/
+    desktop:
+      layout: carousel
+      visibleCards: 4
+    mobile:
+      layout: horizontalCarousel
+      visibleCards: 1.3
+    items:
+      - name: Stone Crusher Machinery
+        icon: assets/svg/application-icons/01-stone-crusher.svg
+      - name: Brick Manufacturing Machinery
+        icon: assets/svg/application-icons/02-brick-machinery.svg
+      - name: Borewells
+        icon: assets/svg/application-icons/03-borewell.svg
+      - name: Drilling Rigs
+        icon: assets/svg/application-icons/04-drilling-rig.svg
+      - name: Hydraulic Cylinders
+        icon: assets/svg/application-icons/05-hydraulic-cylinder.svg
+      - name: Pneumatic Cylinders
+        icon: assets/svg/application-icons/06-pneumatic-cylinder.svg
+      - name: Infrastructure Equipment
+        icon: assets/svg/application-icons/07-infrastructure.svg
+      - name: Heavy Industrial Machinery
+        icon: assets/svg/application-icons/08-heavy-machinery.svg
+
+  WhyChooseUs:
+    title: "Why Choose ISC"
+    desktop:
+      layout: grid
+      columns: 3
+      rows: 2
+    mobile:
+      layout: grid
+      columns: 2
+      rows: 3
+    cards:
+      - title: "Established Experience"
+        description: "Serving industrial sealing requirements since 1978."
+        icon: assets/svg/support-icons/01-experience.svg
+      - title: "Standard and Custom Solutions"
+        description: "Regular products and components made to requirement."
+        icon: assets/svg/support-icons/02-standard-custom.svg
+      - title: "Wide Material Capability"
+        description: "Rubber, polyurethane, PTFE and specialised materials."
+        icon: assets/svg/support-icons/03-material-capability.svg
+      - title: "Made From Sample or Drawing"
+        description: "Custom development using dimensions, samples or drawings."
+        icon: assets/svg/support-icons/04-sample-drawing.svg
+      - title: "Size-Based Selection"
+        description: "Requirements handled using ID, OD and thickness."
+        icon: assets/svg/support-icons/05-size-selection.svg
+      - title: "Industrial Application Support"
+        description: "Seals for hydraulic, pneumatic and heavy machinery."
+        icon: assets/svg/support-icons/06-industrial-support.svg
+
+  HowItWorks:
+    title: "How It Works"
+    desktop:
+      layout: horizontalSteps
+    steps:
+      - title: "Send Your Requirement"
+        description: "Share the seal type, size, material, sample or drawing."
+        icon: assets/svg/support-icons/07-send-requirement.svg
+      - title: "Requirement Review"
+        description: "ISC reviews availability or custom manufacturing options."
+        icon: assets/svg/support-icons/08-review.svg
+      - title: "Receive Confirmation"
+        description: "Get availability, pricing and expected lead time."
+        icon: assets/svg/support-icons/09-confirmation.svg
+      - title: "Dispatch or Manufacture"
+        description: "The selected product is supplied or manufactured."
+        icon: assets/svg/support-icons/10-dispatch.svg
+    mobile:
+      layout: horizontalCarousel
+
+  Location:
+    title: "Visit Industrial Seals Centre"
+    desktop:
+      layout: twoColumn
+      left:
+        - Address
+        - ContactInformation
+        - BusinessHours
+      right:
+        - GoogleMap
+      mapImage: map/map.jpg
+    mobile:
+      layout: stacked
+      mapImage: map/map.jpg
+      order:
+        - Address
+        - ContactInformation
+        - BusinessHours
+        - GoogleMap
+    content:
+      address: "pendingClientConfirmation"
+      phone: "9030200300"
+      email: "industrialsealscentre@yahoo.com"
+      googleMapsUrl: "pendingClientConfirmation"
+
+  WhatsAppCTA:
+    desktop:
+      layout: banner
+      elements:
+        - Headline
+        - Description
+        - WhatsAppButton
+    mobile:
+      layout: stacked
+    content:
+      headline: "Have a seal requirement?"
+      description: "Send the size, material, photo or drawing on WhatsApp."
+      buttonLabel: "WhatsApp ISC"
+
+  Footer:
+    desktop:
+      logo: logo/logo_white.png
+      sections:
+        - CompanyInfo
+        - QuickLinks
+        - ProductLinks
+        - ContactInfo
+    mobile:
+      layout: stacked
+      logo: logo/logo_white.png
+    content:
+      companyName: "Industrial Seals Centre"
+      tagline: "House of Oil Seals"
+      establishedText: "Established in 1978"
+
+  integrations:
+    phone:
+      enabled: true
+    whatsapp:
+      enabled: true
+    firestore:
+      enabled: true
+    firebaseStorage:
+      enabled: true
+
+  accessibility:
+    keyboardNavigation: true
+    altTextRequired: true
+    focusStates: true
+
+  performance:
+    lazyLoadImages: true
+    optimizeImages: true
+    mobilePriority: true

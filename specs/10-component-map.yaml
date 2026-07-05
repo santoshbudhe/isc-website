@@ -1,0 +1,1527 @@
+# File: 10-component-map.yaml
+
+version: 2.0.0
+
+componentMap:
+
+  project:
+    id: mukramin
+    applicationType: FirestoreDrivenIndustrialSupplierWebsite
+    framework: React
+    language: TypeScript
+    styling: TailwindCSS
+
+  dataLayer:
+
+    firebaseClient:
+      file: src/lib/firebase.ts
+      exports:
+        - db
+
+    types:
+      file: src/types/industrial.ts
+      exports:
+        - Company
+        - Category
+        - Brand
+        - Industry
+        - TrustBadge
+        - WhyChooseUsItem
+        - HowItWorksItem
+        - HomepageSection
+        - Homepage
+        - IndustrialWebsiteData
+
+    service:
+      file: src/services/industrialDataService.ts
+      exports:
+        - loadIndustrialWebsiteData
+
+    hook:
+      file: src/hooks/useIndustrialWebsiteData.ts
+      exports:
+        - useIndustrialWebsiteData
+
+    sourceDocuments:
+      company: companies/mukramin
+      homepage: homepage/main
+
+    sourceCollections:
+      - categories
+      - brands
+      - industries
+      - trustBadges
+      - whyChooseUs
+      - howItWorks
+
+  assets:
+
+    source: FirebaseStorageUrlsFromFirestore
+
+    companyFields:
+      primaryLogo: logoPrimaryUrl
+      whiteLogo: logoWhiteUrl
+      favicon: faviconUrl
+      desktopHero: heroDesktopUrl
+      mobileHero: heroMobileUrl
+
+    categoryField:
+      image: imageUrl
+
+    brandField:
+      logo: logoUrl
+
+    rules:
+      - Do not use hardcoded production asset paths
+      - Do not import seeded product images directly into React
+      - Do not import seeded brand logos directly into React
+      - Use local assets only for development fallbacks when explicitly approved
+      - Do not replace failed images with unrelated stock photography
+
+  application:
+
+    root:
+      component: App
+
+      responsibilities:
+        - Configure application routing
+        - Render global error boundary
+        - Render page routes
+        - Provide modal state controller
+        - Provide selected category and brand context
+        - Render global floating actions
+
+      children:
+        - AppRouter
+        - ModalController
+        - FloatingActions
+        - GlobalErrorBoundary
+
+    routing:
+
+      component: AppRouter
+
+      routes:
+
+        home:
+          path: /
+          component: Homepage
+
+        privacyPolicy:
+          path: /privacy-policy
+          component: PrivacyPolicyPage
+
+        termsAndConditions:
+          path: /terms-and-conditions
+          component: TermsAndConditionsPage
+
+        notFound:
+          path: "*"
+          component: NotFoundPage
+
+  pages:
+
+    Homepage:
+
+      file: src/pages/Homepage.tsx
+
+      data:
+        hook: useIndustrialWebsiteData
+        companyId: mukramin
+        homepageId: main
+
+      responsibilities:
+        - Load complete industrial website data
+        - Render loading state
+        - Render error state
+        - Render enabled homepage sections
+        - Respect homepage section sortOrder
+        - Hide optional sections with no content
+        - Pass data into presentation components
+        - Coordinate modal triggers
+
+      components:
+        - Header
+        - HeroBanner
+        - TrustStrip
+        - ProductCategoriesCarousel
+        - CustomSolutionsSection
+        - BrandsCarousel
+        - IndustriesCarousel
+        - WhyChooseUs
+        - HowItWorks
+        - LocationSection
+        - WhatsAppCTA
+        - Footer
+
+      states:
+        - loading
+        - error
+        - success
+
+    PrivacyPolicyPage:
+
+      file: src/pages/PrivacyPolicyPage.tsx
+
+      dataSources:
+        - companies/mukramin
+
+      responsibilities:
+        - Render privacy information
+        - Explain WhatsApp redirection
+        - Explain phone and email contact
+        - Avoid claiming website form storage when not implemented
+
+    TermsAndConditionsPage:
+
+      file: src/pages/TermsAndConditionsPage.tsx
+
+      dataSources:
+        - companies/mukramin
+
+      responsibilities:
+        - Render website usage terms
+        - Clarify that product availability is enquiry-based
+        - Clarify that displayed brands do not guarantee stock
+        - Clarify that prices and delivery are confirmed separately
+
+    NotFoundPage:
+
+      file: src/pages/NotFoundPage.tsx
+
+      responsibilities:
+        - Show clear 404 state
+        - Link back to homepage
+        - Offer Call and WhatsApp actions
+
+  homepageComponents:
+
+    Header:
+
+      file: src/components/home/Header.tsx
+
+      data:
+        type: Company
+
+      props:
+        company:
+          type: Company
+          required: true
+
+        onOpenCategories:
+          type: function
+          required: true
+
+        onOpenBrands:
+          type: function
+          required: true
+
+      children:
+        - CompanyLogo
+        - DesktopNavigation
+        - MobileMenu
+        - CallButton
+        - WhatsAppButton
+
+      responsibilities:
+        - Render primary logo
+        - Render desktop navigation
+        - Render mobile hamburger menu
+        - Read phone and WhatsApp from company data
+        - Keep header sticky
+        - Close mobile menu after navigation
+
+    HeroBanner:
+
+      file: src/components/home/HeroBanner.tsx
+
+      data:
+        company: Company
+        homepage: Homepage
+
+      props:
+        company:
+          type: Company
+          required: true
+
+        homepage:
+          type: Homepage
+          required: true
+
+        onOpenInquiry:
+          type: function
+          required: true
+
+      children:
+        - HeroEyebrow
+        - HeroTitle
+        - HeroDescription
+        - HeroActions
+
+      responsibilities:
+        - Use desktop hero image on desktop
+        - Use mobile hero image on mobile
+        - Render copy through React
+        - Resolve CTA actions from homepage data
+        - Support call, WhatsApp and inquiry actions
+        - Apply accessible image overlay
+
+    TrustStrip:
+
+      file: src/components/home/TrustStrip.tsx
+
+      data:
+        type: TrustBadgeArray
+
+      props:
+        items:
+          type: TrustBadge[]
+          required: true
+
+      children:
+        - TrustCard
+
+      responsibilities:
+        - Render active ordered trust badges
+        - Use horizontal row on desktop
+        - Use swipe row on mobile
+        - Hide when items are empty
+
+    ProductCategoriesCarousel:
+
+      file: src/components/home/ProductCategoriesCarousel.tsx
+
+      data:
+        type: CategoryArray
+
+      props:
+        items:
+          type: Category[]
+          required: true
+
+        sectionTitle:
+          type: string
+          required: false
+
+        sectionSubtitle:
+          type: string
+          required: false
+
+        onSelectCategory:
+          type: function
+          required: true
+
+        onAskAvailability:
+          type: function
+          required: true
+
+        onViewAll:
+          type: function
+          required: true
+
+      children:
+        - SectionHeading
+        - CarouselContainer
+        - CategoryCard
+        - CarouselControls
+        - ViewAllButton
+
+      responsibilities:
+        - Render featured categories
+        - Preserve Firestore sortOrder
+        - Use horizontal carousel on all viewports
+        - Use touch swipe and snap on mobile
+        - Open CategoryDetailModal on card click
+        - Open InquiryModal from Ask Availability
+        - Hide when items are empty
+
+    CustomSolutionsSection:
+
+      file: src/components/home/CustomSolutionsSection.tsx
+
+      data:
+        company: Company
+        homepage: Homepage
+
+      props:
+        company:
+          type: Company
+          required: true
+
+        title:
+          type: string
+          required: false
+
+        description:
+          type: string
+          required: false
+
+        onOpenInquiry:
+          type: function
+          required: true
+
+      children:
+        - SectionEyebrow
+        - SectionTitle
+        - SectionDescription
+        - SupportingPoints
+        - InquiryButton
+        - WhatsAppButton
+        - DecorativeIndustrialPanel
+
+      responsibilities:
+        - Explain custom requirement flow
+        - Support model, sample and drawing enquiries
+        - Open InquiryModal with custom-requirement context
+        - Open WhatsApp using company data
+        - Avoid file-upload controls
+        - Avoid unconfirmed manufacturing claims
+
+    BrandsCarousel:
+
+      file: src/components/home/BrandsCarousel.tsx
+
+      data:
+        type: BrandArray
+
+      props:
+        items:
+          type: Brand[]
+          required: true
+
+        sectionTitle:
+          type: string
+          required: false
+
+        sectionSubtitle:
+          type: string
+          required: false
+
+        onAskAboutBrand:
+          type: function
+          required: true
+
+        onViewAll:
+          type: function
+          required: true
+
+      children:
+        - SectionHeading
+        - CarouselContainer
+        - BrandCard
+        - CarouselControls
+        - ViewAllButton
+
+      responsibilities:
+        - Render featured brands
+        - Preserve Firestore sortOrder
+        - Render exact badge values only
+        - Use horizontal swipe carousel on mobile
+        - Open InquiryModal from brand action
+        - Hide when items are empty
+
+    IndustriesCarousel:
+
+      file: src/components/home/IndustriesCarousel.tsx
+
+      data:
+        type: IndustryArray
+
+      props:
+        items:
+          type: Industry[]
+          required: true
+
+        sectionTitle:
+          type: string
+          required: false
+
+        sectionSubtitle:
+          type: string
+          required: false
+
+      children:
+        - SectionHeading
+        - CarouselContainer
+        - IndustryCard
+        - CarouselControls
+
+      responsibilities:
+        - Render featured industries
+        - Map icon names through IconRenderer
+        - Use fallback icon for unknown values
+        - Preserve Firestore sortOrder
+        - Use horizontal swipe carousel on mobile
+        - Keep cards non-clickable
+        - Hide when items are empty
+
+    WhyChooseUs:
+
+      file: src/components/home/WhyChooseUs.tsx
+
+      data:
+        type: WhyChooseUsItemArray
+
+      props:
+        items:
+          type: WhyChooseUsItem[]
+          required: true
+
+        sectionTitle:
+          type: string
+          required: false
+
+        sectionSubtitle:
+          type: string
+          required: false
+
+      children:
+        - SectionHeading
+        - FeatureGrid
+        - FeatureCard
+
+      responsibilities:
+        - Render active ordered items
+        - Use responsive grid
+        - Map semantic icon names
+        - Hide when items are empty
+        - Do not create unsupported trust claims
+
+    HowItWorks:
+
+      file: src/components/home/HowItWorks.tsx
+
+      data:
+        type: HowItWorksItemArray
+
+      props:
+        items:
+          type: HowItWorksItem[]
+          required: true
+
+        sectionTitle:
+          type: string
+          required: false
+
+        sectionSubtitle:
+          type: string
+          required: false
+
+      children:
+        - SectionHeading
+        - ProcessTrack
+        - StepCard
+
+      responsibilities:
+        - Render process in sortOrder
+        - Display sequential step numbers
+        - Use horizontal steps on desktop
+        - Use horizontal swipe carousel on mobile
+        - Hide when items are empty
+
+    LocationSection:
+
+      file: src/components/home/LocationSection.tsx
+
+      data:
+        type: Company
+
+      props:
+        company:
+          type: Company
+          required: true
+
+      children:
+        - SectionHeading
+        - AddressBlock
+        - ContactBlock
+        - ServiceAreaList
+        - BranchList
+        - ContactActions
+        - GoogleMap
+
+      responsibilities:
+        - Render company contact details from Firestore
+        - Render address
+        - Render service areas when present
+        - Render branches when present
+        - Support Call, WhatsApp and Email actions
+        - Hide map when valid map configuration is unavailable
+        - Never invent coordinates
+
+    WhatsAppCTA:
+
+      file: src/components/home/WhatsAppCTA.tsx
+
+      data:
+        type: Company
+
+      props:
+        company:
+          type: Company
+          required: true
+
+      children:
+        - CTAContent
+        - WhatsAppButton
+
+      responsibilities:
+        - Use company WhatsApp number
+        - Build encoded prefilled message
+        - Render banner on desktop
+        - Render stacked block on mobile
+
+    Footer:
+
+      file: src/components/home/Footer.tsx
+
+      data:
+        company: Company
+        categories: Category[]
+
+      props:
+        company:
+          type: Company
+          required: true
+
+        featuredCategories:
+          type: Category[]
+          required: true
+
+        onOpenCategories:
+          type: function
+          required: true
+
+        onOpenBrands:
+          type: function
+          required: true
+
+      children:
+        - FooterLogo
+        - CompanyInfo
+        - QuickLinks
+        - CategoryLinks
+        - ContactInfo
+        - LegalLinks
+        - Copyright
+
+      responsibilities:
+        - Use white logo from Firestore
+        - Render company contact details
+        - Render a limited number of featured categories
+        - Generate current copyright year
+        - Link to legal routes
+        - Use dark footer styling
+
+  modals:
+
+    CategoriesModal:
+
+      file: src/components/modals/CategoriesModal.tsx
+
+      data:
+        categories: Category[]
+        company: Company
+
+      props:
+        open:
+          type: boolean
+          required: true
+
+        categories:
+          type: Category[]
+          required: true
+
+        company:
+          type: Company
+          required: true
+
+        onClose:
+          type: function
+          required: true
+
+        onSelectCategory:
+          type: function
+          required: true
+
+        onOpenInquiry:
+          type: function
+          required: true
+
+      children:
+        - ModalShell
+        - ModalHeader
+        - SearchInput
+        - CategoryGrid
+        - CategoryCard
+        - Pagination
+        - NeedHelpSection
+
+      responsibilities:
+        - Render all active categories
+        - Search name and description
+        - Paginate client-side
+        - Preserve search and page state while detail modal is open
+        - Open CategoryDetailModal
+        - Open InquiryModal from card action
+
+    CategoryDetailModal:
+
+      file: src/components/modals/CategoryDetailModal.tsx
+
+      data:
+        category: Category
+        company: Company
+
+      props:
+        open:
+          type: boolean
+          required: true
+
+        category:
+          type: "Category | null"
+          required: true
+
+        company:
+          type: Company
+          required: true
+
+        onBack:
+          type: function
+          required: true
+
+        onClose:
+          type: function
+          required: true
+
+        onOpenInquiry:
+          type: function
+          required: true
+
+      children:
+        - ModalShell
+        - ModalHeader
+        - BackButton
+        - CategoryHero
+        - CategoryDescription
+        - ProductGuidance
+        - OptionalExtendedContent
+        - CategoryInquiryPanel
+        - MobileStickyActions
+
+      responsibilities:
+        - Render selected category
+        - Reuse selected category data
+        - Render optional extended fields only when present
+        - Open InquiryModal with category context
+        - Support direct Call and WhatsApp
+        - Return to CategoriesModal without losing state
+
+    BrandsModal:
+
+      file: src/components/modals/BrandsModal.tsx
+
+      data:
+        brands: Brand[]
+        company: Company
+
+      props:
+        open:
+          type: boolean
+          required: true
+
+        brands:
+          type: Brand[]
+          required: true
+
+        company:
+          type: Company
+          required: true
+
+        onClose:
+          type: function
+          required: true
+
+        onOpenInquiry:
+          type: function
+          required: true
+
+      children:
+        - ModalShell
+        - ModalHeader
+        - SearchInput
+        - BrandGrid
+        - BrandCard
+        - Pagination
+        - NeedHelpSection
+
+      responsibilities:
+        - Render all active brands
+        - Search name, description and badge
+        - Paginate client-side
+        - Open InquiryModal directly
+        - Avoid creating a brand-detail modal
+        - Display badge exactly as stored
+
+    InquiryModal:
+
+      file: src/components/modals/InquiryModal.tsx
+
+      data:
+        company: Company
+        context: InquiryContext
+
+      props:
+        open:
+          type: boolean
+          required: true
+
+        company:
+          type: Company
+          required: true
+
+        context:
+          type: InquiryContext
+          required: true
+
+        onClose:
+          type: function
+          required: true
+
+      children:
+        - ModalShell
+        - ModalHeader
+        - InquiryContextSummary
+        - InquiryGuidance
+        - InquiryForm
+        - DirectContactActions
+        - PrivacyNote
+
+      responsibilities:
+        - Render context-aware title and copy
+        - Prepopulate requirement type
+        - Validate form data
+        - Build WhatsApp message
+        - Open WhatsApp using company data
+        - Support Call action
+        - Avoid direct Firestore writes
+        - Avoid file-upload controls
+
+  reusableComponents:
+
+    ModalShell:
+
+      file: src/components/shared/ModalShell.tsx
+
+      props:
+        open: boolean
+        onClose: function
+        labelledBy: string
+        describedBy: string
+        children: ReactNode
+        fullScreenMobile: boolean
+
+      responsibilities:
+        - Render overlay
+        - Trap focus
+        - Close on Escape
+        - Optionally close on backdrop click
+        - Lock page scroll
+        - Restore trigger focus
+        - Respect mobile safe areas
+
+    ModalHeader:
+
+      file: src/components/shared/ModalHeader.tsx
+
+      props:
+        title: string
+        subtitle: string
+        onClose: function
+        onBack: functionOrUndefined
+
+      responsibilities:
+        - Render title
+        - Render optional subtitle
+        - Render optional back button
+        - Render close button
+        - Remain sticky
+
+    SectionHeading:
+
+      file: src/components/shared/SectionHeading.tsx
+
+      props:
+        eyebrow: stringOrUndefined
+        title: string
+        subtitle: stringOrUndefined
+        alignment: string
+
+      responsibilities:
+        - Render consistent section typography
+        - Preserve semantic heading order
+
+    CarouselContainer:
+
+      file: src/components/shared/CarouselContainer.tsx
+
+      props:
+        children: ReactNode
+        ariaLabel: string
+        showDesktopControls: boolean
+        mobileSnap: boolean
+
+      responsibilities:
+        - Support mouse, keyboard and touch scrolling
+        - Render desktop controls
+        - Hide controls on mobile
+        - Preserve accessible focus order
+        - Hide scrollbar visually without disabling scrolling
+
+    CarouselControls:
+
+      file: src/components/shared/CarouselControls.tsx
+
+      props:
+        onPrevious: function
+        onNext: function
+        previousDisabled: boolean
+        nextDisabled: boolean
+
+    CategoryCard:
+
+      file: src/components/cards/CategoryCard.tsx
+
+      usedIn:
+        - ProductCategoriesCarousel
+        - CategoriesModal
+
+      props:
+        category: Category
+        onClick: function
+        onAskAvailability: function
+        compact: boolean
+
+      responsibilities:
+        - Render imageUrl
+        - Render name
+        - Render description
+        - Open detail on card click
+        - Prevent event propagation from action button
+
+    BrandCard:
+
+      file: src/components/cards/BrandCard.tsx
+
+      usedIn:
+        - BrandsCarousel
+        - BrandsModal
+
+      props:
+        brand: Brand
+        onAskAboutBrand: function
+        compact: boolean
+
+      responsibilities:
+        - Render logoUrl
+        - Render name
+        - Render description
+        - Render badge only when non-empty
+        - Preserve exact badge wording
+
+    IndustryCard:
+
+      file: src/components/cards/IndustryCard.tsx
+
+      usedIn:
+        - IndustriesCarousel
+
+      props:
+        industry: Industry
+
+      responsibilities:
+        - Render mapped icon
+        - Render name
+        - Render description
+        - Remain non-clickable
+
+    TrustCard:
+
+      file: src/components/cards/TrustCard.tsx
+
+      usedIn:
+        - TrustStrip
+
+      props:
+        item: TrustBadge
+
+    FeatureCard:
+
+      file: src/components/cards/FeatureCard.tsx
+
+      usedIn:
+        - WhyChooseUs
+
+      props:
+        item: WhyChooseUsItem
+
+    StepCard:
+
+      file: src/components/cards/StepCard.tsx
+
+      usedIn:
+        - HowItWorks
+
+      props:
+        item: HowItWorksItem
+        stepNumber: number
+
+    InquiryForm:
+
+      file: src/components/forms/InquiryForm.tsx
+
+      usedIn:
+        - InquiryModal
+        - CategoryInquiryPanel
+
+      props:
+        context: InquiryContext
+        onSubmitWhatsApp: function
+        onCall: function
+        company: Company
+
+      fields:
+        - name
+        - phoneNumber
+        - companyName
+        - requirementType
+        - brandOrModelNumber
+        - requirement
+
+      responsibilities:
+        - Initialise from inquiry context
+        - Validate required fields
+        - Omit empty values from WhatsApp message
+        - Encode message correctly
+        - Avoid Firestore writes
+        - Avoid file uploads
+
+    SearchInput:
+
+      file: src/components/shared/SearchInput.tsx
+
+      props:
+        value: string
+        onChange: function
+        placeholder: string
+        label: string
+        onClear: function
+
+    Pagination:
+
+      file: src/components/shared/Pagination.tsx
+
+      usedIn:
+        - CategoriesModal
+        - BrandsModal
+
+      props:
+        currentPage: number
+        totalPages: number
+        onPageChange: function
+
+      responsibilities:
+        - Disable invalid directions
+        - Announce page changes
+        - Hide when only one page exists
+
+    NeedHelpSection:
+
+      file: src/components/shared/NeedHelpSection.tsx
+
+      usedIn:
+        - CategoriesModal
+        - BrandsModal
+
+      props:
+        title: string
+        description: string
+        phone: string
+        whatsapp: string
+        onOpenModelInquiry: function
+
+    IconRenderer:
+
+      file: src/components/shared/IconRenderer.tsx
+
+      props:
+        name: string
+        fallback: string
+        size: stringOrNumber
+        ariaHidden: boolean
+
+      responsibilities:
+        - Map Firestore icon names to supported icons
+        - Use fallback for unknown values
+        - Avoid dynamic arbitrary module imports
+
+    CompanyLogo:
+
+      file: src/components/shared/CompanyLogo.tsx
+
+      props:
+        src: string
+        alt: string
+        variant: primaryOrWhite
+
+      responsibilities:
+        - Render fallback company name when image fails
+        - Preserve logo aspect ratio
+
+    ContactActionButton:
+
+      file: src/components/shared/ContactActionButton.tsx
+
+      props:
+        type: callOrWhatsAppOrEmail
+        value: string
+        label: string
+        message: stringOrUndefined
+        variant: string
+
+      responsibilities:
+        - Build tel URL
+        - Build mailto URL
+        - Build encoded WhatsApp URL
+        - Validate missing contact values
+
+    ImageWithFallback:
+
+      file: src/components/shared/ImageWithFallback.tsx
+
+      props:
+        src: string
+        alt: string
+        objectFit: string
+        loading: eagerOrLazy
+        fallbackLabel: string
+
+      responsibilities:
+        - Handle failed image requests
+        - Avoid infinite fallback loops
+        - Preserve card dimensions
+
+    LoadingSkeleton:
+
+      file: src/components/shared/LoadingSkeleton.tsx
+
+      props:
+        variant: string
+        count: number
+
+    EmptySection:
+
+      file: src/components/shared/EmptySection.tsx
+
+      props:
+        title: string
+        description: string
+        actions: ActionArray
+
+    WebsiteLoadError:
+
+      file: src/components/shared/WebsiteLoadError.tsx
+
+      props:
+        error: string
+        onRetry: function
+        companyPhone: stringOrUndefined
+
+  stateManagement:
+
+    strategy: ReactLocalState
+    externalStateLibraryRequired: false
+
+    homepage:
+
+      state:
+        websiteData:
+          type: "IndustrialWebsiteData | null"
+
+        loading:
+          type: boolean
+
+        error:
+          type: "string | null"
+
+        selectedCategory:
+          type: "Category | null"
+
+        selectedBrand:
+          type: "Brand | null"
+
+        activeModal:
+          type: ModalNameOrNull
+
+        inquiryContext:
+          type: InquiryContext
+
+      modalNames:
+        - categories
+        - categoryDetail
+        - brands
+        - inquiry
+
+    categoriesModal:
+
+      state:
+        searchTerm:
+          type: string
+
+        currentPage:
+          type: number
+
+        scrollPosition:
+          type: number
+
+      preserveWhileCategoryDetailOpen: true
+
+    brandsModal:
+
+      state:
+        searchTerm:
+          type: string
+
+        currentPage:
+          type: number
+
+    inquiryModal:
+
+      state:
+        context:
+          type: InquiryContext
+
+        formData:
+          type: InquiryFormData
+
+        validationErrors:
+          type: FieldErrorMap
+
+        whatsappOpening:
+          type: boolean
+
+  customTypes:
+
+    InquiryContext:
+
+      file: src/types/inquiry.ts
+
+      fields:
+
+        type:
+          type: string
+
+          allowedValues:
+            - general
+            - category
+            - brand
+            - model-number
+            - custom-requirement
+
+        id:
+          type: string
+          required: false
+
+        name:
+          type: string
+          required: false
+
+        requirementType:
+          type: string
+          required: false
+
+        defaultMessage:
+          type: string
+          required: false
+
+    InquiryFormData:
+
+      file: src/types/inquiry.ts
+
+      fields:
+        name: string
+        phoneNumber: string
+        companyName: string
+        requirementType: string
+        brandOrModelNumber: string
+        requirement: string
+
+  utilities:
+
+    contact:
+
+      file: src/utils/contact.ts
+
+      exports:
+        - normalizePhoneNumber
+        - buildTelephoneUrl
+        - buildWhatsAppUrl
+        - buildEmailUrl
+
+    inquiry:
+
+      file: src/utils/inquiry.ts
+
+      exports:
+        - createInquiryContext
+        - getDefaultRequirementType
+        - getDefaultInquiryMessage
+        - buildInquiryWhatsAppMessage
+        - validateInquiryForm
+
+    collections:
+
+      file: src/utils/collections.ts
+
+      exports:
+        - sortBySortOrder
+        - filterActiveItems
+        - filterFeaturedItems
+        - paginateItems
+        - searchItems
+
+    sections:
+
+      file: src/utils/sections.ts
+
+      exports:
+        - getEnabledHomepageSections
+        - sortHomepageSections
+        - getSectionConfiguration
+
+  hooks:
+
+    useIndustrialWebsiteData:
+
+      file: src/hooks/useIndustrialWebsiteData.ts
+
+      responsibilities:
+        - Load website data
+        - Expose loading state
+        - Expose error state
+        - Prevent post-unmount state updates
+
+    useModalFocus:
+
+      file: src/hooks/useModalFocus.ts
+
+      responsibilities:
+        - Trap focus
+        - Restore trigger focus
+        - Close modal on Escape
+
+    useCarousel:
+
+      file: src/hooks/useCarousel.ts
+
+      responsibilities:
+        - Control previous and next actions
+        - Detect scroll boundaries
+        - Support smooth scrolling
+
+    useBodyScrollLock:
+
+      file: src/hooks/useBodyScrollLock.ts
+
+      responsibilities:
+        - Lock page scroll while modal is open
+        - Restore original page scroll state
+
+  codeStructure:
+
+    pages:
+      - src/pages/Homepage.tsx
+      - src/pages/PrivacyPolicyPage.tsx
+      - src/pages/TermsAndConditionsPage.tsx
+      - src/pages/NotFoundPage.tsx
+
+    homeComponents:
+      - src/components/home/Header.tsx
+      - src/components/home/HeroBanner.tsx
+      - src/components/home/TrustStrip.tsx
+      - src/components/home/ProductCategoriesCarousel.tsx
+      - src/components/home/CustomSolutionsSection.tsx
+      - src/components/home/BrandsCarousel.tsx
+      - src/components/home/IndustriesCarousel.tsx
+      - src/components/home/WhyChooseUs.tsx
+      - src/components/home/HowItWorks.tsx
+      - src/components/home/LocationSection.tsx
+      - src/components/home/WhatsAppCTA.tsx
+      - src/components/home/Footer.tsx
+
+    modals:
+      - src/components/modals/CategoriesModal.tsx
+      - src/components/modals/CategoryDetailModal.tsx
+      - src/components/modals/BrandsModal.tsx
+      - src/components/modals/InquiryModal.tsx
+
+    cards:
+      - src/components/cards/CategoryCard.tsx
+      - src/components/cards/BrandCard.tsx
+      - src/components/cards/IndustryCard.tsx
+      - src/components/cards/TrustCard.tsx
+      - src/components/cards/FeatureCard.tsx
+      - src/components/cards/StepCard.tsx
+
+    forms:
+      - src/components/forms/InquiryForm.tsx
+
+    shared:
+      - src/components/shared/ModalShell.tsx
+      - src/components/shared/ModalHeader.tsx
+      - src/components/shared/SectionHeading.tsx
+      - src/components/shared/CarouselContainer.tsx
+      - src/components/shared/CarouselControls.tsx
+      - src/components/shared/SearchInput.tsx
+      - src/components/shared/Pagination.tsx
+      - src/components/shared/NeedHelpSection.tsx
+      - src/components/shared/IconRenderer.tsx
+      - src/components/shared/CompanyLogo.tsx
+      - src/components/shared/ContactActionButton.tsx
+      - src/components/shared/ImageWithFallback.tsx
+      - src/components/shared/LoadingSkeleton.tsx
+      - src/components/shared/EmptySection.tsx
+      - src/components/shared/WebsiteLoadError.tsx
+
+    types:
+      - src/types/industrial.ts
+      - src/types/inquiry.ts
+
+    hooks:
+      - src/hooks/useIndustrialWebsiteData.ts
+      - src/hooks/useModalFocus.ts
+      - src/hooks/useCarousel.ts
+      - src/hooks/useBodyScrollLock.ts
+
+    services:
+      - src/services/industrialDataService.ts
+
+    utilities:
+      - src/utils/contact.ts
+      - src/utils/inquiry.ts
+      - src/utils/collections.ts
+      - src/utils/sections.ts
+
+  sharedActions:
+
+    OpenCategoriesModal:
+      target: CategoriesModal
+
+    OpenCategoryDetail:
+      target: CategoryDetailModal
+      requires:
+        - selectedCategory
+
+    OpenBrandsModal:
+      target: BrandsModal
+
+    OpenInquiryModal:
+      target: InquiryModal
+      requires:
+        - inquiryContext
+
+    CloseCurrentModal:
+      target: activeModal
+
+    CloseAllModals:
+      target: Homepage
+
+    ReturnToCategoriesModal:
+      target: CategoriesModal
+      preserves:
+        - searchTerm
+        - currentPage
+        - scrollPosition
+
+    CallNow:
+      target: Phone
+      source: company.phone
+
+    WhatsApp:
+      target: WhatsApp
+      source: company.whatsapp
+
+    Email:
+      target: Email
+      source: company.email
+
+  responsiveRules:
+
+    mobile:
+      - Product categories use horizontal swipe carousel
+      - Brands use horizontal swipe carousel
+      - Industries use horizontal swipe carousel
+      - Trust badges use horizontal swipe row
+      - How It Works uses horizontal swipe carousel
+      - Modals use full-screen presentation
+      - Modal close controls remain visible
+      - Minimum touch target is 44px
+      - Sticky action bars must not cover content
+
+    desktop:
+      - Product categories use horizontal carousel
+      - Brands use horizontal carousel
+      - Industries use horizontal carousel
+      - How It Works uses horizontal steps
+      - Modals use centred constrained containers
+      - Category inquiry panel may remain sticky
+
+  accessibilityRules:
+
+    - Every modal must trap focus
+    - Escape closes the active modal
+    - Closing a modal restores focus to its trigger
+    - All images require descriptive alt text
+    - Icon-only buttons require accessible labels
+    - Form labels must be associated with controls
+    - Validation errors must be announced
+    - Carousels must remain keyboard accessible
+    - Semantic heading order must be preserved
+    - Reduced-motion preference must be respected
+
+  performanceRules:
+
+    - Use one-time Firestore reads for catalogue content
+    - Load independent collections in parallel
+    - Avoid duplicate reads when modal data already exists
+    - Lazy load below-the-fold images
+    - Eager load hero images
+    - Hide optional sections when arrays are empty
+    - Do not create one Firestore listener per card
+    - Do not query Firestore from individual card components
+
+  implementationRules:
+
+    - Use Firestore data rather than static arrays
+    - Preserve existing Firebase client configuration
+    - Reuse existing types, service and hook
+    - Do not use Firebase Admin SDK in browser code
+    - Do not expose service-account credentials
+    - Do not hardcode categories
+    - Do not hardcode brands
+    - Do not hardcode industries
+    - Do not hardcode contact details
+    - Do not use old Bearing N Bearings field names
+    - Use imageUrl for category images
+    - Use logoUrl for brand logos
+    - Use sortOrder for ordering
+    - Respect active and featured flags
+    - Do not create a brand-detail modal
+    - Do not exceed two modal levels
+    - Do not add file uploads
+    - Do not add direct browser writes to Firestore
+    - Do not add ecommerce, pricing, cart or checkout
+    - Do not invent product specifications
+    - Do not invent stock or delivery claims
+    - Do not invent dealership or stockist claims
+    - Do not redesign the approved industrial supplier structure   

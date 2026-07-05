@@ -1,0 +1,193 @@
+version: 1.0.0
+
+inquiryModal:
+  componentName: InquiryModal
+  reusable: true
+
+  opensFrom:
+    - CategoriesModal.CategoryCard.AskAvailability
+    - CategoryDetailModal.InquiryPanel
+    - MaterialsModal.MaterialCard.Enquire
+    - Homepage.HeroBanner.PrimaryCTA
+    - Homepage.WhatsAppCTA
+
+  modal:
+    desktop:
+      width: 960px
+      centered: true
+    mobile:
+      fullScreen: true
+
+  title: "Send Requirement"
+
+  inquiryTypes:
+    - id: ProductAvailability
+      label: "Product Availability"
+    - id: CustomRequirement
+      label: "Custom Requirement"
+    - id: GeneralInquiry
+      label: "General Inquiry"
+
+  context:
+    supportedTypes:
+      - category
+      - material
+      - general
+    displaySelectedItem: true
+    lockPreselectedCategory: true
+
+  fields:
+    inquiryType:
+      type: segmentedControl
+      label: "Requirement Type"
+      required: true
+
+    productCategory:
+      type: select
+      label: "Product Category"
+      requiredFor:
+        - ProductAvailability
+        - CustomRequirement
+
+    modelReference:
+      type: text
+      label: "Model or Reference"
+      required: false
+
+    innerDiameter:
+      type: number
+      label: "ID - Inner Diameter"
+      suffix: "mm"
+      required: false
+
+    outerDiameter:
+      type: number
+      label: "OD - Outer Diameter"
+      suffix: "mm"
+      required: false
+
+    thickness:
+      type: number
+      label: "THK - Thickness"
+      suffix: "mm"
+      required: false
+
+    material:
+      type: select
+      label: "Material"
+      required: false
+      dataSource: materials
+
+    quantity:
+      type: number
+      label: "Quantity"
+      required: false
+
+    name:
+      type: text
+      label: "Name"
+      required: true
+
+    phoneNumber:
+      type: tel
+      label: "Phone Number"
+      required: true
+
+    whatsappNumber:
+      type: tel
+      label: "WhatsApp Number"
+      required: false
+      sameAsPhoneOption: true
+
+    email:
+      type: email
+      label: "Email"
+      required: false
+
+    message:
+      type: textarea
+      label: "Additional Requirement"
+      required: false
+      placeholder: >
+        Mention size, material, quantity, application, or any other detail.
+
+    attachments:
+      type: file
+      label: "Upload Photo, Drawing or PDF"
+      required: false
+      multiple: true
+      acceptedTypes:
+        - image/jpeg
+        - image/png
+        - application/pdf
+      maxFiles: 5
+      maxFileSizeMb: 10
+
+  excludedFields:
+    - LipProfile
+    - Pressure
+    - ShaftSpeed
+    - MachineModel
+    - MandatoryProductCode
+
+  defaultMessages:
+    ProductAvailability: >
+      I would like to check product availability.
+      I can share the size, material and quantity.
+
+    CustomRequirement: >
+      I need a custom sealing component.
+      I can provide a sample, photograph, drawing, size or specification.
+
+    GeneralInquiry: >
+      I would like to enquire about industrial sealing products and services.
+
+  actions:
+    submitInquiry:
+      label: "Send Inquiry"
+      destination: Firestore
+    uploadAttachments:
+      destination: FirebaseStorage
+    callNow:
+      label: "Call Now"
+      destination: Phone
+    whatsapp:
+      label: "WhatsApp"
+      destination: WhatsApp
+    close:
+      label: "Close"
+      action: closeModal
+
+  dataDestination:
+    collection: inquiries
+    storageFolderPattern: "inquiries/{inquiryId}/attachments/"
+
+  validation:
+    name:
+      minLength: 2
+    phoneNumber:
+      minLength: 10
+      maxLength: 15
+    email:
+      validateWhenProvided: true
+    attachment:
+      validateType: true
+      validateSize: true
+
+  successState:
+    title: "Requirement Sent"
+    message: "Thank you. Industrial Seals Centre will contact you shortly."
+    actions:
+      - Close
+      - CallNow
+      - WhatsApp
+
+  accessibility:
+    focusTrap: true
+    keyboardNavigation: true
+    screenReaderLabels: true
+
+  performance:
+    submitDebounce: true
+    preventDuplicateSubmission: true
+    uploadProgress: true

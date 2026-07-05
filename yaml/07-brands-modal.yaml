@@ -1,0 +1,173 @@
+version: 1.0.0
+
+brandsModal:
+
+  sourceMocks:
+
+    desktop:
+      mock: 13-desktop-brands-modal.png
+      grid: 14-desktop-brands-modal-grid.png
+
+    mobile:
+      mock: 15-mobile-brands-modal.png
+      grid: 16-mobile-brands-modal-grid.png
+
+  componentName: BrandsModal
+
+  trigger:
+
+    source:
+      - Homepage.BrandsWeSupply.ViewAll
+
+    action: openModal
+
+  modal:
+
+    desktop:
+
+      width: 1100px
+      maxHeight: 80vh
+      centered: true
+
+    mobile:
+
+      fullScreen: true
+
+  header:
+
+    title: All Brands
+
+    elements:
+      - Title
+      - SearchInput
+      - CloseButton
+
+  search:
+
+    enabled: true
+
+    placeholder: Search brands...
+
+    searchFields:
+      - name
+      - description
+
+  pagination:
+
+    enabled: true
+
+    desktop:
+      cardsPerPage: 6
+
+    mobile:
+      cardsPerPage: 4
+
+  layout:
+
+    desktop:
+
+      type: grid
+
+      columns: 3
+      rows: 2
+
+      gap: 24px
+
+    mobile:
+
+      type: grid
+
+      columns: 2
+      rows: 2
+
+      gap: 12px
+
+  brandCard:
+
+    clickable: false
+
+    elements:
+
+      - BrandLogo
+      - BrandName
+      - ShortDescription
+      - AskAboutBrandButton
+
+    actions:
+
+      askAboutBrand:
+        opens: InquiryModal
+
+  cardContent:
+
+    logo:
+      required: true
+
+    brandName:
+      required: true
+
+    shortDescription:
+      required: true
+      maxLength: 120
+
+  inquiryContext:
+
+    source: brand
+
+    payload:
+
+      brandName: dynamic
+
+      defaultMessage: >
+        I am interested in this brand.
+        Please share available products,
+        pricing, and delivery information.
+
+  footer:
+
+    elements:
+      - Pagination
+      - NeedHelpSection
+
+  needHelpSection:
+
+    title: Need Help Finding a Brand?
+
+    actions:
+      - CallNow
+      - WhatsApp
+
+  dataSource:
+
+    collection: brands
+
+  firestoreFields:
+
+    - id
+    - name
+    - logo
+    - description
+    - displayOrder
+    - active
+
+  mobileBehavior:
+
+    preserveDesktopContent: true
+
+    searchSticky: true
+
+    closeButtonSticky: true
+
+  accessibility:
+
+    keyboardNavigation: true
+
+    screenReaderLabels: true
+
+    focusTrap: true
+
+  performance:
+
+    lazyLoadImages: true
+
+    paginateResults: true

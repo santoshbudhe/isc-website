@@ -1,0 +1,185 @@
+version: 1.0.0
+
+siteMap:
+  routes:
+    home:
+      path: /
+      type: page
+    privacyPolicy:
+      path: /privacy-policy
+      type: page
+    termsAndConditions:
+      path: /terms-and-conditions
+      type: page
+    notFound:
+      path: /404
+      type: page
+
+  homepage:
+    title: "Industrial Seals Centre"
+    sections:
+      - id: header
+        component: Header
+      - id: hero
+        component: HeroBanner
+      - id: trustStrip
+        component: TrustStrip
+      - id: categories
+        component: ProductCategoriesCarousel
+      - id: materials
+        component: MaterialsCarousel
+      - id: applications
+        component: ApplicationsCarousel
+      - id: whyChooseUs
+        component: WhyChooseUs
+      - id: howItWorks
+        component: HowItWorks
+      - id: location
+        component: LocationSection
+      - id: whatsappCTA
+        component: WhatsAppCTA
+      - id: footer
+        component: Footer
+
+  modals:
+    categoriesModal:
+      component: CategoriesModal
+      opensFrom:
+        - Homepage.ProductCategoriesCarousel
+      actions:
+        categoryCardClick:
+          opens: CategoryDetailModal
+        search:
+          filters:
+            - CategoryName
+
+    categoryDetailModal:
+      component: CategoryDetailModal
+      opensFrom:
+        - CategoriesModal.CategoryCard
+      actions:
+        askAvailability:
+          opens: InquiryModal
+          defaultInquiryType: ProductAvailability
+        customRequirement:
+          opens: InquiryModal
+          defaultInquiryType: CustomRequirement
+        back:
+          returnsTo: CategoriesModal
+
+    materialsModal:
+      component: MaterialsModal
+      opensFrom:
+        - Homepage.MaterialsCarousel
+      actions:
+        enquireAboutMaterial:
+          opens: InquiryModal
+        search:
+          filters:
+            - MaterialName
+
+    inquiryModal:
+      component: InquiryModal
+      opensFrom:
+        - CategoryDetailModal
+        - MaterialsModal
+        - HeroBanner
+        - WhatsAppCTA
+      actions:
+        submitInquiry:
+          destination: Firestore
+        uploadAttachments:
+          destination: FirebaseStorage
+        callNow:
+          destination: Phone
+        whatsapp:
+          destination: WhatsApp
+        close:
+          returnsTo: PreviousScreen
+
+  homepageInteractions:
+    categories:
+      visibleItems:
+        desktop: 4
+        mobile: 1.2
+      action:
+        viewAll:
+          opens: CategoriesModal
+
+    materials:
+      visibleItems:
+        desktop: 5
+        mobile: 1.5
+      action:
+        viewAll:
+          opens: MaterialsModal
+
+    applications:
+      visibleItems:
+        desktop: 4
+        mobile: 1.3
+      action:
+        carouselOnly: true
+
+    hero:
+      primaryCTA:
+        opens: InquiryModal
+        defaultInquiryType: CustomRequirement
+      secondaryCTA:
+        action: CallNow
+      whatsappCTA:
+        action: WhatsApp
+
+  mobileBehavior:
+    navigation:
+      type: Hamburger
+    categories:
+      type: HorizontalCarousel
+    materials:
+      type: HorizontalCarousel
+    applications:
+      type: HorizontalCarousel
+    howItWorks:
+      type: HorizontalCarousel
+    whyChooseUs:
+      type: Grid2x3
+
+  desktopBehavior:
+    categories:
+      type: HorizontalCarousel
+    materials:
+      type: HorizontalCarousel
+    applications:
+      type: HorizontalCarousel
+    whyChooseUs:
+      type: Grid3x2
+    howItWorks:
+      type: HorizontalSteps
+
+  leadFlow:
+    productAvailability:
+      - Homepage
+      - CategoriesModal
+      - CategoryDetailModal
+      - InquiryModal
+      - SubmitInquiry
+
+    customRequirement:
+      - Homepage
+      - InquiryModal
+      - UploadAttachments
+      - SubmitInquiry
+
+    materialInquiry:
+      - Homepage
+      - MaterialsModal
+      - InquiryModal
+      - SubmitInquiry
+
+    phone:
+      - Homepage
+      - CallNow
+
+    whatsapp:
+      - Homepage
+      - WhatsApp

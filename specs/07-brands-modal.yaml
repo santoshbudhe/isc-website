@@ -1,0 +1,516 @@
+# File: 07-brands-modal.yaml
+
+version: 2.0.0
+
+brandsModal:
+
+  componentName: BrandsModal
+  architecture: Database Driven
+  dataSource: Firestore
+  collection: brands
+  maximumModalDepth: 2
+
+  trigger:
+
+    sources:
+      - Homepage.BrandsWeSupply.ViewAll
+      - Header.Brands
+      - MobileMenu.Brands
+
+    action: openModal
+
+  query:
+
+    filters:
+      active: true
+
+    orderBy:
+      field: sortOrder
+      direction: asc
+
+    loadingMode: oneTimeRead
+    realtimeListenerRequired: false
+
+  modal:
+
+    desktop:
+      widthToken: "modal.desktop.width"
+      maxWidthToken: "modal.desktop.maxWidth"
+      maxHeightToken: "modal.desktop.maxHeight"
+      borderRadiusToken: "modal.desktop.borderRadius"
+      centered: true
+
+    tablet:
+      widthToken: "modal.tablet.width"
+      maxHeightToken: "modal.tablet.maxHeight"
+      borderRadiusToken: "modal.tablet.borderRadius"
+
+    mobile:
+      fullScreen: true
+      width: 100%
+      height: 100%
+      maxHeight: 100vh
+      borderRadius: 0px
+
+    overlay:
+      token: "modal.overlay.background"
+      closeOnBackdropClick: true
+
+    closeBehaviour:
+      closeOnEscape: true
+      restoreFocusToTrigger: true
+      closeButtonAlwaysVisible: true
+
+  header:
+
+    sticky: true
+
+    title:
+      value: "Brands We Supply"
+
+    subtitle:
+      value: >
+        Search the available industrial brands and contact
+        Mukramin with a brand name, model number or product requirement.
+
+    elements:
+      - Title
+      - Subtitle
+      - SearchInput
+      - CloseButton
+
+    closeButton:
+      ariaLabel: "Close brands list"
+      position:
+        desktop: topRight
+        mobile: topRight
+
+  search:
+
+    enabled: true
+    mode: clientSide
+    debounceMs: 150
+
+    placeholder: "Search industrial brands"
+
+    searchFields:
+      - name
+      - description
+      - badge
+
+    matching:
+      caseSensitive: false
+      trimInput: true
+      partialMatch: true
+
+    reset:
+      showClearButton: true
+      clearWhenModalCloses: true
+
+    noResults:
+
+      title: "No matching brand found"
+
+      description: >
+        Mukramin may still be able to help with an equivalent
+        product, model or alternative brand.
+
+      actions:
+
+        - label: "WhatsApp Mukramin"
+          action: WhatsApp
+
+        - label: "Send Model Number"
+          opens: InquiryModal
+          passes:
+            contextType: model-number
+            requirementType: Belt Model Enquiry
+
+        - label: "Call Now"
+          action: CallNow
+
+  pagination:
+
+    enabled: true
+    mode: clientSide
+
+    desktop:
+      cardsPerPage: 6
+
+    tablet:
+      cardsPerPage: 6
+
+    mobile:
+      cardsPerPage: 4
+
+    resetRules:
+      - Return to page one after changing the search term
+      - Return to page one each time the modal opens
+
+    controls:
+      previousLabel: "Previous"
+      nextLabel: "Next"
+      showPageNumbers: true
+      hideWhenSinglePage: true
+
+  layout:
+
+    desktop:
+      type: grid
+      columns: 3
+      rows: 2
+      gap: 24px
+
+    tablet:
+      type: grid
+      columns: 2
+      rows: 3
+      gap: 18px
+
+    mobile:
+      type: grid
+      columns: 2
+      rows: 2
+      gap: 12px
+
+  brandCard:
+
+    component: BrandCard
+    clickable: false
+
+    fields:
+      id: id
+      name: name
+      description: description
+      badge: badge
+      logo: logoUrl
+      sortOrder: sortOrder
+      featured: featured
+      active: active
+
+    elements:
+      - BrandLogo
+      - BrandName
+      - BrandBadge
+      - ShortDescription
+      - AskAboutBrandButton
+
+    logo:
+
+      sourceField: logoUrl
+      required: true
+      objectFit: contain
+      loading: lazy
+
+      altText:
+        format: "{brand.name} industrial brand logo"
+
+      fallback:
+        backgroundToken: "colors.neutral.surface"
+        icon: factory
+        label: "Brand logo unavailable"
+
+    brandName:
+
+      sourceField: name
+      required: true
+      maxLines:
+        desktop: 2
+        mobile: 2
+
+    badge:
+
+      sourceField: badge
+      required: false
+      renderWhenNotEmpty: true
+      style: goldSoft
+
+      allowedExamples:
+        - "Authorized Dealer"
+        - "Authorized Stockist"
+        - "Available Brand"
+
+      constraints:
+        - Do not invent authorization claims
+        - Display only the exact Firestore badge value
+        - Hide the badge when the field is empty
+
+    shortDescription:
+
+      sourceField: description
+      required: false
+      maxLength: 120
+
+      maxLines:
+        desktop: 3
+        mobile: 2
+
+      fallback: >
+        Contact Mukramin to check available products,
+        model numbers and suitable options from this brand.
+
+    actions:
+
+      askAboutBrand:
+
+        label: "Ask About Brand"
+        opens: InquiryModal
+
+        passes:
+          contextType: brand
+          contextId: selectedBrand.id
+          contextName: selectedBrand.name
+          requirementType: Brand Availability
+
+      whatsapp:
+
+        enabled: false
+
+        reason: >
+          Keep the card compact. WhatsApp remains available
+          through the Need Help section and inquiry modal.
+
+  inquiryContext:
+
+    source: brand
+
+    payload:
+      contextType: brand
+      contextId: selectedBrand.id
+      contextName: selectedBrand.name
+      requirementType: Brand Availability
+
+      defaultMessage: >
+        I would like to check availability for {selectedBrand.name}.
+        Please share available products, models, pricing
+        and delivery details.
+
+  footer:
+
+    sticky:
+      desktop: false
+      mobile: true
+
+    elements:
+      - Pagination
+      - NeedHelpSection
+
+  needHelpSection:
+
+    title: "Cannot find the brand or model you need?"
+
+    description: >
+      Contact Mukramin with the product type, brand name,
+      belt code, model number or machine requirement.
+
+    actions:
+
+      callNow:
+
+        label: "Call Now"
+        action: Phone
+        source: "companies/mukramin.phone"
+
+      whatsapp:
+
+        label: "WhatsApp"
+        action: WhatsApp
+        source: "companies/mukramin.whatsapp"
+
+        prefilledMessage: >
+          Hello Mukramin, I could not find the industrial brand
+          or model I need on the website. I would like help
+          checking availability.
+
+      modelNumber:
+
+        label: "Send Model Number"
+        opens: InquiryModal
+
+        passes:
+          contextType: model-number
+          requirementType: Belt Model Enquiry
+
+  firestore:
+
+    collection: brands
+
+    fields:
+
+      id:
+        type: string
+        source: documentId
+        required: true
+
+      name:
+        type: string
+        required: true
+
+      description:
+        type: string
+        required: false
+        default: ""
+
+      badge:
+        type: string
+        required: false
+        default: ""
+
+      logoUrl:
+        type: string
+        required: true
+
+      sortOrder:
+        type: number
+        required: true
+
+      featured:
+        type: boolean
+        required: true
+        default: true
+
+      active:
+        type: boolean
+        required: true
+        default: true
+
+      createdAt:
+        type: string
+        required: false
+
+      updatedAt:
+        type: string
+        required: false
+
+    compatibilityRules:
+      - Use logoUrl, not logo
+      - Use sortOrder, not displayOrder
+      - Use description as the available brand description
+      - Use badge only when present
+      - Do not require authorization status
+      - Do not infer dealer or stockist status from the brand name
+
+  loadingState:
+
+    component: BrandGridSkeleton
+
+    cardCount:
+      desktop: 6
+      mobile: 4
+
+    preserveLayout: true
+
+  errorState:
+
+    title: "Brands could not be loaded."
+
+    description: >
+      Please try again or contact Mukramin directly
+      with the brand or model you need.
+
+    actions:
+
+      - label: "Try Again"
+        action: ReloadBrands
+
+      - label: "WhatsApp"
+        action: WhatsApp
+
+      - label: "Call Now"
+        action: CallNow
+
+  emptyState:
+
+    title: "No brands are currently listed."
+
+    description: >
+      Contact Mukramin directly with the required
+      brand, model number or industrial product.
+
+    actions:
+
+      - label: "WhatsApp Mukramin"
+        action: WhatsApp
+
+      - label: "Send Model Number"
+        opens: InquiryModal
+
+      - label: "Call Now"
+        action: CallNow
+
+  mobileBehavior:
+
+    preserveDesktopContent: true
+    fullScreen: true
+    headerSticky: true
+    searchSticky: true
+    closeButtonSticky: true
+    footerSticky: true
+    bodyScrollable: true
+
+    grid:
+      columns: 2
+      cardWidth: fluid
+
+    card:
+      logoAreaHeight: compact
+      descriptionMaxLines: 2
+
+    safeAreas:
+      respectTopInset: true
+      respectBottomInset: true
+
+  desktopBehavior:
+
+    centered: true
+    bodyScrollable: true
+    headerSticky: true
+    closeButtonSticky: true
+    footerSticky: false
+
+  accessibility:
+
+    role: dialog
+    ariaModal: true
+    ariaLabelledBy: brands-modal-title
+    keyboardNavigation: true
+    focusTrap: true
+    closeOnEscape: true
+    restoreFocusOnClose: true
+
+    search:
+      label: "Search industrial brands"
+
+    brandCard:
+      askButtonLabelFormat: "Ask about {brand.name}"
+
+    pagination:
+      announcePageChanges: true
+
+  performance:
+
+    lazyLoadImages: true
+    paginateResults: true
+    clientSideSearch: true
+    avoidDuplicateFirestoreReads: true
+    reuseHomepageBrandDataWhenAvailable: true
+
+    cache:
+      modalSession: true
+
+  constraints:
+
+    - Do not hardcode brand data
+    - Do not read brands from local arrays
+    - Do not use local logo paths in production
+    - Do not show inactive brands
+    - Do not require featured true inside the modal
+    - Do not invent authorized-dealer claims
+    - Do not invent authorized-stockist claims
+    - Do not add price or inventory quantity fields
+    - Do not add ecommerce actions
+    - Do not add public file uploads
+    - Do not add a brand-detail modal
+    - Brand enquiry must open InquiryModal directly
+    - Preserve maximum modal depth of two
+    - Use the existing Firestore brand field names

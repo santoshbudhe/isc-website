@@ -1,0 +1,721 @@
+# File: 02-site-map.yaml
+
+version: 2.0.0
+
+siteMap:
+
+  routes:
+
+    home:
+      path: /
+      type: page
+      component: Homepage
+
+    privacyPolicy:
+      path: /privacy-policy
+      type: page
+      component: PrivacyPolicyPage
+
+    termsAndConditions:
+      path: /terms-and-conditions
+      type: page
+      component: TermsAndConditionsPage
+
+    notFound:
+      path: "*"
+      type: page
+      component: NotFoundPage
+
+
+  homepage:
+    id: main
+    title: "Mukramin Home"
+    dataSource: "homepage/main"
+
+    sections:
+
+      - id: header
+        component: Header
+        dataSources:
+          - "companies/mukramin"
+        enabledBy: "homepage/main.sections"
+        anchor: home
+
+      - id: hero
+        component: HeroBanner
+        dataSources:
+          - "companies/mukramin"
+          - "homepage/main"
+        enabledBy: "homepage/main.sections"
+        anchor: hero
+
+      - id: trustStrip
+        component: TrustStrip
+        dataSource: trustBadges
+        query:
+          where:
+            active: true
+          orderBy:
+            field: sortOrder
+            direction: asc
+        enabledBy: "homepage/main.sections"
+        anchor: trust
+
+      - id: categories
+        component: ProductCategoriesCarousel
+        dataSource: categories
+        query:
+          where:
+            active: true
+            featured: true
+          orderBy:
+            field: sortOrder
+            direction: asc
+        enabledBy: "homepage/main.sections"
+        anchor: products
+
+      - id: customSolutions
+        component: CustomSolutionsSection
+        dataSources:
+          - "homepage/main"
+          - "companies/mukramin"
+        enabledBy: "homepage/main.sections"
+        anchor: custom-solutions
+
+      - id: brands
+        component: BrandsCarousel
+        dataSource: brands
+        query:
+          where:
+            active: true
+            featured: true
+          orderBy:
+            field: sortOrder
+            direction: asc
+        enabledBy: "homepage/main.sections"
+        anchor: brands
+
+      - id: industries
+        component: IndustriesCarousel
+        dataSource: industries
+        query:
+          where:
+            active: true
+            featured: true
+          orderBy:
+            field: sortOrder
+            direction: asc
+        enabledBy: "homepage/main.sections"
+        anchor: industries
+
+      - id: whyChooseUs
+        component: WhyChooseUs
+        dataSource: whyChooseUs
+        query:
+          where:
+            active: true
+          orderBy:
+            field: sortOrder
+            direction: asc
+        enabledBy: "homepage/main.sections"
+        anchor: why-choose-us
+
+      - id: howItWorks
+        component: HowItWorks
+        dataSource: howItWorks
+        query:
+          where:
+            active: true
+          orderBy:
+            field: sortOrder
+            direction: asc
+        enabledBy: "homepage/main.sections"
+        anchor: how-it-works
+
+      - id: location
+        component: LocationSection
+        dataSource: "companies/mukramin"
+        enabledBy: "homepage/main.sections"
+        anchor: contact
+
+      - id: whatsappCTA
+        component: WhatsAppCTA
+        dataSource: "companies/mukramin"
+        enabledBy: "homepage/main.sections"
+
+      - id: footer
+        component: Footer
+        dataSource: "companies/mukramin"
+        enabledBy: "homepage/main.sections"
+
+
+  modals:
+
+    categoriesModal:
+      component: CategoriesModal
+      dataSource: categories
+
+      opensFrom:
+        - Homepage.ProductCategoriesCarousel.ViewAll
+        - Header.Products
+        - MobileMenu.Products
+
+      query:
+        where:
+          active: true
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+      actions:
+
+        categoryCardClick:
+          opens: CategoryDetailModal
+          passes:
+            - categoryId
+            - categoryName
+            - categoryImageUrl
+            - categoryDescription
+
+        askAvailability:
+          opens: InquiryModal
+          passes:
+            contextType: category
+            contextId: selectedCategory.id
+            contextName: selectedCategory.name
+
+        search:
+          clientSide: true
+          filters:
+            - CategoryName
+
+        pagination:
+          enabled: true
+          mode: clientSide
+
+        close:
+          returnsTo: PreviousScreen
+
+
+    categoryDetailModal:
+      component: CategoryDetailModal
+      dataSource: categories
+      sourceDocument: "categories/{categoryId}"
+
+      opensFrom:
+        - CategoriesModal.CategoryCard
+        - Homepage.ProductCategoriesCarousel.CategoryCard
+
+      actions:
+
+        askAvailability:
+          opens: InquiryModal
+          passes:
+            contextType: category
+            contextId: selectedCategory.id
+            contextName: selectedCategory.name
+            requirementType: Product Availability
+
+        sendModelNumber:
+          opens: InquiryModal
+          passes:
+            contextType: category
+            contextId: selectedCategory.id
+            contextName: selectedCategory.name
+            requirementType: Belt Model Enquiry
+
+        whatsapp:
+          destination: WhatsApp
+          source: "companies/mukramin.whatsapp"
+          prefill:
+            includeCategoryName: true
+
+        callNow:
+          destination: Phone
+          source: "companies/mukramin.phone"
+
+        back:
+          returnsTo: CategoriesModal
+
+        close:
+          returnsTo: Homepage
+
+
+    brandsModal:
+      component: BrandsModal
+      dataSource: brands
+
+      opensFrom:
+        - Homepage.BrandsCarousel.ViewAll
+        - Header.Brands
+        - MobileMenu.Brands
+
+      query:
+        where:
+          active: true
+        orderBy:
+          field: sortOrder
+          direction: asc
+
+      actions:
+
+        askAboutBrand:
+          opens: InquiryModal
+          passes:
+            contextType: brand
+            contextId: selectedBrand.id
+            contextName: selectedBrand.name
+            requirementType: Brand Availability
+
+        whatsapp:
+          destination: WhatsApp
+          source: "companies/mukramin.whatsapp"
+          prefill:
+            includeBrandName: true
+
+        search:
+          clientSide: true
+          filters:
+            - BrandName
+
+        pagination:
+          enabled: true
+          mode: clientSide
+
+        close:
+          returnsTo: PreviousScreen
+
+
+    inquiryModal:
+      component: InquiryModal
+
+      opensFrom:
+        - HeroBanner.PrimaryCTA
+        - ProductCategoriesCarousel.AskAvailability
+        - CategoriesModal.AskAvailability
+        - CategoryDetailModal.AskAvailability
+        - CategoryDetailModal.SendModelNumber
+        - BrandsCarousel.AskAboutBrand
+        - BrandsModal.AskAboutBrand
+        - CustomSolutionsSection.PrimaryCTA
+        - WhatsAppCTA.InquiryButton
+
+      context:
+        supportedTypes:
+          - general
+          - category
+          - brand
+          - model-number
+          - custom-requirement
+
+      fields:
+        - name
+        - phone
+        - company
+        - requirementType
+        - brandOrModel
+        - requirement
+
+      fileUpload:
+        enabled: false
+
+      actions:
+
+        submitInquiry:
+          destination: Firestore
+          targetCollection: inquiries
+          enabledWhen:
+            - inquiryStorageIsImplemented
+          fallback:
+            destination: WhatsApp
+
+        continueOnWhatsApp:
+          destination: WhatsApp
+          source: "companies/mukramin.whatsapp"
+          includeFormValues: true
+
+        callNow:
+          destination: Phone
+          source: "companies/mukramin.phone"
+
+        close:
+          returnsTo: PreviousScreen
+
+
+  homepageInteractions:
+
+    header:
+
+      desktopNavigation:
+        home:
+          target: "#home"
+
+        products:
+          opens: CategoriesModal
+
+        brands:
+          opens: BrandsModal
+
+        industries:
+          target: "#industries"
+
+        contact:
+          target: "#contact"
+
+      mobileNavigation:
+        type: Hamburger
+        closesAfterSelection: true
+
+      persistentActions:
+        - CallNow
+        - WhatsApp
+
+
+    hero:
+
+      primaryCTA:
+        labelSource: "homepage/main.hero.primaryCtaLabel"
+        actionSource: "homepage/main.hero.primaryCtaAction"
+        defaultAction: OpenInquiryModal
+
+      secondaryCTA:
+        labelSource: "homepage/main.hero.secondaryCtaLabel"
+        actionSource: "homepage/main.hero.secondaryCtaAction"
+        defaultAction: WhatsApp
+
+      desktopImage:
+        source: "companies/mukramin.heroDesktopUrl"
+
+      mobileImage:
+        source: "companies/mukramin.heroMobileUrl"
+
+      textRendering:
+        mode: ReactOverlay
+        textEmbeddedInImage: false
+
+
+    categories:
+
+      sourceCollection: categories
+
+      visibleItems:
+        desktop: 6
+        tablet: 4
+        mobile: 2
+
+      presentation:
+        desktop: HorizontalCarousel
+        mobile: HorizontalSwipeCarousel
+
+      cardActions:
+        primary: OpenCategoryDetailModal
+        secondary: OpenInquiryModal
+
+      viewAll:
+        enabled: true
+        opens: CategoriesModal
+
+
+    customSolutions:
+
+      source:
+        title: "homepage/main.sections.customSolutions.title"
+        subtitle: "homepage/main.sections.customSolutions.subtitle"
+
+      actions:
+        primary:
+          opens: InquiryModal
+          contextType: custom-requirement
+
+        secondary:
+          destination: WhatsApp
+
+      fileUploads:
+        enabled: false
+
+      explanation:
+        - Customer may provide model number through the inquiry form
+        - Photos and drawings are shared later through WhatsApp
+        - Website only initiates the lead conversation
+
+
+    brands:
+
+      sourceCollection: brands
+
+      visibleItems:
+        desktop: 8
+        tablet: 6
+        mobile: 3
+
+      presentation:
+        desktop: HorizontalCarousel
+        mobile: HorizontalSwipeCarousel
+
+      cardAction:
+        opens: InquiryModal
+        contextType: brand
+
+      viewAll:
+        enabled: true
+        opens: BrandsModal
+
+
+    industries:
+
+      sourceCollection: industries
+
+      visibleItems:
+        desktop: 6
+        tablet: 4
+        mobile: 2
+
+      presentation:
+        desktop: HorizontalCarousel
+        mobile: HorizontalSwipeCarousel
+
+      interaction:
+        clickable: false
+        carouselOnly: true
+
+
+    trustStrip:
+
+      sourceCollection: trustBadges
+
+      presentation:
+        desktop: HorizontalRow
+        mobile: HorizontalSwipeRow
+
+      interaction:
+        clickable: false
+
+
+    whyChooseUs:
+
+      sourceCollection: whyChooseUs
+
+      presentation:
+        desktop: Grid3x2
+        mobile: Grid2x2OrHorizontalCards
+
+      interaction:
+        clickable: false
+
+
+    howItWorks:
+
+      sourceCollection: howItWorks
+
+      presentation:
+        desktop: HorizontalSteps
+        mobile: HorizontalSwipeCarousel
+
+      interaction:
+        clickable: false
+
+
+    location:
+
+      sourceDocument: "companies/mukramin"
+
+      actions:
+        - CallNow
+        - WhatsApp
+        - Email
+        - OpenMap
+
+      map:
+        enabled: true
+        source: PendingFinalMapConfiguration
+
+
+    whatsappCTA:
+
+      sourceDocument: "companies/mukramin"
+
+      action:
+        destination: WhatsApp
+        prefilledMessage: >
+          Hello Mukramin, I would like to enquire about an industrial
+          belt, brand, model number or custom requirement.
+
+
+  mobileBehavior:
+
+    navigation:
+      type: Hamburger
+      stickyHeader: true
+
+    hero:
+      imageField: heroMobileUrl
+      contentAlignment: left
+      textOverlay: true
+      buttons:
+        layout: HorizontalTwoButtonRow
+        allowWrap: true
+
+    trustStrip:
+      type: HorizontalSwipeRow
+      hideScrollbar: true
+
+    categories:
+      type: HorizontalSwipeCarousel
+      snap: true
+      hideScrollbar: true
+      cardWidth: Compact
+
+    customSolutions:
+      type: CompactContentBlock
+      primaryActionAlwaysVisible: true
+
+    brands:
+      type: HorizontalSwipeCarousel
+      snap: true
+      hideScrollbar: true
+
+    industries:
+      type: HorizontalSwipeCarousel
+      snap: true
+      hideScrollbar: true
+
+    whyChooseUs:
+      type: ResponsiveCompactGrid
+      preferredColumns: 2
+
+    howItWorks:
+      type: HorizontalSwipeCarousel
+      snap: true
+      hideScrollbar: true
+
+    modals:
+      width: FullViewport
+      height: FullViewportOrBottomSheet
+      maximumDepth: 2
+      closeButtonAlwaysVisible: true
+
+
+  desktopBehavior:
+
+    header:
+      type: HorizontalNavigation
+      sticky: true
+
+    hero:
+      imageField: heroDesktopUrl
+      contentAlignment: left
+      textOverlay: true
+
+    categories:
+      type: HorizontalCarousel
+
+    customSolutions:
+      type: TwoColumnSection
+
+    brands:
+      type: HorizontalCarousel
+
+    industries:
+      type: HorizontalCarousel
+
+    whyChooseUs:
+      type: Grid3x2
+
+    howItWorks:
+      type: HorizontalSteps
+
+    modals:
+      width: CenteredLargeModal
+      maximumDepth: 2
+      closeButtonAlwaysVisible: true
+
+
+  dataLoading:
+
+    strategy:
+      - Load company and homepage documents directly
+      - Load active collections ordered by sortOrder
+      - Load independent datasets in parallel
+      - Use one-time reads rather than permanent listeners
+
+    service:
+      file: src/services/industrialDataService.ts
+
+    hook:
+      file: src/hooks/useIndustrialWebsiteData.ts
+
+    states:
+      loading:
+        required: true
+
+      error:
+        required: true
+        retryAction: true
+
+      empty:
+        required: true
+        hideEmptySection: true
+
+      success:
+        renderSectionsByHomepageOrder: true
+
+
+  leadFlow:
+
+    path1:
+      name: Product Category Enquiry
+      steps:
+        - Homepage
+        - CategoriesModal
+        - CategoryDetailModal
+        - InquiryModal
+        - WhatsAppOrInquirySubmission
+
+    path2:
+      name: Brand Enquiry
+      steps:
+        - Homepage
+        - BrandsModal
+        - InquiryModal
+        - WhatsAppOrInquirySubmission
+
+    path3:
+      name: Model Number Enquiry
+      steps:
+        - Homepage
+        - InquiryModal
+        - EnterBrandOrModelNumber
+        - WhatsAppOrInquirySubmission
+
+    path4:
+      name: Custom Requirement
+      steps:
+        - Homepage
+        - CustomSolutionsSection
+        - InquiryModalOrWhatsApp
+        - DirectDiscussionWithMukramin
+
+    path5:
+      name: Direct Phone Call
+      steps:
+        - Homepage
+        - CallNow
+
+    path6:
+      name: Direct WhatsApp
+      steps:
+        - Homepage
+        - WhatsApp
+
+
+  constraints:
+
+    - Do not create separate product-detail routes
+    - Do not exceed two levels of modal depth
+    - Do not hardcode categories, brands or industries
+    - Do not embed hero text inside hero images
+    - Do not add cart, checkout or ecommerce routes
+    - Do not add public image or drawing uploads
+    - Do not allow public Firestore writes unless inquiry submission is explicitly implemented
+    - Preserve mobile horizontal-carousel behaviour
+    - Hide sections cleanly when their Firestore collections are empty
